@@ -1,6 +1,7 @@
 <script setup>
 import { ref, toRefs, defineEmits, computed, onMounted } from 'vue';
 import { storeToRefs } from 'pinia';
+import * as canvasConfig from './../canvasConfig.js';
 import { useCanvasStore } from '../../../store/canvas.js';
 import './../create.css'
 
@@ -8,7 +9,7 @@ const canvasStore = useCanvasStore();
 
 const emit = defineEmits(['close']);
 
-const { selectedCanvas, selectedCanvasSides, selectedCanvasAngle, selectedCanvasBorder } = storeToRefs(canvasStore);
+const { selectedCanvas, selectedCanvasFill, selectedCanvasSides, selectedCanvasAngle, selectedCanvasBorder } = storeToRefs(canvasStore);
 
 const canvasPolygonSides = ref(3);
 const canvasPolygonAngle = ref(0);
@@ -91,6 +92,14 @@ const setBorderStroke = () => {
   console.log('set border stroke: ', borderStrokeValue.value);
   handleBorder({ stroke: borderStrokeValue.value });
 };
+
+// onMounted(() => {
+//   borderFillValue.value = selectedCanvasFill.value;
+//   showBorderOptions.value = Object.keys(selectedCanvasBorder.value).length > 0 ? true : false;
+//   borderSizeValue.value = selectedCanvasBorder.value.size;
+//   borderStrokeValue.value = selectedCanvasBorder.value.strokeWidth;
+//   borderStrokeColor.value = selectedCanvasBorder.value.stroke;
+// });
 </script>
 
 <template>
@@ -124,6 +133,21 @@ const setBorderStroke = () => {
       <UButton @click="setCanvasPolygonAngle" class="mx-2 cursor-pointer" icon="i-lucide-rotate-cw" color="neutral" variant="outline" caption="Rotate 90°" label="Rotate 90°" />
     </div>
 
+    <div class="create-menu-fill">
+      <UPopover class="my-8 mx-2">
+          <UButton color="neutral" variant="outline" size="lg">
+            <template #leading>
+              <span :style="borderFillColor" class="size-4 rounded-full" />
+            </template>
+            Fill
+          </UButton>
+
+          <template #content>
+            <UColorPicker v-model="borderFillValue" @update:modelValue="setBorderFill" class="p-2" />
+          </template>
+        </UPopover>
+    </div>
+
     <div class="create-menu-border-header-menu">
       <div class="create-menu-border-header-menu-list">
         <USwitch 
@@ -144,19 +168,6 @@ const setBorderStroke = () => {
         </div>
 
         <div class="createmenu-border-header-menu-buttons-color">
-          <UPopover class="my-8 mx-2">
-              <UButton color="neutral" variant="outline" size="lg">
-                <template #leading>
-                  <span :style="borderFillColor" class="size-4 rounded-full" />
-                </template>
-                Fill
-              </UButton>
-  
-              <template #content>
-                <UColorPicker v-model="borderFillValue" @update:modelValue="setBorderFill" class="p-2" />
-              </template>
-            </UPopover>
-  
             <UPopover class="my-8 mx-2">
               <UButton color="neutral" variant="outline" size="lg">
                 <template #leading>

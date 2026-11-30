@@ -14,12 +14,11 @@ const canvasStore = useCanvasStore();
 const draftsStore = useDraftStore();
 const badgeStore = useBadgeStore();
 
-const { stageRef, canvasLayer, nodes: nodesFromStore, selectedNode, selectedCanvas, selectedCanvasSides, selectedCanvasAngle, selectedCanvasBorder } = storeToRefs(canvasStore);
+const { stageRef, layerRef, canvasLayer, nodes: nodesFromStore, selectedNode, selectedCanvas, selectedCanvasSides, selectedBackgroundId, selectedBackgroundNode, selectedCanvasAngle, selectedCanvasFill, selectedCanvasBorder } = storeToRefs(canvasStore);
 
 const [myImage, status] = useImage(imagePlaceholder);
 
 const canvasNodes = ref([]);
-const layerRef = ref(null);
 const trRef = ref(null);
 
 const bgCircle = ref(canvasConfig.bgCircle);
@@ -45,38 +44,49 @@ const menuItemH = ref(0);
 const restrictForLine = ref(false);
 
 const calculateCircleConfig = computed(() => {
-  if (selectedCanvasBorder.value) {
-    let output = bgCircle.value;
-    output.fill = selectedCanvasBorder.value.fill;
-    output.stroke = selectedCanvasBorder.value.stroke;
-    output.strokeWidth = selectedCanvasBorder.value.strokeWidth;
-    return output;
+  let output = {};
+
+  if (selectedCanvasFill.value) {
+    output.fill = selectedCanvasFill.value;
   }
-  return canvasConfig.bgCircle;
+
+  if (selectedCanvasBorder.value) {
+    output.stroke = (selectedCanvasBorder.value.stroke) ? selectedCanvasBorder.value.stroke : canvasConfig.bgCircle.stroke;
+    output.strokeWidth = (selectedCanvasBorder.value.strokeWidth) ? selectedCanvasBorder.value.strokeWidth : canvasConfig.bgCircle.strokeWidth;
+  }
+  
+  return Object.keys(output).length === 0 ? output : canvasConfig.bgCircle;
 });
 
 const calculateRectConfig = computed(() => {
-  if (selectedCanvasBorder.value) {
-    let output = bgRect.value;
-    output.fill = selectedCanvasBorder.value.fill;
-    output.stroke = selectedCanvasBorder.value.stroke;
-    output.strokeWidth = selectedCanvasBorder.value.strokeWidth;
-    return output;
+  let output = {};
+  if (selectedCanvasFill.value) {
+    output.fill = selectedCanvasFill.value;
   }
-  return canvasConfig.bgRect;
+
+  if (selectedCanvasBorder.value) {
+    output.stroke = (selectedCanvasBorder.value.stroke) ? selectedCanvasBorder.value.stroke : canvasConfig.bgCircle.stroke;
+    output.strokeWidth = (selectedCanvasBorder.value.strokeWidth) ? selectedCanvasBorder.value.strokeWidth : canvasConfig.bgCircle.strokeWidth;
+  }
+  
+  return Object.keys(output).length === 0 ? output : canvasConfig.bgRect;
 });
 
 const calculatePolyConfig = computed(() => {
-  if (selectedCanvasBorder.value) {
-    let output = bgPoly.value;
-    output.rotation = selectedCanvasAngle.value;
-    output.sides = selectedCanvasSides.value;
-    output.fill = selectedCanvasBorder.value.fill;
-    output.stroke = selectedCanvasBorder.value.stroke;
-    output.strokeWidth = selectedCanvasBorder.value.strokeWidth;
-    return output;
+  let output = {};
+
+  if (selectedCanvasFill.value) {
+    output.fill = selectedCanvasFill.value;
   }
-  return canvasConfig.bgPoly;
+
+  if (selectedCanvasBorder.value) {
+    output.rotation = (selectedCanvasAngle.value) ? selectedCanvasAngle.value : canvasConfig.bgPoly.rotation;
+    output.sides = (selectedCanvasSides.value) ? selectedCanvasSides.value : canvasConfig.bgPoly.sides;    
+    output.fill = (selectedCanvasBorder.value.fill) ? selectedCanvasBorder.value.fill : canvasConfig.bgPoly.fill;
+    output.stroke = (selectedCanvasBorder.value.stroke) ? selectedCanvasBorder.value.stroke : canvasConfig.bgPoly.stroke;
+    output.strokeWidth = (selectedCanvasBorder.value.strokeWidth) ? selectedCanvasBorder.value.strokeWidth : canvasConfig.bgPoly.strokeWidth;
+  }
+  return Object.keys(output).length === 0 ? output : canvasConfig.bgPoly;
 });
 
 const configImg = (el) => {
@@ -253,7 +263,7 @@ const setImportedNodes = async () => {
   console.log('- [setImportedNodes]: nodesFromStore: ', nodesFromStore.value);
   canvasLayer.value = layerRef.value;
   canvasNodes.value = nodesFromStore.value;
-  
+
   //Remove selection rectangle
   selectedIds.value = [];
 

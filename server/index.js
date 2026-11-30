@@ -83,6 +83,7 @@ const schema = buildSchema(
     userId: String
     name: String
     canvas: String
+    nodes: String
     createdAt: String
     updatedAt: String
   }
@@ -92,6 +93,7 @@ const schema = buildSchema(
     userId: String
     name: String
     canvas: String
+    nodes: String
     createdAt: String
     updatedAt: String
   }
@@ -310,7 +312,8 @@ const root = {
       id: newDraftId,
       userId: input.userId,
       name: input.name,
-      canvas: input.canvas
+      canvas: input.canvas,
+      nodes: input.nodes,
     };
 
     console.log('[createDraft] - draftInfo: ', draftInfo);

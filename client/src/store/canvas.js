@@ -6,7 +6,14 @@ const { VITE_POST_URL } = import.meta.env;
 
 export const useCanvasStore = defineStore('canvas', () => {
 
+    const defaultBackground = {
+        bgCircle: JSON.stringify(canvasConfig.bgCircle),
+        bgRect: JSON.stringify(canvasConfig.bgRect),
+        bgPoly: JSON.stringify(canvasConfig.bgPoly),
+    };
+
     const stageRef = ref(null);
+    const layerRef = ref(null);
 
     const loading = ref(true);
     const history = ref([]);
@@ -17,38 +24,73 @@ export const useCanvasStore = defineStore('canvas', () => {
     const selectedNode = ref(null);
 
     const selectedCanvas = ref('circle');
+    const selectedBackgroundId = ref('');
+    const selectedBackgroundNode = ref({});
+
+    const selectedCanvasFill = ref('#fff');
     const selectedCanvasSides = ref(3);
     const selectedCanvasAngle = ref(0);
     const selectedCanvasBorder = ref({});
     const currentImportedFile = ref(null);
+
+    async function setBackgroundNode() {
+        debugger;
+        let defaultValues = null;
+        switch(selectedCanvas.value) {
+            case 'circle':
+                selectedBackgroundId.value = 'circleBackground';
+                defaultValues = JSON.parse(defaultBackground.bgCircle);
+                break;
+            case 'rectangle':
+                selectedBackgroundId.value = 'rectBackground';
+                defaultValues = JSON.parse(defaultBackground.bgRect);
+                break;
+            case 'polygon': 
+                selectedBackgroundId.value = 'polyBackground';
+                defaultValues = JSON.parse(defaultBackground.bgPoly);
+                break;
+        }
+        selectedBackgroundNode.value = { ...defaultValues, ...selectedBackgroundNode.value };
+
+        selectedCanvasFill.value = selectedBackgroundNode.value.fill;
+        selectedCanvasSides.value = selectedBackgroundNode.value.sides;
+        selectedCanvasAngle.value = selectedBackgroundNode.value.rotation;
+        selectedCanvasBorder.value = {};
+    }
     
     async function setCanvas() {
-        changeCanvas(selectedCanvas.value);
+        setBackgroundNode();
+
     }
 
     async function changeCanvas(input) {
-        console.log('-- canvas store - changeCanvas triggered, -', input);
+        console.log('-- [changeCanvas] triggered, -', input);
         selectedCanvas.value = input;
+        setBackgroundNode();
+        recordHistory(selectedBackgroundId.value, selectedBackgroundNode.value);
     }
 
     async function changeCanvasSides(input) {
-        console.log('-- canvas store - changeCanvasSides - ', input);
+        console.log('-- [changeCanvasSides] - ', input);
         selectedCanvasSides.value = input;
+        selectedBackgroundNode.value.sides = input;
     }
 
      async function changeCanvasAngle(input) {
-        console.log('-- canvas store - changeCanvasAngle - ', input);
+        console.log('-- [changeCanvasAngle] - ', input);
         selectedCanvasAngle.value = input;
+        selectedBackgroundNode.value.rotation = input;
     }
 
     async function changeCanvasBorder(input) {
-        console.log('-- canvas store - changeCanvasBorder triggered: ', input);
+        console.log('-- [changeCanvasBorder]: ', input);
         selectedCanvasBorder.value = input;
     }
 
-    async function loadNodesFromDraft(list) {
-        console.log('-- [loadNodesFromDraft] list: ', list);
-        nodes.value = list;
+    async function loadNodesFromDraft(input) {
+        console.log('-- [loadNodesFromDraft] draftObject: ', input);
+        nodes.value = input;
+        setBackgroundNode();
     }
 
     async function addItem(input) {  
@@ -178,7 +220,9 @@ export const useCanvasStore = defineStore('canvas', () => {
         selectedNode.value = null;
         historyStep.value = 0;
         history.value = [];
-        setCanvas();
+        selectedBackgroundId.value = 'circleBackground';
+        selectedBackgroundNode.value = null;
+        changeCanvas('circle');
     }
 
     async function undoCanvas() {
@@ -236,12 +280,17 @@ export const useCanvasStore = defineStore('canvas', () => {
     }
 
     return { 
+        defaultBackground,
         stageRef,
+        layerRef,
         history, 
         historyStep, 
         loading, 
         canvasLayer, 
         selectedCanvas, 
+        selectedBackgroundId,
+        selectedBackgroundNode,
+        selectedCanvasFill,
         selectedCanvasSides, 
         selectedCanvasAngle, 
         selectedCanvasBorder, 

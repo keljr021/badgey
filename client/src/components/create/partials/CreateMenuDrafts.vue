@@ -40,6 +40,7 @@ const loadDrafts = async () => {
 const openDraft = () => {
     console.log('open draft: ', selectedDraft.value.value);
     draftStore.loadDraft();
+    emit('close');
 }
 
 const deleteDraft = async () => {

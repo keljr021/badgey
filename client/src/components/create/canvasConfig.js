@@ -10,6 +10,7 @@ export const stage = {
 export const baseValues = {
     fill: '#fff',
     stroke: '#d9d9d9',
+    strokeWidth: 0,
     shadowColor: '#ccc',
     shadowOpacity: 0.25,
     shadowBlur: 4,

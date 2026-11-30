@@ -5,6 +5,7 @@ query Drafts {
     userId
     name
     canvas
+    nodes
     createdAt
     updatedAt
   }
@@ -18,6 +19,7 @@ query Draft($id: String) {
     userId
     name
     canvas
+    nodes
     createdAt
     updatedAt
   }
@@ -31,6 +33,7 @@ mutation createDraft($input: DraftInfo) {
     userId
     name
     canvas
+    nodes
     createdAt
     updatedAt
   }
@@ -44,6 +47,7 @@ mutation UpdateDraft ($id: String, $input: DraftInfo) {
     userId
     name
     canvas
+    nodes
     createdAt
     updatedAt
   }

@@ -3,6 +3,10 @@ Badgey Next Steps
 ========================================
 - Resolve these issues found:
 
+  - Canvas: Add saved canvas values to database when saved values are available
+  - Canvas: Add fill, stroke defaults to resetCanvas
+
+
   - Navbar - Submenu issue with clicking links even when hidden
 
 
@@ -41,6 +45,8 @@ Badgey Next Steps
   - Add author functionality to badges
 
 
+- System
+  - Create seeding for database tables
 
 
 

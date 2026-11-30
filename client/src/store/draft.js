@@ -56,10 +56,19 @@ export const useDraftStore = defineStore('draft', () => {
     }
 
     async function addDraft(name) {
+
+        //Get the background node        
+        let backgroundValues = canvasStore.selectedBackgroundNode;
+        let canvas = {
+            type: canvasStore.selectedCanvas,
+            konvaValues: backgroundValues
+        };
+
         const input = {
             userId: userStore.loggedInUser.id,
             name: name,
-            canvas: JSON.stringify(canvasStore.nodes),
+            canvas: JSON.stringify(canvas),
+            nodes: JSON.stringify(canvasStore.nodes),
         }
 
         console.log('-- drafts store - addDraft triggered - input: ', input);
@@ -75,7 +84,19 @@ export const useDraftStore = defineStore('draft', () => {
 
         if (selectedDraft.value) {
             console.log('[loadDraft] - target item: ', selectedDraft.value);
-            canvasStore.loadNodesFromDraft(JSON.parse(selectedDraft.value.canvas));
+
+            let canvasNode = JSON.parse(selectedDraft.value.canvas);
+            canvasStore.selectedCanvas = canvasNode.type;
+            canvasStore.selectedBackgroundNode = canvasNode.konvaValues;
+            canvasStore.selectedCanvasAngle = canvasNode.konvaValues.rotation;
+            canvasStore.selectedCanvasSides = canvasNode.konvaValues.sides;
+            canvasStore.selectedCanvasBorder = {
+                fill: canvasNode.konvaValues.fill,
+                stroke: canvasNode.konvaValues.stroke,
+                strokeWidth: canvasNode.konvaValues.strokeWidth,
+            };
+
+            canvasStore.loadNodesFromDraft(JSON.parse(selectedDraft.value.nodes));
         }
     }
 
