@@ -62,7 +62,7 @@ const calculateCircleConfig = computed(() => {
 });
 
 const calculateRectConfig = computed(() => {
-  let output = canvasConfig.bgRect;
+  let output = { ...canvasConfig.bgRect };
   if (selectedCanvasFill.value) {
     output.fill = selectedCanvasFill.value;
   }
@@ -76,7 +76,7 @@ const calculateRectConfig = computed(() => {
 });
 
 const calculatePolyConfig = computed(() => {
-  let output = canvasConfig.bgPoly;
+  let output = { ...canvasConfig.bgPoly };
 
   if (selectedCanvasFill.value) {
     output.fill = selectedCanvasFill.value;
