@@ -59,9 +59,10 @@ export const useDraftStore = defineStore('draft', () => {
 
         //Get the background node        
         let backgroundValues = canvasStore.selectedBackgroundNode;
+        let backgroundBorder = canvasStore.selectedCanvasBorder;
         let canvas = {
             type: canvasStore.selectedCanvas,
-            konvaValues: backgroundValues
+            konvaValues: { ...backgroundValues, ...backgroundBorder }
         };
 
         const input = {
@@ -86,17 +87,27 @@ export const useDraftStore = defineStore('draft', () => {
             console.log('[loadDraft] - target item: ', selectedDraft.value);
 
             let canvasNode = JSON.parse(selectedDraft.value.canvas);
-            canvasStore.selectedCanvas = canvasNode.type;
-            canvasStore.selectedBackgroundNode = canvasNode.konvaValues;
-            canvasStore.selectedCanvasAngle = canvasNode.konvaValues.rotation;
-            canvasStore.selectedCanvasSides = canvasNode.konvaValues.sides;
-            canvasStore.selectedCanvasBorder = {
-                fill: canvasNode.konvaValues.fill,
-                stroke: canvasNode.konvaValues.stroke,
-                strokeWidth: canvasNode.konvaValues.strokeWidth,
-            };
+            if (canvasNode) {
+                if (canvasNode.type) canvasStore.selectedCanvas = canvasNode.type;
 
-            canvasStore.loadNodesFromDraft(JSON.parse(selectedDraft.value.nodes));
+                if (canvasNode.konvaValues) {
+                    if (canvasNode.konvaValues.type) await canvasStore.changeCanvas(canvasNode.konvaValues.type);
+                    if (canvasNode.konvaValues.sides) await canvasStore.changeCanvasSides(canvasNode.konvaValues.sides);
+                    if (canvasNode.konvaValues.rotation) await canvasStore.changeCanvasAngle(canvasNode.konvaValues.rotation);
+                    if (canvasNode.konvaValues.fill) await canvasStore.changeCanvasFill(canvasNode.konvaValues.fill);
+
+                    let setBorderConfig = {};
+                    if (canvasNode.konvaValues.fill) setBorderConfig.fill = canvasNode.konvaValues.fill;
+                    if (canvasNode.konvaValues.stroke) setBorderConfig.stroke = canvasNode.konvaValues.stroke;
+                    if (canvasNode.konvaValues.strokeWidth) setBorderConfig.strokeWidth = canvasNode.konvaValues.strokeWidth;
+                    
+                    if (setBorderConfig)
+                        await canvasStore.changeCanvasBorder(setBorderConfig);
+                }
+
+                let loadedNodes = JSON.parse(selectedDraft.value.nodes);
+                if (loadedNodes.length > 0) await canvasStore.loadNodesFromDraft(loadedNodes);
+            }
         }
     }
 

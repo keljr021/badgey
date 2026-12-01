@@ -67,7 +67,13 @@ const handleBorder = (input) => {
     console.log('set border: ', input);
 
     let defaultBorder = { style: 'solid', strokeWidth: 1, fill: '#fff', stroke: '#000' };
-    let borderConfig = { ...defaultBorder, ...input };
+    let borderConfig = { 
+      ...defaultBorder, 
+      strokeWidth: borderSizeValue.value,
+      stroke: borderStrokeValue.value,
+      ...input,
+    };
+
 
     console.log(' - [handleBorder] borderConfig: ', borderConfig);
 
@@ -98,14 +104,6 @@ const setBorderStroke = () => {
   console.log('set border stroke: ', borderStrokeValue.value);
   handleBorder({ stroke: borderStrokeValue.value });
 };
-
-// onMounted(() => {
-//   canvasFillValue.value = selectedCanvasFill.value;
-//   showBorderOptions.value = Object.keys(selectedCanvasBorder.value).length > 0 ? true : false;
-//   borderSizeValue.value = selectedCanvasBorder.value.size;
-//   borderStrokeValue.value = selectedCanvasBorder.value.strokeWidth;
-//   borderStrokeColor.value = selectedCanvasBorder.value.stroke;
-// });
 </script>
 
 <template>

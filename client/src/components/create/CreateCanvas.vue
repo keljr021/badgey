@@ -46,30 +46,25 @@ const restrictForLine = ref(false);
 const calculateCircleConfig = computed(() => {
   let output = { ...canvasConfig.bgCircle };
 
-  if (selectedCanvasFill.value) {
-    output.fill = selectedCanvasFill.value;
-    console.log(' - [calculateCirecleConfig] selectedCanvasFill.value: ', selectedCanvasFill.value);
-  }
+  if (selectedCanvasFill.value) output.fill = selectedCanvasFill.value;
 
   if (selectedCanvasBorder.value) {
-    output.stroke = (selectedCanvasBorder.value.stroke) ? selectedCanvasBorder.value.stroke : canvasConfig.bgCircle.stroke;
-    output.strokeWidth = (selectedCanvasBorder.value.strokeWidth) ? selectedCanvasBorder.value.strokeWidth : canvasConfig.bgCircle.strokeWidth;
+    if (selectedCanvasBorder.value.stroke) output.stroke = selectedCanvasBorder.value.stroke;
+    if (selectedCanvasBorder.value.strokeWidth) output.strokeWidth = selectedCanvasBorder.value.strokeWidth;
   }
 
   console.log(' - [calculateCircleConfig] output: ', output);
-  
   return output;
 });
 
 const calculateRectConfig = computed(() => {
   let output = { ...canvasConfig.bgRect };
-  if (selectedCanvasFill.value) {
-    output.fill = selectedCanvasFill.value;
-  }
+  
+  if (selectedCanvasFill.value) output.fill = selectedCanvasFill.value;
 
   if (selectedCanvasBorder.value) {
-    output.stroke = (selectedCanvasBorder.value.stroke) ? selectedCanvasBorder.value.stroke : canvasConfig.bgCircle.stroke;
-    output.strokeWidth = (selectedCanvasBorder.value.strokeWidth) ? selectedCanvasBorder.value.strokeWidth : canvasConfig.bgCircle.strokeWidth;
+    if (selectedCanvasBorder.value.stroke) output.stroke = selectedCanvasBorder.value.stroke;
+    if (selectedCanvasBorder.value.strokeWidth) output.strokeWidth = selectedCanvasBorder.value.strokeWidth;
   }
   
   return output;
@@ -78,16 +73,13 @@ const calculateRectConfig = computed(() => {
 const calculatePolyConfig = computed(() => {
   let output = { ...canvasConfig.bgPoly };
 
-  if (selectedCanvasFill.value) {
-    output.fill = selectedCanvasFill.value;
-  }
+  if (selectedCanvasFill.value) output.fill = selectedCanvasFill.value;
 
-  if (selectedCanvasBorder.value) {
-    output.rotation = (selectedCanvasAngle.value) ? selectedCanvasAngle.value : canvasConfig.bgPoly.rotation;
-    output.sides = (selectedCanvasSides.value) ? selectedCanvasSides.value : canvasConfig.bgPoly.sides;    
-    output.fill = (selectedCanvasBorder.value.fill) ? selectedCanvasBorder.value.fill : canvasConfig.bgPoly.fill;
-    output.stroke = (selectedCanvasBorder.value.stroke) ? selectedCanvasBorder.value.stroke : canvasConfig.bgPoly.stroke;
-    output.strokeWidth = (selectedCanvasBorder.value.strokeWidth) ? selectedCanvasBorder.value.strokeWidth : canvasConfig.bgPoly.strokeWidth;
+  if (selectedCanvasBorder.value) {   
+    if (selectedCanvasAngle.value) output.rotation = selectedCanvasAngle.value;
+    if (selectedCanvasSides.value) output.sides = selectedCanvasSides.value;
+    if (selectedCanvasBorder.value.stroke) output.stroke = selectedCanvasBorder.value.stroke;
+    if (selectedCanvasBorder.value.strokeWidth) output.strokeWidth = selectedCanvasBorder.value.strokeWidth;
   }
   return output;
 });
