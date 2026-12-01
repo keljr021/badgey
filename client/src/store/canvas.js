@@ -85,7 +85,6 @@ export const useCanvasStore = defineStore('canvas', () => {
         console.log('-- [changeCanvasFill]: ', input);
         selectedCanvasFill.value = input;
         selectedBackgroundNode.value.fill = input;
-        setBackgroundNode();
     }
 
     async function changeCanvasBorder(input) {

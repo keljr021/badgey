@@ -65,7 +65,13 @@ const setCanvasFill = (input) => {
 
 const handleBorder = (input) => {
     console.log('set border: ', input);
-    canvasStore.changeCanvasBorder(input);
+
+    let defaultBorder = { style: 'solid', strokeWidth: 1, fill: '#fff', stroke: '#000' };
+    let borderConfig = { ...defaultBorder, ...input };
+
+    console.log(' - [handleBorder] borderConfig: ', borderConfig);
+
+    canvasStore.changeCanvasBorder(borderConfig);
 
     if (input.style === 'none')
         canvasStore.changeCanvasBorder(canvasConfig.baseValues);
@@ -167,7 +173,7 @@ const setBorderStroke = () => {
           <UInputNumber v-model="borderSizeValue" @change="setBorderSize" class="w-25 mx-2" :increment="{ size: 'sm' }" :decrement="{ size: 'sm' }" :min="1" />
         </div>
 
-        <div class="createmenu-border-header-menu-buttons-color">
+        <div class="create-menu-border-header-menu-buttons-color">
             <UPopover class="my-8 mx-2">
               <UButton color="neutral" variant="outline" size="lg">
                 <template #leading>
