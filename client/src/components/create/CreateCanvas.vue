@@ -44,22 +44,25 @@ const menuItemH = ref(0);
 const restrictForLine = ref(false);
 
 const calculateCircleConfig = computed(() => {
-  let output = {};
+  let output = { ...canvasConfig.bgCircle };
 
   if (selectedCanvasFill.value) {
     output.fill = selectedCanvasFill.value;
+    console.log(' - [calculateCirecleConfig] selectedCanvasFill.value: ', selectedCanvasFill.value);
   }
 
   if (selectedCanvasBorder.value) {
     output.stroke = (selectedCanvasBorder.value.stroke) ? selectedCanvasBorder.value.stroke : canvasConfig.bgCircle.stroke;
     output.strokeWidth = (selectedCanvasBorder.value.strokeWidth) ? selectedCanvasBorder.value.strokeWidth : canvasConfig.bgCircle.strokeWidth;
   }
+
+  console.log(' - [calculateCircleConfig] output: ', output);
   
-  return Object.keys(output).length === 0 ? output : canvasConfig.bgCircle;
+  return output;
 });
 
 const calculateRectConfig = computed(() => {
-  let output = {};
+  let output = canvasConfig.bgRect;
   if (selectedCanvasFill.value) {
     output.fill = selectedCanvasFill.value;
   }
@@ -69,11 +72,11 @@ const calculateRectConfig = computed(() => {
     output.strokeWidth = (selectedCanvasBorder.value.strokeWidth) ? selectedCanvasBorder.value.strokeWidth : canvasConfig.bgCircle.strokeWidth;
   }
   
-  return Object.keys(output).length === 0 ? output : canvasConfig.bgRect;
+  return output;
 });
 
 const calculatePolyConfig = computed(() => {
-  let output = {};
+  let output = canvasConfig.bgPoly;
 
   if (selectedCanvasFill.value) {
     output.fill = selectedCanvasFill.value;
@@ -86,7 +89,7 @@ const calculatePolyConfig = computed(() => {
     output.stroke = (selectedCanvasBorder.value.stroke) ? selectedCanvasBorder.value.stroke : canvasConfig.bgPoly.stroke;
     output.strokeWidth = (selectedCanvasBorder.value.strokeWidth) ? selectedCanvasBorder.value.strokeWidth : canvasConfig.bgPoly.strokeWidth;
   }
-  return Object.keys(output).length === 0 ? output : canvasConfig.bgPoly;
+  return output;
 });
 
 const configImg = (el) => {

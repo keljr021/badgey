@@ -34,7 +34,6 @@ export const useCanvasStore = defineStore('canvas', () => {
     const currentImportedFile = ref(null);
 
     async function setBackgroundNode() {
-        debugger;
         let defaultValues = null;
         switch(selectedCanvas.value) {
             case 'circle':
@@ -80,6 +79,13 @@ export const useCanvasStore = defineStore('canvas', () => {
         console.log('-- [changeCanvasAngle] - ', input);
         selectedCanvasAngle.value = input;
         selectedBackgroundNode.value.rotation = input;
+    }
+
+    async function changeCanvasFill(input) {
+        console.log('-- [changeCanvasFill]: ', input);
+        selectedCanvasFill.value = input;
+        selectedBackgroundNode.value.fill = input;
+        setBackgroundNode();
     }
 
     async function changeCanvasBorder(input) {
@@ -300,6 +306,7 @@ export const useCanvasStore = defineStore('canvas', () => {
         changeCanvas, 
         changeCanvasSides, 
         changeCanvasAngle, 
+        changeCanvasFill,
         changeCanvasBorder, 
         loadNodesFromDraft,
         addItem, 

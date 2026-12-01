@@ -1,6 +1,10 @@
 
 Badgey Next Steps
 ========================================
+- Nice to have:
+  - Make menus draggable, resizeable
+
+
 - Resolve these issues found:
 
   - Canvas: Add saved canvas values to database when saved values are available

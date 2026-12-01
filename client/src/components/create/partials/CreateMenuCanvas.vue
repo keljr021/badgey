@@ -29,10 +29,10 @@ const borderStyles = ref([
 
 const setBorder = ref(false);
 const borderSizeValue = ref(1);
-const borderFillValue = ref('#ffffff');
+const canvasFillValue = ref('#ffffff');
 const borderStrokeValue = ref('#000000');
 
-const borderFillColor = computed(() => ({ backgroundColor: borderFillValue.value }));
+const canvasFillColor = computed(() => ({ backgroundColor: canvasFillValue.value }));
 const borderStrokeColor = computed(() => ({ backgroundColor: borderStrokeValue.value }));
 
 const showBorderOptions = ref(false);
@@ -56,6 +56,11 @@ const setCanvasPolygonAngle = () => {
   canvasPolygonAngle.value += 90;
   console.log('set polygon angle to: ', canvasPolygonAngle.value);
   canvasStore.changeCanvasAngle(canvasPolygonAngle.value);
+}
+
+const setCanvasFill = (input) => {
+  console.log('set canvas fill: ', input);
+  canvasStore.changeCanvasFill(input);
 }
 
 const handleBorder = (input) => {
@@ -83,18 +88,13 @@ const setBorderSize = () => {
   handleBorder({ strokeWidth: borderSizeValue.value });
 };
 
-const setBorderFill = () => {
-  console.log('set border fill: ', borderFillValue.value);
-  handleBorder({ fill: borderFillValue.value })
-};
-
 const setBorderStroke = () => {
   console.log('set border stroke: ', borderStrokeValue.value);
   handleBorder({ stroke: borderStrokeValue.value });
 };
 
 // onMounted(() => {
-//   borderFillValue.value = selectedCanvasFill.value;
+//   canvasFillValue.value = selectedCanvasFill.value;
 //   showBorderOptions.value = Object.keys(selectedCanvasBorder.value).length > 0 ? true : false;
 //   borderSizeValue.value = selectedCanvasBorder.value.size;
 //   borderStrokeValue.value = selectedCanvasBorder.value.strokeWidth;
@@ -137,13 +137,13 @@ const setBorderStroke = () => {
       <UPopover class="my-8 mx-2">
           <UButton color="neutral" variant="outline" size="lg">
             <template #leading>
-              <span :style="borderFillColor" class="size-4 rounded-full" />
+              <span :style="canvasFillColor" class="size-4 rounded-full" />
             </template>
             Fill
           </UButton>
 
           <template #content>
-            <UColorPicker v-model="borderFillValue" @update:modelValue="setBorderFill" class="p-2" />
+            <UColorPicker v-model="canvasFillValue" @update:modelValue="setCanvasFill" class="p-2" />
           </template>
         </UPopover>
     </div>
