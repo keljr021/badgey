@@ -49,12 +49,17 @@ export const useCanvasStore = defineStore('canvas', () => {
                 defaultValues = JSON.parse(defaultBackground.bgPoly);
                 break;
         }
-        selectedBackgroundNode.value = { ...defaultValues, ...selectedBackgroundNode.value };
+        
+        selectedBackgroundNode.value = { ...defaultValues, ...selectedCanvasBorder.value, ...selectedBackgroundNode.value };
 
         selectedCanvasFill.value = selectedBackgroundNode.value.fill;
         selectedCanvasSides.value = selectedBackgroundNode.value.sides;
         selectedCanvasAngle.value = selectedBackgroundNode.value.rotation;
-        selectedCanvasBorder.value = {};
+        
+        selectedCanvasBorder.value = {
+            stroke: selectedBackgroundNode.value.stroke,
+            strokeWidth: selectedBackgroundNode.value.strokeWidth,
+        };
     }
     
     async function setCanvas() {
@@ -227,6 +232,7 @@ export const useCanvasStore = defineStore('canvas', () => {
         history.value = [];
         selectedBackgroundId.value = 'circleBackground';
         selectedBackgroundNode.value = null;
+        selectedCanvasBorder.value = {};
         changeCanvas('circle');
     }
 

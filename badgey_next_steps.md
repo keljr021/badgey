@@ -6,9 +6,8 @@ Badgey Next Steps
 
 
 - Resolve these issues found:
-
-  - Canvas: Add saved canvas values to database when saved values are available
-  - Canvas: Add fill, stroke defaults to resetCanvas
+    - Canvas: Border stroke and color doesn't load when switching canvas types
+    - Text: Should auto-update text when typing
 
 
   - Navbar - Submenu issue with clicking links even when hidden
