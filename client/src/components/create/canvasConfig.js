@@ -55,7 +55,6 @@ export const shape = {
     height: 100,
     radius: 50,
     fill: '#659672',
-    stroke: '#3f3f3f',
     draggable: true,
 }
 

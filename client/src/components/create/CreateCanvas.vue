@@ -115,7 +115,7 @@ const configImg = (el) => {
 };
 
 const setTargetNode = (e, w, h) => {
-  console.log(' - [setTargetNode] - e: ', e,' - w: ', w, ' - h: ', h);
+  // console.log(' - [setTargetNode] - e: ', e,' - w: ', w, ' - h: ', h);
   
   const id = e.target.attrs.id;
   const node = layerRef.value.getNode().findOne('#' + id);
@@ -126,11 +126,11 @@ const setTargetNode = (e, w, h) => {
 
   restrictForLine.value = (id.includes('line')) ? true : false;
 
-  console.log(' - [setTargetNode] id', id, ' node: ', node, ' - width: ', menuItemW.value, ' - height: ', menuItemH.value);
+  // console.log(' - [setTargetNode] id', id, ' node: ', node, ' - width: ', menuItemW.value, ' - height: ', menuItemH.value);
 }
 
 const handleClick = async (e) => {
-  console.log(' - [handleClick] - e.target: ', e.target, ' - e.target.attrs.id: ', e.target.attrs.id);
+  // console.log(' - [handleClick] - e.target: ', e.target, ' - e.target.attrs.id: ', e.target.attrs.id);
 
   // if we are selecting with rect, do nothing
   // But allow point clicks through (when width/height are 0)
@@ -267,9 +267,8 @@ const setImportedNodes = async () => {
 };
 
 const deleteNode = async (id) => {
-  deleteItem(id);
-  setImportedNodes();
-  refreshCanvas();
+  await deleteItem(id);
+  await refreshCanvas();
 }
 
 // Helper functions for calculating bounding boxes of rotated rectangles
@@ -366,7 +365,7 @@ const closeFloatingMenu = () => {
 }
 
 const updateNodeFromMenu = async (id, input) => {
-  console.log('update: ', id, JSON.stringify(input));
+  console.log(' - [updateNodeFromMenu] - id: ', id, ' - input: ', JSON.stringify(input));
   updateItem(id, input);
   setTimeout(() => {
     setTargetNode({ target: { attrs: { id: input.id ? input.id : id }}});
@@ -376,7 +375,7 @@ const updateNodeFromMenu = async (id, input) => {
 }
 
 const repositionSelectionBox = () => {
-  console.log(' - [repositionSelectionBox] triggered ');
+  // console.log(' - [repositionSelectionBox] triggered ');
   if (selectedNode.value !== null) {
     let target = layerRef.value.getNode().findOne('#' + selectedNode.value);
     if (target) {
@@ -456,7 +455,7 @@ watch(() => nodesFromStore.value, (newVal) => {
           <v-rect v-if="selectedCanvas === 'rectangle'" :config="calculateRectConfig" />
           <v-regular-polygon v-if="selectedCanvas === 'polygon'" :config="calculatePolyConfig" />
 
-          <template v-for="(node, i) in canvasNodes">
+          <template v-for="(node, i) in canvasNodes" :key="node.id">
             <v-circle
               @mouseover="handleMouseOver($event)"
               @mouseout = "handleMouseOut($event)"  

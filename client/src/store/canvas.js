@@ -119,6 +119,7 @@ export const useCanvasStore = defineStore('canvas', () => {
     async function addItem(input) {  
         let output = input;
         let timestamp = new Date().getTime();
+        let nodeIndex = nodes.value.length;
         
         let itemId = '';
         let inputType = input.type;
@@ -144,6 +145,8 @@ export const useCanvasStore = defineStore('canvas', () => {
                 break;
         }
 
+        itemId = itemId + '-' + nodeIndex;
+
         output.id = itemId;
         output.konvaValues = {
             ...canvasConfig[inputType],
@@ -165,7 +168,7 @@ export const useCanvasStore = defineStore('canvas', () => {
     }
 
     async function updateItem(id, input, isUndoRedo = false) {
-        console.group('-- [updateItem] - updateItem triggered - id: ', id, ' - input: ', input);
+        console.group('-- [updateItem] - triggered - id: ', id, ' - input: ', input);
 
         selectedNode.value = input.id ? input.id : id;
 
@@ -202,7 +205,8 @@ export const useCanvasStore = defineStore('canvas', () => {
     }
 
     async function deleteItem(id) {
-        console.log('-- canvas store - deleteItem triggered - id: ', id);
+        console.log('-- [deleteItem] - id: ', id);
+        debugger;
         let updatedNodes = [];
         for (let i = 0; i < nodes.value.length; i++) {
             let node = nodes.value[i];
@@ -224,7 +228,7 @@ export const useCanvasStore = defineStore('canvas', () => {
     }
 
     async function selectItem(id) {
-        console.log('-- canvas store - selectItem triggered - id: ', id);
+        console.log('-- [selectItem] triggered - id: ', id);
         let output = null;
         for (let i = 0; i < nodes.value.length; i++) {
             let node = nodes.value[i];
@@ -238,7 +242,7 @@ export const useCanvasStore = defineStore('canvas', () => {
     }
 
     async function resetCanvas() {
-        console.log('-- canvas store - resetCanvas triggered');
+        console.log('-- [resetCanvas] triggered');
         nodes.value = [];
         selectedNode.value = null;
         historyStep.value = 0;
@@ -253,7 +257,7 @@ export const useCanvasStore = defineStore('canvas', () => {
     }
 
     async function undoCanvas() {
-        console.log('-- canvas store - undoCanvas triggered');
+        console.log('-- [undoCanvas] triggered');
         if (historyStep.value <= 0) 
             return;
   
@@ -262,7 +266,7 @@ export const useCanvasStore = defineStore('canvas', () => {
     }
 
     async function redoCanvas() {
-        console.log('-- canvas store - redoCanvas triggered');
+        console.log('-- [redoCanvas] triggered');
         if (historyStep.value >= history.value.length) 
             return;
         
@@ -272,10 +276,10 @@ export const useCanvasStore = defineStore('canvas', () => {
 
     async function recordHistory(id, value) {
         const historyItem = { id: id, value: JSON.stringify(value) };
-        console.log( ' - [recordHistory] item: ', JSON.stringify(historyItem));
+        // console.log( ' - [recordHistory] item: ', JSON.stringify(historyItem));
         history.value.push(historyItem);
         historyStep.value = history.value.length;
-        console.log(' - [recordHistory] history step value: ', historyStep.value, ' - history is now: ', JSON.stringify(history.value));
+        // console.log(' - [recordHistory] history step value: ', historyStep.value, ' - history is now: ', JSON.stringify(history.value));
     }
 
     async function stepToHistory() {

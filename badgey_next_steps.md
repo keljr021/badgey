@@ -7,7 +7,6 @@ Badgey Next Steps
 
 - Resolve these issues found:
 
-
   - Navbar - Submenu issue with clicking links even when hidden
 
 

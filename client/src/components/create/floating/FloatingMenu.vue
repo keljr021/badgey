@@ -44,7 +44,7 @@ const deleteNode = () => {
   <div ref="menuRef" class="floatbox">
     <div class="floatbox-header">
       <UButton color="neutral" variant="ghost" size="md" icon="i-lucide-x" class="float-right" @click="emit('close')" />
-      <div class="floatbox-header-text">{{  node.attrs.id }}</div>
+      <div class="floatbox-header-text">{{ node.attrs.id }}</div>
     </div>
 
     <div class="floatbox-menu">
@@ -87,7 +87,7 @@ const deleteNode = () => {
 
     <div class="floatbox-footer">
       <div class="floatbox-footer-delete">
-        <UTooltip :text="'Delete ' + nodeType()">
+        <UTooltip :text="'Delete ' + node.attrs.id">
           <UButton color="neutral" variant="outline" size="md" icon="i-lucide-trash" label="Delete" class="my-4" @click="deleteNode" />
         </UTooltip>
       </div>

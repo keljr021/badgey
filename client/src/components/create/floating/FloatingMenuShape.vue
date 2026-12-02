@@ -17,12 +17,13 @@ const { node, type, width, height } = toRefs(props);
 const activeShape = ref(null);
 const shapeWidth = ref(1);
 const shapeHeight = ref(1);
+const shapeSize = ref(1);
 const shapeSides = ref(3);
 const shapeFillValue = ref('#000000');
 const shapeFillColor = computed(() => ({ backgroundColor: shapeFillValue.value }));
 
 const shapeStroke = ref(false);
-const shapeStrokeWidth = ref(0);
+const shapeStrokeWidth = ref(1);
 const shapeStrokeValue = ref('#000000');
 const shapeStrokeColor = computed(() => ({ backgroundColor: shapeStrokeValue.value }));
 
@@ -34,12 +35,13 @@ const loadValues = () => {
 
   shapeWidth.value = Math.round(width.value);
   shapeHeight.value = Math.round(height.value);
+  shapeSize.value = shapeWidth.value;
   shapeSides.value = (attrs.sides) ? attrs.sides : null;
 
   shapeFillValue.value = attrs.fill;
-  shapeStroke.value = item.strokeWidth() > 0;
   
-  if (shapeStroke.value) {
+  if (attrs.stroke && attrs.stroke !== '') {
+    shapeStroke.value = true;
     shapeStrokeWidth.value = item.strokeWidth();
     shapeStrokeValue.value = attrs.stroke;
   }
@@ -88,9 +90,8 @@ const setNewShape = (input) => {
       break;
   }
 
- 
-
   emit('shape:update', output);
+  alignSize();
 }
 
 const updateShape = (key) => {
@@ -102,6 +103,9 @@ const updateShape = (key) => {
     case 'height':
       emit('shape:update', { konvaValues: { height: shapeHeight.value } });
       break;      
+    case 'size':
+      emit('shape:update', { konvaValues: { width: shapeSize.value, height: shapeSize.value } });
+      break;
     case 'sides':
       emit('shape:update', { konvaValues: { sides: shapeSides.value } });
       break;
@@ -120,6 +124,28 @@ const updateShape = (key) => {
     default:
       break;
   }
+  alignSize();
+}
+
+const alignSize = () => {
+  let targetSize = null;
+
+  switch(activeShape.value) {
+    case 'circle': case 'polygon':
+      targetSize = shapeSize.value;
+      break;
+    case 'rectangle':
+      targetSize = shapeWidth.value;
+      break;
+    default:
+      break;
+  }
+
+  console.log(' - [alignSize] activeShape: ', activeShape.value, ' - targetSize: ', targetSize);
+
+  shapeSize.value = targetSize;
+  shapeWidth.value = targetSize;
+  shapeHeight.value = targetSize;
 }
 
 onMounted(() => {
@@ -132,10 +158,12 @@ watch(() => node.value, () => {
 
 watch(() => width.value, () => {
   loadValues();
+  alignSize();
 }, { deep: true });
 
 watch(() => height.value, () => {
   loadValues();
+  alignSize();
 }, { deep: true })
 </script>
 
@@ -157,14 +185,25 @@ watch(() => height.value, () => {
     </div>
 
     <div class="floatbox-shape-menu">
-      <div class="floatbox-shape-menu-width">
-        Width (px): <br />
-        <UInputNumber v-model="shapeWidth" @update:modelValue="updateShape('width')" orientation="vertical" class="w-20 py-2" :min="1" :increment="false" :decrement="false" />
-      </div>
-      <div class="floatbox-shape-menu-height">
-        Height (px): <br />
-        <UInputNumber v-model="shapeHeight" @update:modelValue="updateShape('height')" orientation="vertical" class="w-20 py-2" :min="1" :increment="false" :decrement="false" />
-      </div>
+
+      <template v-if="activeShape === 'circle' || activeShape === 'polygon'">
+        <div class="floatbox-shape-menu-width">
+          Size (px): <br />
+          <UInputNumber v-model="shapeSize" @update:modelValue="updateShape('size')" orientation="vertical" class="w-20 py-2" :min="1" :increment="false" :decrement="false" />
+        </div>
+      </template>
+
+      <template v-else>
+        <div class="floatbox-shape-menu-width">
+          Width (px): <br />
+          <UInputNumber v-model="shapeWidth" @update:modelValue="updateShape('width')" orientation="vertical" class="w-20 py-2" :min="1" :increment="false" :decrement="false" />
+        </div>
+        <div class="floatbox-shape-menu-height">
+          Height (px): <br />
+          <UInputNumber v-model="shapeHeight" @update:modelValue="updateShape('height')" orientation="vertical" class="w-20 py-2" :min="1" :increment="false" :decrement="false" />
+        </div>
+      </template>
+
       <div class="floatbox-shape-menu-sides" v-if="activeShape === 'polygon'">
         Sides: <br />
         <UInputNumber v-model="shapeSides" @update:modelValue="updateShape('sides')" class="w-20 py-2" :increment="{ size: 'sm' }" :decrement="{ size: 'sm' }" :min="3" />
