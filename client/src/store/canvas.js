@@ -49,17 +49,30 @@ export const useCanvasStore = defineStore('canvas', () => {
                 defaultValues = JSON.parse(defaultBackground.bgPoly);
                 break;
         }
-        
-        selectedBackgroundNode.value = { ...defaultValues, ...selectedCanvasBorder.value, ...selectedBackgroundNode.value };
 
-        selectedCanvasFill.value = selectedBackgroundNode.value.fill;
-        selectedCanvasSides.value = selectedBackgroundNode.value.sides;
-        selectedCanvasAngle.value = selectedBackgroundNode.value.rotation;
-        
-        selectedCanvasBorder.value = {
-            stroke: selectedBackgroundNode.value.stroke,
-            strokeWidth: selectedBackgroundNode.value.strokeWidth,
-        };
+        let hasBorderValues = !!(selectedCanvasBorder.value.stroke && selectedCanvasBorder.value.strokeWidth);
+        let hasCanvasValues = !!(selectedCanvasFill.value || selectedCanvasSides.value || selectedCanvasAngle.value);
+
+        let setTargetValues = null;
+
+        if (hasBorderValues || hasCanvasValues) {
+            if (hasBorderValues) setTargetValues = { ...setTargetValues, ...selectedCanvasBorder.value };
+            if (hasCanvasValues) setTargetValues = { ...setTargetValues, fill: selectedCanvasFill.value, sides: selectedCanvasSides.value, rotation: selectedCanvasAngle.value };
+        }
+        else {
+            setTargetValues = { ...defaultValues };
+        }
+
+        if (setTargetValues) {
+            selectedCanvasFill.value = setTargetValues.fill;
+            selectedCanvasSides.value = setTargetValues.sides;
+            selectedCanvasAngle.value = setTargetValues.rotation;
+            
+            selectedCanvasBorder.value = {
+                stroke: setTargetValues.stroke,
+                strokeWidth: setTargetValues.strokeWidth,
+            };
+        }
     }
     
     async function setCanvas() {
@@ -232,6 +245,9 @@ export const useCanvasStore = defineStore('canvas', () => {
         history.value = [];
         selectedBackgroundId.value = 'circleBackground';
         selectedBackgroundNode.value = null;
+        selectedCanvasFill.value = '#fff';
+        selectedCanvasSides.value = 3;
+        selectedCanvasAngle.value = 0;
         selectedCanvasBorder.value = {};
         changeCanvas('circle');
     }
