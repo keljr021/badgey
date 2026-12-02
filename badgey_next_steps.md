@@ -6,8 +6,6 @@ Badgey Next Steps
 
 
 - Resolve these issues found:
-    - Canvas: Border stroke and color doesn't load when switching canvas types
-    - Text: Should auto-update text when typing
 
 
   - Navbar - Submenu issue with clicking links even when hidden

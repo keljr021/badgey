@@ -87,7 +87,7 @@ export const line = {
 export const text = {
     x: 50,
     y: 50,
-    text: 'Hello world!',
+    text: 'New Text here',
     fontFamily: 'Arial',
     fontSize: 24,
     draggable: true,

@@ -133,7 +133,7 @@ watch(() => node.value, () => {
   <div ref="menuRef" class="floatbox-text">
     <div class="floatbox-text-input">
       Input: <br />
-      <UTextarea v-model="textInput" @change="updateText('input')" :rows="2" class="w-60 py-2" />
+      <UTextarea v-model="textInput" @update:modelValue="updateText('input')" :rows="2" class="w-60 py-2" />
     </div>
     <div class="floatbox-text-menu">
       <div class="floatbox-text-menu-font">
