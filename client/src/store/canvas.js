@@ -119,7 +119,6 @@ export const useCanvasStore = defineStore('canvas', () => {
     async function addItem(input) {  
         let output = input;
         let timestamp = new Date().getTime();
-        let nodeIndex = nodes.value.length;
         
         let itemId = '';
         let inputType = input.type;
@@ -144,8 +143,6 @@ export const useCanvasStore = defineStore('canvas', () => {
                 itemId = input.type + timestamp;
                 break;
         }
-
-        itemId = itemId + '-' + nodeIndex;
 
         output.id = itemId;
         output.konvaValues = {
