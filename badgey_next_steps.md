@@ -3,9 +3,12 @@ Badgey Next Steps
 ========================================
 - Nice to have:
   - Make menus draggable, resizeable
+  - Lock shape (prevent dragging)
 
 
 - Resolve these issues found:
+  - Drafts: Circle shape doesn't open to the proper size when draft is loaded
+  - Canvas: Cannot change canvas shape after loading from draft
 
   - Navbar - Submenu issue with clicking links even when hidden
 
