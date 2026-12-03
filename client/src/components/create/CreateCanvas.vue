@@ -266,6 +266,25 @@ const setImportedNodes = async () => {
   transformerNode.nodes([]);
 };
 
+const getNodeKonvaConfig = (node) => {
+  const config = node.konvaValues;
+  if (node.type !== 'circle') return config;
+
+  const width = config.width;
+  const height = config.height;
+  if (!Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0) {
+    return config;
+  }
+
+  const radius = Math.min(width, height) / 2;
+  return {
+    ...config,
+    radius,
+    scaleX: width / (radius * 2),
+    scaleY: height / (radius * 2),
+  };
+};
+
 const deleteNode = async (id) => {
   await deleteItem(id);
   await refreshCanvas();
@@ -463,7 +482,7 @@ watch(() => nodesFromStore.value, (newVal) => {
               @transformend="(e) => handleTransformEnd(e, i)" 
               v-if="node.type === 'circle'" 
               :id="node.id" 
-              :config="node.konvaValues" 
+              :config="getNodeKonvaConfig(node)"
             />
 
             <v-rect
@@ -473,7 +492,7 @@ watch(() => nodesFromStore.value, (newVal) => {
               @transformend="(e) => handleTransformEnd(e, i)"
               v-if="node.type === 'rectangle'" 
               :id="node.id" 
-              :config="node.konvaValues" 
+              :config="getNodeKonvaConfig(node)" 
             />
 
             <v-regular-polygon
@@ -483,7 +502,7 @@ watch(() => nodesFromStore.value, (newVal) => {
               @transformend="(e) => handleTransformEnd(e, i)" 
               v-if="node.type === 'polygon'" 
               :id="node.id" 
-              :config="node.konvaValues" 
+              :config="getNodeKonvaConfig(node)" 
             />
             
 
@@ -494,7 +513,7 @@ watch(() => nodesFromStore.value, (newVal) => {
               @transformend="(e) => handleTransformEnd(e, i)" 
               v-if="node.type === 'line'" 
               :id="node.id" 
-              :config="node.konvaValues" 
+              :config="getNodeKonvaConfig(node)" 
             />
             
             <v-text 
@@ -504,7 +523,7 @@ watch(() => nodesFromStore.value, (newVal) => {
               @transformend="(e) => handleTransformEnd(e, i)" 
               v-if="node.type === 'text'" 
               :id="node.id" 
-              :config="node.konvaValues" 
+              :config="getNodeKonvaConfig(node)" 
             />
               
             <v-image
