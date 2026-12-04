@@ -6,6 +6,7 @@ import { ruruHTML } from 'ruru/server';
 import { v4 as uuidv4 } from 'uuid';
 import bcrypt from 'bcrypt';
 
+import multer from 'multer';
 import express from 'express';
 import cors from 'cors';
 
@@ -124,14 +125,25 @@ const schema = buildSchema(
 );
  
 // The root provides a resolver function for each API endpoint
+const badgeFields = {
+  id: Badge.id,
+  userId: Badge.userId,
+  name: Badge.name,
+  description: Badge.description,
+  createdAt: Badge.createdAt,
+  isDraft: Badge.isDraft,
+  status: Badge.status,
+  rejectReason: Badge.rejectReason,
+};
+
 const root = {
   async badges() {
-    const badges = await db.select().from(Badge);
+    const badges = await db.select(badgeFields).from(Badge);
     return badges;
   },
 
   async badge({ id }) {
-    const targetBadges = await db.select()
+    const targetBadges = await db.select(badgeFields)
       .from(Badge)
       .where(eq(Badge.id, id))
       .limit(1);
@@ -154,7 +166,7 @@ const root = {
 
     await db.insert(Badge).values(badgeInfo);
 
-    const target = await db.select()
+    const target = await db.select(badgeFields)
       .from(Badge)
       .where(eq(Badge.id, newBadgeId))
       .limit(1);
@@ -168,7 +180,7 @@ const root = {
       .set(input)
       .where(eq(Badge.id, id));
 
-    const target = await db.select()
+    const target = await db.select(badgeFields)
       .from(Badge)
       .where(eq(Badge.id, id))
       .limit(1);
@@ -353,6 +365,12 @@ const root = {
 
 };
  
+// Keep the uploaded Blob in memory as a Node Buffer
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 50 * 1024 * 1024 }, // Allow up to 50MB
+});
+
 const app = express();
 app.use(cors());
  
@@ -368,6 +386,40 @@ app.all(
 app.get('/', (_req, res) => {
   res.type('html');
   res.end(ruruHTML({ endpoint: '/graphql' }));
+});
+
+app.get('/image/:id', async (req, res) => {
+  const [badgeImg] = await db.select({ image: Badge.image })
+    .from(Badge)
+    .where(eq(Badge.id, req.params.id))
+    .limit(1);
+
+  if (!badgeImg || !badgeImg.image) {
+    return res.status(404).send('Image not found');
+  }
+
+  res.setHeader('Content-Type', 'image/png');
+  res.send(badgeImg.image);
+});
+
+app.post('/upload', upload.single('file'), async (req, res) => {
+  if (!req.file) {
+    return res.status(400).json({ error: 'No Blob file received' });
+  }
+
+  console.log('-- [upload] req.body: ', req.body);
+
+  const badge = await root.createBadge({
+    input: {
+      userId: req.body.userId,
+      image: req.file.buffer,
+      name: req.body.name,
+      description: req.body.description,
+      isDraft: false,
+    }
+  });
+
+  res.json({ createBadge: badge });
 });
 
 app.listen(4000, () =>

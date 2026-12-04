@@ -7,16 +7,15 @@ Badgey Next Steps
 
 
 - Resolve these issues found:
-  - Drafts: Circle shape doesn't open to the proper size when draft is loaded
-  - Canvas: Cannot change canvas shape after loading from draft
-
   - Navbar - Submenu issue with clicking links even when hidden
+
+  - Admin
+    - Add User object from GraphQL call, figure out why user data is not being set
+    - Figure out why created date is not being set
+    - Add a way to check if an image is available from ID for tables
 
 
 - Create Canvas store for functions
- 
-  - Add Save/Load/Delete Draft to database
-
   - Add Publish workflow
 
 

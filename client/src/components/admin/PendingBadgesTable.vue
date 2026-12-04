@@ -1,13 +1,17 @@
 <script setup>
 import { getImageSrc } from '../../assets/js/imgHelpers.js'
-import { defineEmits, h, resolveComponent, ref, onMounted } from 'vue'
+import { defineEmits, h, resolveComponent, ref, onMounted, computed } from 'vue'
 
 import { useBadgeStore } from '../../store/badge.js'
+import { useUserStore } from '../../store/user.js'
+
+const { VITE_POST_URL } = import.meta.env;
 
 const UBadge = resolveComponent('UBadge');
 const emits = defineEmits(['update-count']);
 
 const badgeStore = useBadgeStore();
+const userStore = useUserStore();
 
 const viewBadge = ref(null);
 
@@ -42,7 +46,7 @@ const tableColumns = [
         h('div', {}, [
           h('img', {
             // src: row.original.image ? getImageSrc(row.original.image) : getImageSrc('badgey_brad.png'),
-            src: getImageSrc('custom_badge1.png'),
+            src: row.original.imageSrc,
             alt: row.original.name,
             class: 'h-10 rounded-full'
           })
@@ -179,7 +183,7 @@ onMounted(async () => {
             </div>
             <div class="modal-info">
               <div class="modal-image">
-                <img :src="getImageSrc('custom_badge1.png')" alt="User Image" />
+                <img :src="viewBadge.imageSrc" alt="User Image" />
                 <div class="modal-text-view-text">
                   <div class="modal-text-view-text-header">Description:</div>
                   <div class="modal-text-view-text-info">{{ viewBadge.description }}</div>
@@ -188,7 +192,7 @@ onMounted(async () => {
               <div class="modal-text-view">
                 <div class="modal-text-view-text">
                   <div class="modal-text-view-text-header">Author:</div>
-                  <div class="modal-text-view-text-info">{{ ' - ' }}</div>
+                  <div class="modal-text-view-text-info">{{ 'x' }}</div>
                 </div>
                 <div class="modal-text-view-text">
                   <div class="modal-text-view-text-header">Status:</div>

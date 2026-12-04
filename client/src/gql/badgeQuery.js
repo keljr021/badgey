@@ -5,7 +5,6 @@ query Badges {
         userId
         name
         description
-        image
         createdAt
         isDraft
         status
@@ -14,7 +13,6 @@ query Badges {
             id
             name
             username
-            image
         }
     }
 }
@@ -27,7 +25,6 @@ query badge($id: String) {
         userId
         name
         description
-        image
         createdAt
         isDraft
         status
@@ -36,7 +33,6 @@ query badge($id: String) {
             id
             name
             username
-            image
         }
     }
 }
@@ -49,7 +45,6 @@ mutation createBadge($input: BadgeInfo) {
         userId
         name
         description
-        image
         createdAt
         isDraft
         status
@@ -65,7 +60,6 @@ mutation updateBadge($id: String, $input: BadgeInfo) {
         userId
         name
         description
-        image
         createdAt
         isDraft
         status

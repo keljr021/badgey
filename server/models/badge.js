@@ -5,6 +5,12 @@ const customLongBlob = customType({
   dataType() {
     return 'LONGBLOB';
   },
+  toDriver(value) {
+    return value;
+  },
+  fromDriver(value) {
+    return value;
+  },
 });
 
 export const Badge = mysqlTable('badges', {
