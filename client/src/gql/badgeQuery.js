@@ -10,6 +10,8 @@ query Badges {
         isDraft
         status
         rejectReason
+        canvas
+        nodes
         author {
             id
             name

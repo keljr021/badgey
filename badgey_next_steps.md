@@ -10,7 +10,6 @@ Badgey Next Steps
   - Navbar - Submenu issue with clicking links even when hidden
 
   - Admin
-    - Figure out why created date is not being set
     - Add a way to check if an image is available from ID for tables
 
 

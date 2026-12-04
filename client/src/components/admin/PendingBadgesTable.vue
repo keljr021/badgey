@@ -45,9 +45,9 @@ const tableColumns = [
       return h('div', { class: 'flex items-center gap-3' }, [
         h('div', {}, [
           h('img', {
-            src: row.original.imageSrc,
+            src: (row.original.canvas && row.original.nodes) ? row.original.imageSrc : getImageSrc('default-badge.png'),
             alt: row.original.name,
-            class: 'h-10 rounded-full'
+            class: 'h-10'
           })
         ]),
         h('div', undefined, [
@@ -193,7 +193,7 @@ onMounted(async () => {
             </div>
             <div class="modal-info">
               <div class="modal-image">
-                <img :src="viewBadge.imageSrc" alt="User Image" />
+                <img :src="(viewBadge.canvas && viewBadge.nodes) ? viewBadge.imageSrc : getImageSrc('default-badge.png')" alt="User Image" />
                 <div class="modal-text-view-text">
                   <div class="modal-text-view-text-header">Description:</div>
                   <div class="modal-text-view-text-info">{{ viewBadge.description }}</div>
@@ -202,7 +202,7 @@ onMounted(async () => {
               <div class="modal-text-view">
                 <div class="modal-text-view-text">
                   <div class="modal-text-view-text-header">Author:</div>
-                  <div class="modal-text-view-text-info">{{ viewBadge.author.name }}</div>
+                  <div class="modal-text-view-text-info">{{ viewBadge.author ? viewBadge.author.name : '-' }}</div>
                 </div>
                 <div class="modal-text-view-text">
                   <div class="modal-text-view-text-header">Status:</div>

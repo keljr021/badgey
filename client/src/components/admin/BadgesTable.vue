@@ -42,10 +42,9 @@ const tableColumns = [
       return h('div', { class: 'flex items-center gap-3' }, [
         h('div', {}, [
           h('img', {
-            // src: row.original.image ? getImageSrc(row.original.image) : getImageSrc('badgey_brad.png'),
-            src: getImageSrc('custom_badge1.png'),
+            src: (row.original.canvas && row.original.nodes) ? row.original.imageSrc : getImageSrc('default-badge.png'),
             alt: row.original.name,
-            class: 'h-10 rounded-full'
+            class: 'h-10'
           })
         ]),
         h('div', undefined, [

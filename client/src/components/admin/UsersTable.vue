@@ -51,9 +51,9 @@ const tableColumns = [
       return h('div', { class: 'flex items-center gap-3' }, [
         h('div', {}, [
           h('img', {
-            src: row.original.image ? getImageSrc(row.original.image) : getImageSrc('badgey_brad.png'),
+            src: row.original.image ? row.original.image : getImageSrc('default-user.png'),
             alt: row.original.username,
-            class: 'w-10 h-10 rounded-full'
+            class: 'w-10 h-10'
           })
         ]),
         h('div', undefined, [
