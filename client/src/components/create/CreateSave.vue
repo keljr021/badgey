@@ -28,7 +28,7 @@ const selectedDraft = ref(null);
 
 const badgeImageUrl = ref(null);
 const badgeImageElement = ref(null);
-const badgeName = ref('Created Badge');
+const badgeName = ref('Created Badge 2');
 const badgeDescription = ref('This was a created badge using the Badgey app.');
 const badgeNew = ref(null);
 

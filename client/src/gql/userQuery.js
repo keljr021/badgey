@@ -14,7 +14,8 @@ query Users {
     username
     lastLogin
     isLocked
-    badges {
+    ownedBadges
+    badgesAuthored {
       id
       authorId
       name
@@ -24,6 +25,17 @@ query Users {
       isDraft
       status
       rejectReason
+      canvas
+      nodes
+    }
+    draftsAuthored {
+      id
+      authorId
+      name
+      canvas
+      nodes
+      createdAt
+      updatedAt
     }
   }
 }
@@ -46,7 +58,19 @@ query User($id: String) {
     lastLogin
     isEmailVerified
     isLocked
-    badges {
+    ownedBadges
+    badgesAuthored {
+      id
+      authorId
+      name
+      description
+      image
+      createdAt
+      isDraft
+      status
+      rejectReason
+    }
+    draftsAuthored {
       id
       authorId
       name
@@ -78,7 +102,19 @@ query loginUser($username: String, $password: String) {
     password
     lastLogin
     isLocked
-    badges {
+    ownedBadges
+    badgesAuthored {
+      id
+      authorId
+      name
+      description
+      image
+      createdAt
+      isDraft
+      status
+      rejectReason
+    }
+    draftsAuthored {
       id
       authorId
       name
@@ -148,6 +184,29 @@ mutation UpdateUser ($id: String, $input: UserInfo) {
     lastLogin
     isEmailVerified
     isLocked
+    ownedBadges
+    badgesAuthored {
+      id
+      authorId
+      name
+      description
+      image
+      createdAt
+      isDraft
+      status
+      rejectReason
+    }
+    draftsAuthored {
+      id
+      authorId
+      name
+      description
+      image
+      createdAt
+      isDraft
+      status
+      rejectReason
+    }
   }
 }
 `;

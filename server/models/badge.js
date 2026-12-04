@@ -1,5 +1,5 @@
 import { sql } from 'drizzle-orm';
-import { customType, mysqlTable, char, varchar, text, tinyint, datetime } from 'drizzle-orm/mysql-core';
+import { customType, mysqlTable, char, varchar, text, tinyint, datetime, json } from 'drizzle-orm/mysql-core';
 
 const customLongBlob = customType({
   dataType() {
@@ -26,4 +26,6 @@ export const Badge = mysqlTable('badges', {
   createdAt: datetime('createdAt', { mode: 'string', fsp: 3 })
     .default(sql`CURRENT_TIMESTAMP(3)`),
   isDraft: tinyint('isDraft'),
+  canvas: json(),
+  nodes: json(),
 });

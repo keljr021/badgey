@@ -30,8 +30,8 @@ const schema = buildSchema(
     isDraft: Boolean
     status: String
     rejectReason: String
-    canvas: JSON
-    nodes: JSON
+    canvas: String
+    nodes: String
     author: User
   }
 
@@ -45,9 +45,8 @@ const schema = buildSchema(
     status: String
     rejectReason: String
     createdAt: String
-    canvas: JSON
-    nodes: JSON
-    author: User
+    canvas: String
+    nodes: String
   }
 
   type User {
@@ -65,8 +64,9 @@ const schema = buildSchema(
     lastLogin: String
     isEmailVerified: Boolean
     isLocked: Boolean
-    ownedBadges: JSON
+    ownedBadges: String
     badgesAuthored: [Badge]
+    draftsAuthored: [Draft]
   }
 
   input UserInfo {
@@ -84,8 +84,8 @@ const schema = buildSchema(
     lastLogin: String
     isEmailVerified: Boolean
     isLocked: Boolean
-    ownedBadges: JSON
     badgesAuthored: [Badge]
+    draftsAuthored: [Draft]
   }
 
   type Draft {
@@ -134,32 +134,51 @@ const schema = buildSchema(
 );
  
 // The root provides a resolver function for each API endpoint
-const badgeFields = {
-  id: Badge.id,
-  authorId: Badge.authorId,
-  name: Badge.name,
-  description: Badge.description,
-  createdAt: Badge.createdAt,
-  isDraft: Badge.isDraft,
-  status: Badge.status,
-  rejectReason: Badge.rejectReason,
-  canvas: Badge.canvas,
-  nodes: Badge.nodes,
-  author: Badge.author,
+const badgeQueryOptions = {
+  columns: {
+    id: true,
+    authorId: true,
+    name: true,
+    description: true,
+    createdAt: true,
+    isDraft: true,
+    status: true,
+    rejectReason: true,
+    canvas: true,
+    nodes: true,
+  },
+  with: {
+    author: {
+      columns: {
+        id: true,
+        userType: true,
+        name: true,
+        username: true,
+        email: true,
+        dob: true,
+        company: true,
+        description: true,
+        createdAt: true,
+        lastLogin: true,
+        isEmailVerified: true,
+        isLocked: true,
+        ownedBadges: true,
+      },
+    },
+  },
 };
 
 const root = {
   async badges() {
-    const badges = await db.select(badgeFields).from(Badge);
+    const badges = await db.query.badges.findMany(badgeQueryOptions);
     return badges;
   },
 
   async badge({ id }) {
-    const targetBadges = await db.select(badgeFields)
-      .from(Badge)
-      .where(eq(Badge.id, id))
-      .limit(1);
-    return targetBadges[0];
+    return db.query.badges.findFirst({
+      ...badgeQueryOptions,
+      where: eq(Badge.id, id),
+    });
   },
 
   async createBadge({ input }) {
@@ -183,12 +202,10 @@ const root = {
 
     await db.insert(Badge).values(badgeInfo);
 
-    const target = await db.select(badgeFields)
-      .from(Badge)
-      .where(eq(Badge.id, newBadgeId))
-      .limit(1);
-
-    return target[0];
+    return db.query.badges.findFirst({
+      ...badgeQueryOptions,
+      where: eq(Badge.id, newBadgeId),
+    });
   },
 
   async updateBadge({ id, input }) {
@@ -197,12 +214,10 @@ const root = {
       .set(input)
       .where(eq(Badge.id, id));
 
-    const target = await db.select(badgeFields)
-      .from(Badge)
-      .where(eq(Badge.id, id))
-      .limit(1);
-
-    return target[0];
+    return db.query.badges.findFirst({
+      ...badgeQueryOptions,
+      where: eq(Badge.id, id),
+    });
   },
 
   async deleteBadge({ id }) {
@@ -211,16 +226,23 @@ const root = {
   },
 
   async users() {
-    const users = await db.select().from(User);
+    const users = await db.query.users.findMany({
+      with: {
+        badgesAuthored: true,
+        draftsAuthored: true,
+      },
+    });
     return users;
   },
 
   async user({ id }) {
-    const targetUsers = await db.select()
-      .from(User)
-      .where(eq(User.id, id))
-      .limit(1);
-      return targetUsers[0];
+    return db.query.users.findFirst({
+      where: eq(User.id, id),
+      with: {
+        badgesAuthored: true,
+        draftsAuthored: true,
+      },
+    });
   },
 
   async searchUsers({ query }) {

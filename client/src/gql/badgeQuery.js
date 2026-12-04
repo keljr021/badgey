@@ -9,7 +9,7 @@ query Badges {
         isDraft
         status
         rejectReason
-        users {
+        author {
             id
             name
             username
@@ -29,7 +29,9 @@ query badge($id: String) {
         isDraft
         status
         rejectReason
-        user {
+        canvas
+        nodes
+        author {
             id
             name
             username
@@ -49,6 +51,8 @@ mutation createBadge($input: BadgeInfo) {
         isDraft
         status
         rejectReason
+        canvas
+        nodes
     }
 }
 `;
@@ -64,6 +68,8 @@ mutation updateBadge($id: String, $input: BadgeInfo) {
         isDraft
         status
         rejectReason
+        canvas
+        nodes
     }
 }
 `;
