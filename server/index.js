@@ -1,7 +1,7 @@
 import { buildSchema } from 'graphql';
 import { createHandler } from 'graphql-http/lib/use/express';
 import { db } from './drizzle.js'
-import { eq, or, like, sql } from 'drizzle-orm';
+import { relations, eq, or, like, sql } from 'drizzle-orm';
 import { ruruHTML } from 'ruru/server';
 import { v4 as uuidv4 } from 'uuid';
 import bcrypt from 'bcrypt';
@@ -13,6 +13,7 @@ import cors from 'cors';
 import { User } from './models/user.js';
 import { Badge } from './models/badge.js';
 import { Draft } from './models/drafts.js';
+// import { Relations } from './models/relations.js';
  
 // Construct a schema, using GraphQL schema language
 const schema = buildSchema(
@@ -21,7 +22,7 @@ const schema = buildSchema(
 
   type Badge {
     id: String
-    userId: String
+    authorId: String
     image: Upload
     name: String
     description: String
@@ -29,12 +30,14 @@ const schema = buildSchema(
     isDraft: Boolean
     status: String
     rejectReason: String
-    users: [User]
+    canvas: JSON
+    nodes: JSON
+    author: User
   }
 
   input BadgeInfo {
     id: String
-    userId: String
+    authorId: String
     image: Upload
     name: String
     description: String
@@ -42,6 +45,9 @@ const schema = buildSchema(
     status: String
     rejectReason: String
     createdAt: String
+    canvas: JSON
+    nodes: JSON
+    author: User
   }
 
   type User {
@@ -59,7 +65,8 @@ const schema = buildSchema(
     lastLogin: String
     isEmailVerified: Boolean
     isLocked: Boolean
-    badges: [Badge]
+    badgesOwned: [Badge]
+    badgesAuthored: [Badge]
   }
 
   input UserInfo {
@@ -77,11 +84,13 @@ const schema = buildSchema(
     lastLogin: String
     isEmailVerified: Boolean
     isLocked: Boolean
+    badgesOwned: [Badge]
+    badgesAuthored: [Badge]
   }
 
   type Draft {
     id: String
-    userId: String
+    authorId: String
     name: String
     canvas: String
     nodes: String
@@ -91,7 +100,7 @@ const schema = buildSchema(
 
   input DraftInfo {
     id: String
-    userId: String
+    authorId: String
     name: String
     canvas: String
     nodes: String
@@ -127,13 +136,16 @@ const schema = buildSchema(
 // The root provides a resolver function for each API endpoint
 const badgeFields = {
   id: Badge.id,
-  userId: Badge.userId,
+  authorId: Badge.authorId,
   name: Badge.name,
   description: Badge.description,
   createdAt: Badge.createdAt,
   isDraft: Badge.isDraft,
   status: Badge.status,
   rejectReason: Badge.rejectReason,
+  canvas: Badge.canvas,
+  nodes: Badge.nodes,
+  author: Badge.author,
 };
 
 const root = {
@@ -153,15 +165,20 @@ const root = {
   async createBadge({ input }) {
     const newBadgeId = uuidv4();
 
+    const canvasData = input.canvas ? input.canvas : null;
+    const nodesData = input.nodes ? input.nodes : null;
+
     const badgeInfo = {
       id: newBadgeId,
-      userId: input.userId,
+      authorId: input.authorId,
       image: input.image,
       name: input.name,
       description: input.description,
       status: 'P',
       isDraft: input.isDraft,
-      rejectReason: ''
+      rejectReason: '',
+      canvas: canvasData,
+      nodes: nodesData,
     };
 
     await db.insert(Badge).values(badgeInfo);
@@ -222,9 +239,9 @@ const root = {
   },
 
   async createUser({ input }) {
-    const newUserId = uuidv4();
+    const newauthorId = uuidv4();
 
-    input.id = newUserId;
+    input.id = newauthorId;
     input.password = await bcrypt.hash(input.password, 10);
     input.dob = new Date(input.dob);
     input.createdAt = sql`NOW()`;
@@ -234,7 +251,7 @@ const root = {
 
     const target = await db.select()
       .from(User)
-      .where(eq(User.id, newUserId))
+      .where(eq(User.id, newauthorId))
       .limit(1);
 
     return target[0];
@@ -322,7 +339,7 @@ const root = {
 
     const draftInfo = {
       id: newDraftId,
-      userId: input.userId,
+      authorId: input.authorId,
       name: input.name,
       canvas: input.canvas,
       nodes: input.nodes,
@@ -411,7 +428,7 @@ app.post('/upload', upload.single('file'), async (req, res) => {
 
   const badge = await root.createBadge({
     input: {
-      userId: req.body.userId,
+      authorId: req.body.authorId,
       image: req.file.buffer,
       name: req.body.name,
       description: req.body.description,

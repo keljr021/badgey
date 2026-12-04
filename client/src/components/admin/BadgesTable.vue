@@ -138,7 +138,7 @@ async function saveBadge() {
   await badgeStore.modifyBadge(viewBadge.value.id, {
     name: updatedBadge.value.name,
     description: updatedBadge.value.description,
-    userId: updatedBadge.value.userId,
+    authorId: updatedBadge.value.authorId,
     status: updatedBadge.value.status,
     rejectReason: updatedBadge.value.rejectReason
   });

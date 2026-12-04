@@ -66,7 +66,7 @@ export const useDraftStore = defineStore('draft', () => {
         };
 
         const input = {
-            userId: userStore.loggedInUser.id,
+            authorId: userStore.loggedInUser.id,
             name: name,
             canvas: JSON.stringify(canvas),
             nodes: JSON.stringify(canvasStore.nodes),

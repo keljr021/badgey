@@ -80,7 +80,7 @@ export const useBadgeStore = defineStore('badge', () =>{
     }
 
     async function addBadge(input) {
-        input.append('userId', userStore.loggedInUser.id);
+        input.append('authorId', userStore.loggedInUser.id);
         const data = await uploadNewBadge(input);
         const targetBadge = data.createBadge;
         return targetBadge;

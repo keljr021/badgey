@@ -2,7 +2,7 @@ export const fetchBadges = `
 query Badges {
     badges {
         id
-        userId
+        authorId
         name
         description
         createdAt
@@ -22,7 +22,7 @@ export const findBadge = `
 query badge($id: String) {
     badge(id: $id) {
         id
-        userId
+        authorId
         name
         description
         createdAt
@@ -42,7 +42,7 @@ export const createBadge = `
 mutation createBadge($input: BadgeInfo) {
     createBadge(input: $input) {
         id
-        userId
+        authorId
         name
         description
         createdAt
@@ -57,7 +57,7 @@ export const updateBadge = `
 mutation updateBadge($id: String, $input: BadgeInfo) {
     updateBadge(id: $id, input: $input) {
         id
-        userId
+        authorId
         name
         description
         createdAt

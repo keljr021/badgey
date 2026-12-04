@@ -97,28 +97,28 @@ export const useUserStore = defineStore('user', () => {
 
     async function saveSettings(updatedInfo) {
         const rawUser = loggedInUser.value ? toRaw(loggedInUser.value) : null;
-        let userId = rawUser && (rawUser.id || rawUser._id) || (loggedInUser.value && loggedInUser.value.id);
+        let authorId = rawUser && (rawUser.id || rawUser._id) || (loggedInUser.value && loggedInUser.value.id);
 
         // If id isn't available, try to resolve via username using searchUsers
-        if (!userId && loggedInUser.value && loggedInUser.value.username) {
+        if (!authorId && loggedInUser.value && loggedInUser.value.username) {
             try {
                 const found = await callServer(searchUsers, { query: `username='${loggedInUser.value.username}'` });
                 if (found && Array.isArray(found.searchUsers) && found.searchUsers.length > 0) {
-                    userId = found.searchUsers[0].id || found.searchUsers[0]._id;
+                    authorId = found.searchUsers[0].id || found.searchUsers[0]._id;
                     // update local store with resolved id for future calls
-                    if (loggedInUser.value) loggedInUser.value.id = userId;
+                    if (loggedInUser.value) loggedInUser.value.id = authorId;
                 }
             } catch (err) {
                 console.error('saveSettings: error resolving user by username', err);
             }
         }
 
-        if (!userId) {
+        if (!authorId) {
             console.error('saveSettings: no user id available to update settings');
             return false;
         }
 
-        const updateUserCall = await callServer(updateUser, { id: userId, input: updatedInfo });
+        const updateUserCall = await callServer(updateUser, { id: authorId, input: updatedInfo });
 
         if (updateUserCall && updateUserCall.updateUser) {
             loggedInUser.value = updateUserCall.updateUser;

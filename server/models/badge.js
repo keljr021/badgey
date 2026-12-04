@@ -17,7 +17,7 @@ export const Badge = mysqlTable('badges', {
   id: varchar('id', { length: 36 })
     .notNull()
     .primaryKey(),
-  userId: varchar('userId', { length: 36 }).notNull(),
+  authorId: varchar('authorId', { length: 36 }).notNull(),
   image: customLongBlob('image'),
   name: varchar('name', { length: 255 }),
   description: text('description'),

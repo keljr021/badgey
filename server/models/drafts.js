@@ -11,7 +11,7 @@ export const Draft = mysqlTable('drafts', {
   id: varchar('id', { length: 36 })
     .notNull()
     .primaryKey(),
-  userId: varchar('userId', { length: 36 }).notNull(),
+  authorId: varchar('authorId', { length: 36 }).notNull(),
   name: varchar('name', { length: 255 }),
   canvas: json(),
   nodes: json(),

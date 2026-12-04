@@ -2,7 +2,7 @@ export const fetchDrafts = `
 query Drafts {
   drafts {
     id
-    userId
+    authorId
     name
     canvas
     nodes
@@ -16,7 +16,7 @@ export const findDraft = `
 query Draft($id: String) {
   draft(id: $id) {
     id
-    userId
+    authorId
     name
     canvas
     nodes
@@ -30,7 +30,7 @@ export const createDraft = `
 mutation createDraft($input: DraftInfo) {
   createDraft(input: $input) {
     id
-    userId
+    authorId
     name
     canvas
     nodes
@@ -44,7 +44,7 @@ export const updateDraft = `
 mutation UpdateDraft ($id: String, $input: DraftInfo) {
   updateDraft(id: $id, input: $input) {
     id
-    userId
+    authorId
     name
     canvas
     nodes

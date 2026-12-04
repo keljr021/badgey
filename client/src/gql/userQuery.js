@@ -16,7 +16,7 @@ query Users {
     isLocked
     badges {
       id
-      userId
+      authorId
       name
       description
       image
@@ -48,7 +48,7 @@ query User($id: String) {
     isLocked
     badges {
       id
-      userId
+      authorId
       name
       description
       image
@@ -80,7 +80,7 @@ query loginUser($username: String, $password: String) {
     isLocked
     badges {
       id
-      userId
+      authorId
       name
       description
       image
