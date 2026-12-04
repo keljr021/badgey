@@ -9,10 +9,6 @@ Badgey Next Steps
 - Resolve these issues found:
   - Navbar - Submenu issue with clicking links even when hidden
 
-  - Admin
-    - Add a way to check if an image is available from ID for tables
-
-
 - Create Canvas store for functions
   - Add Publish workflow
 
