@@ -1,5 +1,5 @@
 import { sql } from 'drizzle-orm';
-import { customType, mysqlTable, char, varchar, date, text, datetime, tinyint } from 'drizzle-orm/mysql-core';
+import { customType, mysqlTable, char, varchar, date, text, datetime, tinyint, json } from 'drizzle-orm/mysql-core';
 
 const customLongBlob = customType({
   dataType() {
@@ -26,5 +26,5 @@ export const User = mysqlTable('users', {
       .default(sql`CURRENT_TIMESTAMP(3)`),
   isEmailVerified: tinyint('isEmailVerified'),
   isLocked: tinyint('isLocked'),
-
+  ownedBadges: json(),
 });

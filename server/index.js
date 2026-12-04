@@ -13,7 +13,7 @@ import cors from 'cors';
 import { User } from './models/user.js';
 import { Badge } from './models/badge.js';
 import { Draft } from './models/drafts.js';
-// import { Relations } from './models/relations.js';
+import { Relations } from './models/relations.js';
  
 // Construct a schema, using GraphQL schema language
 const schema = buildSchema(
@@ -65,7 +65,7 @@ const schema = buildSchema(
     lastLogin: String
     isEmailVerified: Boolean
     isLocked: Boolean
-    badgesOwned: [Badge]
+    ownedBadges: JSON
     badgesAuthored: [Badge]
   }
 
@@ -84,7 +84,7 @@ const schema = buildSchema(
     lastLogin: String
     isEmailVerified: Boolean
     isLocked: Boolean
-    badgesOwned: [Badge]
+    ownedBadges: JSON
     badgesAuthored: [Badge]
   }
 
