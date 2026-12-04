@@ -21,10 +21,9 @@ export const User = mysqlTable('users', {
   company: varchar('company', { length: 255 }),
   description: text('description'),
   createdAt: datetime('createdAt', { mode: 'string', fsp: 3 })
-      .default(sql`CURRENT_TIMESTAMP(3)`),
+      .default(sql`CURRENT_TIMESTAMP(3)`).notNull(),
   lastLogin: datetime('lastLogin', { mode: 'string', fsp: 3 })
-      .default(sql`CURRENT_TIMESTAMP(3)`),
+      .default(sql`CURRENT_TIMESTAMP(3)`).notNull(),
   isEmailVerified: tinyint('isEmailVerified'),
   isLocked: tinyint('isLocked'),
-  ownedBadges: json(),
 });

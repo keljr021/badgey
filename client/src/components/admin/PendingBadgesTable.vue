@@ -45,7 +45,6 @@ const tableColumns = [
       return h('div', { class: 'flex items-center gap-3' }, [
         h('div', {}, [
           h('img', {
-            // src: row.original.image ? getImageSrc(row.original.image) : getImageSrc('badgey_brad.png'),
             src: row.original.imageSrc,
             alt: row.original.name,
             class: 'h-10 rounded-full'
@@ -61,7 +60,7 @@ const tableColumns = [
     accessoryKey: 'author',
     header: 'Author',
     cell: ({ row }) => {
-      const author = (row.original.users && row.original.users.length > 0) ? row.original.users[0].name : '-'; 
+      const author = (row.original.author && row.original.author.name) ? row.original.author.name : '-'; 
       return author;
     }
   },
@@ -99,6 +98,17 @@ const tableColumns = [
       }
       const createdAt = new Date(row.original.createdAt);
       return isNaN(createdAt.getTime()) ? '-' : createdAt.toLocaleDateString();
+    }
+  },
+  {
+    accessoryKey: 'updatedAt',
+    header: 'Last Updated',
+    cell: ({ row }) => {
+      if (row.original.updatedAt == null) {
+        return '-';
+      }
+      const updatedAt = new Date(row.original.updatedAt);
+      return isNaN(updatedAt.getTime()) ? '-' : updatedAt.toLocaleDateString();
     }
   },
     {
@@ -192,7 +202,7 @@ onMounted(async () => {
               <div class="modal-text-view">
                 <div class="modal-text-view-text">
                   <div class="modal-text-view-text-header">Author:</div>
-                  <div class="modal-text-view-text-info">{{ 'x' }}</div>
+                  <div class="modal-text-view-text-info">{{ viewBadge.author.name }}</div>
                 </div>
                 <div class="modal-text-view-text">
                   <div class="modal-text-view-text-header">Status:</div>
@@ -205,6 +215,10 @@ onMounted(async () => {
                 <div class="modal-text-view-text">
                   <div class="modal-text-view-text-header">Created Date:</div>
                   <div class="modal-text-view-text-info">{{ new Date(viewBadge.createdAt).toLocaleDateString() }}</div>
+                </div>
+                <div class="modal-text-view-text">
+                  <div class="modal-text-view-text-header">Last Updated:</div>
+                  <div class="modal-text-view-text-info">{{ new Date(viewBadge.updatedAt).toLocaleDateString() }}</div>
                 </div>
             </div> 
           </div>

@@ -18,8 +18,8 @@ const draftRelations = relations(Draft, ({ one }) => ({
 }));
 
 const userRelations = relations(User, ({ many }) => ({
-  badgesAuthored: many(Badge),
-  draftsAuthored: many(Draft),
+  badgesCreated: many(Badge),
+  draftsCreated: many(Draft),
 }));
 
 export const Relations = {

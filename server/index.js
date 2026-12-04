@@ -27,6 +27,7 @@ const schema = buildSchema(
     name: String
     description: String
     createdAt: String
+    updatedAt: String
     isDraft: Boolean
     status: String
     rejectReason: String
@@ -45,6 +46,7 @@ const schema = buildSchema(
     status: String
     rejectReason: String
     createdAt: String
+    updatedAt: String
     canvas: String
     nodes: String
   }
@@ -65,8 +67,8 @@ const schema = buildSchema(
     isEmailVerified: Boolean
     isLocked: Boolean
     ownedBadges: String
-    badgesAuthored: [Badge]
-    draftsAuthored: [Draft]
+    badgesCreated: [Badge]
+    draftsCreated: [Draft]
   }
 
   input UserInfo {
@@ -84,8 +86,6 @@ const schema = buildSchema(
     lastLogin: String
     isEmailVerified: Boolean
     isLocked: Boolean
-    badgesAuthored: [Badge]
-    draftsAuthored: [Draft]
   }
 
   type Draft {
@@ -132,6 +132,17 @@ const schema = buildSchema(
   }
 `
 );
+
+const serializeJsonString = (value) => (
+  value == null || typeof value === 'string' ? value : JSON.stringify(value)
+);
+
+for (const typeName of ['Badge', 'Draft']) {
+  const fields = schema.getType(typeName).getFields();
+  for (const fieldName of ['canvas', 'nodes']) {
+    fields[fieldName].resolve = (source) => serializeJsonString(source[fieldName]);
+  }
+}
  
 // The root provides a resolver function for each API endpoint
 const badgeQueryOptions = {
@@ -141,6 +152,7 @@ const badgeQueryOptions = {
     name: true,
     description: true,
     createdAt: true,
+    updatedAt: true,
     isDraft: true,
     status: true,
     rejectReason: true,
@@ -228,8 +240,8 @@ const root = {
   async users() {
     const users = await db.query.users.findMany({
       with: {
-        badgesAuthored: true,
-        draftsAuthored: true,
+        badgesCreated: true,
+        draftsCreated: true,
       },
     });
     return users;
@@ -239,8 +251,8 @@ const root = {
     return db.query.users.findFirst({
       where: eq(User.id, id),
       with: {
-        badgesAuthored: true,
-        draftsAuthored: true,
+        badgesCreated: true,
+        draftsCreated: true,
       },
     });
   },

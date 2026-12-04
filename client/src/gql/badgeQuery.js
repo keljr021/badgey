@@ -6,6 +6,7 @@ query Badges {
         name
         description
         createdAt
+        updatedAt
         isDraft
         status
         rejectReason
@@ -26,6 +27,7 @@ query badge($id: String) {
         name
         description
         createdAt
+        updatedAt
         isDraft
         status
         rejectReason
@@ -48,6 +50,7 @@ mutation createBadge($input: BadgeInfo) {
         name
         description
         createdAt
+        updatedAt
         isDraft
         status
         rejectReason
@@ -65,6 +68,7 @@ mutation updateBadge($id: String, $input: BadgeInfo) {
         name
         description
         createdAt
+        updatedAt
         isDraft
         status
         rejectReason

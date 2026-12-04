@@ -16,7 +16,7 @@ export const Draft = mysqlTable('drafts', {
   canvas: json(),
   nodes: json(),
   createdAt: datetime('createdAt', { mode: 'string', fsp: 3 })
-    .default(sql`CURRENT_TIMESTAMP(3)`),
+    .default(sql`CURRENT_TIMESTAMP(3)`).notNull(),
   updatedAt: datetime('updatedAt', { mode: 'string', fsp: 3 })
-    .default(sql`CURRENT_TIMESTAMP(3)`),
+    .default(sql`CURRENT_TIMESTAMP(3)`).notNull(),
 });

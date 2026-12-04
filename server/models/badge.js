@@ -24,8 +24,10 @@ export const Badge = mysqlTable('badges', {
   status: varchar('status', { length: 5 }),
   rejectReason: text('rejectReason'),
   createdAt: datetime('createdAt', { mode: 'string', fsp: 3 })
-    .default(sql`CURRENT_TIMESTAMP(3)`),
+    .default(sql`CURRENT_TIMESTAMP(3)`).notNull(),
   isDraft: tinyint('isDraft'),
+  updatedAt: datetime('updatedAt', { mode: 'string', fsp: 3 })
+    .default(sql`CURRENT_TIMESTAMP(3)`).notNull(),
   canvas: json(),
   nodes: json(),
 });
