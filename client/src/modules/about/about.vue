@@ -1,6 +1,6 @@
 <script setup>
 import { getImageSrc } from '@/utils/imgHelpers.js'
-import AboutSection from '../components/AboutSection.vue'
+import AboutSection from './partials/AboutSection.vue'
 
 </script>
 

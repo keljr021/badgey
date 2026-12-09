@@ -1,5 +1,5 @@
 <script setup>
-import TextSection from '../components/TextSection.vue'
+import TextSection from './partials/TextSection.vue'
 </script>
 
 <template>
