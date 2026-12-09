@@ -17,7 +17,7 @@ const draftStore = useDraftStore();
 const badgeStore = useBadgeStore();
 const userStore = useUserStore();
 
-const { stageRef, nodes } = storeToRefs(canvasStore);
+const { layerRef, nodes, canvasName, canvasDescription } = storeToRefs(canvasStore);
 const { loggedInUser } = storeToRefs(userStore);
 
 const openSaveDraftModal = ref(false);
@@ -28,8 +28,6 @@ const selectedDraft = ref(null);
 
 const badgeImageUrl = ref(null);
 const badgeImageElement = ref(null);
-const badgeName = ref('Created Badge 2');
-const badgeDescription = ref('This was a created badge using the Badgey app.');
 const badgeNew = ref(null);
 
 const toggleModal = (type, input) => {
@@ -48,7 +46,7 @@ const saveDraft = () => {
 
   const defaultName = 'draft' + new Date().getTime();
 
-  draftStore.addDraft(badgeName.value ? badgeName.value : defaultName);
+  draftStore.addDraft(canvasName.value ? canvasName.value : defaultName);
   toggleModal('draft', false);
   toggleModal('publish', false);
   toggleModal('success', false);
@@ -68,7 +66,7 @@ const todaysDate = () => {
 
 const convertStageToUrl = () => {
   //Creates PNG from Konva stage
-  badgeImageUrl.value = stageRef.value.getNode().toDataURL({
+  badgeImageUrl.value = layerRef.value.getNode().toDataURL({
     pixelRatio: 2
   });
 
@@ -80,16 +78,18 @@ const convertStageToUrl = () => {
 
 const submitBadge = async () => {
   console.log('publish badge clicked.');
+
+  emit('reset-lines');
   
-  const imageToBlob = await stageRef.value.getNode().toBlob({
+  const imageToBlob = await layerRef.value.getNode().toBlob({
     mimeType: 'image/png',
     pixelRatio: 2
   });
 
   const formData = new FormData();
   formData.append('file', imageToBlob, 'badge.png');
-  formData.append('name', badgeName.value);
-  formData.append('description', badgeDescription.value);
+  formData.append('name', canvasName.value);
+  formData.append('description', canvasDescription.value);
 
   const newBadge = await badgeStore.addBadge(formData);
 
@@ -150,13 +150,13 @@ const submitBadge = async () => {
               <div class="save-dialog-form-input">
                 <div class="save-dialog-form-input-header pb-2">Badge name: </div>
                 <div class="save-dialog-form-input-field">
-                  {{ badgeName }}
+                  {{ canvasName }}
                 </div>
               </div>
               <div class="save-dialog-form-input">
                 <div class="save-dialog-form-input-header py-2">Description: </div>
                 <div class="save-dialog-form-input-field">
-                  {{ badgeDescription }}
+                  {{ canvasDescription }}
                 </div>
               </div>
               <div class="save-dialog-form-input">

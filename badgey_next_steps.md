@@ -9,6 +9,10 @@ Badgey Next Steps
   - Name and description of badge
   - Auto populate name for draft when saving
 
+- Create
+  - Publish: Background is gray when image is generated
+  - Publish: Transformer square is not hidden when image is generated
+  - Add download image button
 
 - Resolve these issues found:
   - Navbar - Submenu issue with clicking links even when hidden

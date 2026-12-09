@@ -23,6 +23,9 @@ export const useCanvasStore = defineStore('canvas', () => {
     const nodes = ref([]);
     const selectedNode = ref(null);
 
+    const canvasName = ref('');
+    const canvasDescription = ref('');
+
     const selectedCanvas = ref('circle');
     const selectedBackgroundId = ref('');
     const selectedBackgroundNode = ref({});
@@ -315,6 +318,8 @@ export const useCanvasStore = defineStore('canvas', () => {
         historyStep, 
         loading, 
         canvasLayer, 
+        canvasName,
+        canvasDescription,
         selectedCanvas, 
         selectedBackgroundId,
         selectedBackgroundNode,

@@ -49,7 +49,7 @@
     position: absolute;
     top: 100px;
     width: 100px;
-    height: 355px;
+    height: 440px;
     background-color: #fff;
     box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.25);
     border-radius: 10px;
@@ -119,6 +119,7 @@
   padding: 15px 0;
   margin: 0 auto;
 }
+
 
 /* CreateMenuCanvas.vue */
 .create-menu-canvas {
@@ -399,7 +400,7 @@
 /* CreateMenuText.vue */
 .create-menu-text {
     position: absolute;
-    top: 180px;
+    top: 80px;
     left: 150px;
     min-width: 350px;
     min-height: 100px;
@@ -414,35 +415,11 @@
   padding: 15px 0;
 }
 
-.create-menu-text-content-text {
-  width: 100%;
-}
-
 .create-menu-text-content-menu {
-  display: flex;
-  flex-direction: row;
-  gap: 10px;
+  width: 100%;
+  padding: 10px 0;
 }
 
-.create-menu-text-content-menu-size, 
-.create-menu-text-content-menu-color, 
-.create-menu-text-content-menu-buttons {
-  flex: 1;
-  flex-basis: 33%;
-  padding: 15px 0;
-}
-
-.create-menu-text-content-menu-buttons button {
-  opacity: 0.5;
-}
-
-.create-menu-text-content-menu-buttons button:hover {
-  opacity: 0.8;
-}
-
-.create-menu-text-content-menu-buttons .active {
-  opacity: 1;
-}
 
 @media all and (min-width: 769px) and (max-width: 1023px) {
   .canvas {
