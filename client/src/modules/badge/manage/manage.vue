@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from 'vue'
-import ManageBadgeItem from '../components/badges/ManageBadgeItem.vue'
-import DraftItem from '../components/badges/DraftItem.vue'
+import ManageBadgeItem from '../partials/ManageBadgeItem.vue'
+import DraftItem from '../partials/DraftItem.vue'
 
 const pageTabs = ref([
   {
