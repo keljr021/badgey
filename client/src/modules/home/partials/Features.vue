@@ -1,7 +1,7 @@
 <script setup>
 import FeaturesSection from './FeaturesSection.vue'
 import FeaturesItem from './FeaturesItem.vue'
-import { getImageSrc } from '../../assets/js/imgHelpers.js'
+import { getImageSrc } from '@/utils/imgHelpers.js'
 
 </script>
 

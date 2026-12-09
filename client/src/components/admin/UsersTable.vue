@@ -1,6 +1,6 @@
 <script setup>
 import ChangePasswordModal from '../ChangePasswordModal.vue' 
-import { getImageSrc } from '../../assets/js/imgHelpers.js'
+import { getImageSrc } from '@/utils/imgHelpers.js'
 import { defineEmits, ref, h, onMounted } from 'vue'
 
 import { useUserStore } from '../../store/user.js'

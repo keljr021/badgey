@@ -1,4 +1,4 @@
-import { getImageSrc } from '../../assets/js/imgHelpers.js'
+import { getImageSrc } from '@/utils/imgHelpers.js'
 
 export const stage = {
     width: 400,

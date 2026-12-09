@@ -1,5 +1,5 @@
 <script setup>
-import { getImageSrc } from '../../assets/js/imgHelpers.js'
+import { getImageSrc } from '@/utils/imgHelpers.js'
 import { defineEmits, resolveComponent, ref, h, onMounted } from 'vue'
 
 import { useBadgeStore } from '../../store/badge.js'

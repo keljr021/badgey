@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from 'vue'
 import { storeToRefs } from 'pinia' 
-import { getImageSrc } from '../../assets/js/imgHelpers.js'
+import { getImageSrc } from '@/utils/imgHelpers.js'
 import { useCanvasStore } from './../../store/canvas.js'
 import { useDraftStore } from './../../store/draft.js'
 import { useBadgeStore } from './../../store/badge.js'

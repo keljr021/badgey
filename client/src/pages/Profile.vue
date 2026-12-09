@@ -1,5 +1,5 @@
 <script setup>
-import { getImageSrc } from '../assets/js/imgHelpers.js'
+import { getImageSrc } from '@/utils/imgHelpers.js'
 import { storeToRefs } from 'pinia'
 import { ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router';
