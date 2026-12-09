@@ -1,6 +1,6 @@
 <script setup>
 import { ref, toRefs, defineEmits, computed, watch, onMounted } from 'vue'
-import './../create.css'
+import '@/modules/badge/create/assets/create.css'
 
 const emit = defineEmits(['close', 'border']);
 

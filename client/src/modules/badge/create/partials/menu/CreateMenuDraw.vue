@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed, defineEmits, watch } from 'vue';
-import './../create.css'
+import '@/modules/badge/create/assets/create.css';
 
 const emit = defineEmits(['close', 'draft', 'draw:size', 'draw:fill', 'draw:tool']);
 

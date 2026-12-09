@@ -2,11 +2,11 @@
 import { ref } from 'vue'
 import { storeToRefs } from 'pinia' 
 import { getImageSrc } from '@/utils/imgHelpers.js'
-import { useCanvasStore } from './../../store/canvas.js'
-import { useDraftStore } from './../../store/draft.js'
-import { useBadgeStore } from './../../store/badge.js'
-import { useUserStore } from './../../store/user.js'
-import './create.css'
+import { useCanvasStore } from '@/store/canvas.js'
+import { useDraftStore } from '@/store/draft.js'
+import { useBadgeStore } from '@/store/badge.js'
+import { useUserStore } from '@/store/user.js'
+import '@/modules/badge/create/assets/create.css'
 
 import axios from 'axios';
 

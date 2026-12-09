@@ -2,13 +2,13 @@
 import { ref, computed, onMounted, watch } from 'vue'
 import { useImage } from 'vue-konva'
 import { storeToRefs } from 'pinia'
-import  * as canvasConfig from './canvasConfig.js'
-import { useCanvasStore } from './../../store/canvas.js'
-import { useDraftStore } from './../../store/draft.js'
-import { useBadgeStore } from './../../store/badge.js'
-import FloatingMenu from './../create/floating/FloatingMenu.vue'
-import './create.css'
-import imagePlaceholder from './../../assets/img/image-placeholder.png'
+import  * as canvasConfig from './../assets/canvasConfig.js'
+import { useCanvasStore } from '@/store/canvas.js'
+import { useDraftStore } from '@/store/draft.js'
+import { useBadgeStore } from '@/store/badge.js'
+import FloatingMenu from './floating/FloatingMenu.vue'
+import imagePlaceholder from '@/assets/img/image-placeholder.png'
+import '@/modules/badge/create/assets/create.css'
 
 const canvasStore = useCanvasStore();
 const draftsStore = useDraftStore();

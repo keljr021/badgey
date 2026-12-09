@@ -1,8 +1,8 @@
 <script setup>
 import { ref, defineEmits, onMounted, watch } from 'vue';
 import { storeToRefs } from 'pinia';
-import { useDraftStore } from '../../../store/draft';
-import './../create.css'
+import { useDraftStore } from '@/store/draft';
+import '@/modules/badge/create/assets/create.css';
 
 const emit = defineEmits(['close']);
 

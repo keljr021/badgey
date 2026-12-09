@@ -4,7 +4,7 @@ import FloatingMenuShape from './FloatingMenuShape.vue'
 import FloatingMenuLine from './FloatingMenuLine.vue'
 import FloatingMenuText from './FloatingMenuText.vue'
 import FloatingMenuImage from './FloatingMenuImage.vue'
-import './floatingMenu.css';
+import '@/modules/badge/create/assets/floatingMenu.css'
 
 const emit = defineEmits([ 'close', 'update', 'delete' ]);
 

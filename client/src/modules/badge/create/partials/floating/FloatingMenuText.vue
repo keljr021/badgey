@@ -1,7 +1,7 @@
 <script setup>
 import { defineEmits, toRefs, ref, computed, onMounted, watch } from 'vue';
-import fontsArray from './fonts.js';
-import './floatingMenu.css';
+import fontsArray from '@/modules/badge/create/assets/fonts.js';
+import '@/modules/badge/create/assets/floatingMenu.css'
 
 const emit = defineEmits([ 'text:update' ]);
 

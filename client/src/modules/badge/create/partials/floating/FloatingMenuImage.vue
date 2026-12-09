@@ -1,6 +1,6 @@
 <script setup>
 import { defineEmits, toRefs, ref, computed, onUpdated, onMounted, watch } from 'vue'
-import './floatingMenu.css'
+import '@/modules/badge/create/assets/floatingMenu.css'
 
 const emit = defineEmits(['image:update']);
 

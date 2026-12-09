@@ -1,7 +1,7 @@
 <script setup>
 import { defineEmits } from 'vue'
-import { useCanvasStore } from '../../../store/canvas.js';
-import './../create.css'
+import { useCanvasStore } from '@/store/canvas.js';
+import '@/modules/badge/create/assets/create.css';
 
 const emit = defineEmits(['close']);
 

@@ -1,10 +1,10 @@
 <script setup>
 import { computed, defineEmits } from 'vue';
 import { storeToRefs } from 'pinia';
-import { useCanvasStore } from './../../store/canvas.js'
-import { useDraftStore } from './../../store/draft.js'
-import { useBadgeStore } from './../../store/badge.js'
-import './create.css'
+import { useCanvasStore } from '@/store/canvas.js'
+import { useDraftStore } from '@/store/draft.js'
+import { useBadgeStore } from '@/store/badge.js'
+import '@/modules/badge/create/assets/create.css'
 
 const emit = defineEmits(['reset-lines']);
 

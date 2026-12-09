@@ -1,9 +1,9 @@
 <script setup>
 import { ref, toRefs, defineEmits, computed, onMounted } from 'vue';
 import { storeToRefs } from 'pinia';
-import * as canvasConfig from './../canvasConfig.js';
-import { useCanvasStore } from '../../../store/canvas.js';
-import './../create.css'
+import * as canvasConfig from '@/modules/badge/create/assets/canvasConfig.js';
+import { useCanvasStore } from '@/store/canvas.js';
+import '@/modules/badge/create/assets/create.css';
 
 const canvasStore = useCanvasStore();
 

@@ -1,15 +1,14 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { storeToRefs } from 'pinia'
-import CreateMenu from '../components/create/CreateMenu.vue'
-import CreateUndo from '../components/create/CreateUndo.vue'
-import CreateCanvas from '../components/create/CreateCanvas.vue'
-import CreateSave from '../components/create/CreateSave.vue'
-import { useCanvasStore } from '../store/canvas.js'
-import { useDraftStore } from './../store/draft.js'
-import { useBadgeStore } from './../store/badge.js'
-import  * as canvasConfig from './../components/create/canvasConfig.js';
-import './../style.css'
+import CreateMenu from './partials/CreateMenu.vue'
+import CreateUndo from './partials/CreateUndo.vue'
+import CreateCanvas from './partials/CreateCanvas.vue'
+import CreateSave from './partials/CreateSave.vue'
+import { useCanvasStore } from '@/store/canvas.js'
+import { useDraftStore } from '@/store/draft.js'
+import { useBadgeStore } from '@/store/badge.js'
+import '@/style.css'
 
 const canvasStore = useCanvasStore();
 const draftStore = useDraftStore();

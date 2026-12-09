@@ -1,10 +1,10 @@
 <script setup>
 import { ref } from 'vue'
-import CreateMenuDrafts from './partials/CreateMenuDrafts.vue'
-import CreateMenuCanvas from './partials/CreateMenuCanvas.vue'
-import CreateMenuInsert from './partials/CreateMenuInsert.vue'
-import CreateMenuImport from './partials/CreateMenuImport.vue'
-import './create.css'
+import CreateMenuDrafts from './menu/CreateMenuDrafts.vue'
+import CreateMenuCanvas from './menu/CreateMenuCanvas.vue'
+import CreateMenuInsert from './menu/CreateMenuInsert.vue'
+import CreateMenuImport from './menu/CreateMenuImport.vue'
+import '@/modules/badge/create/assets/create.css'
 
 const showMenu = ref('');
 
