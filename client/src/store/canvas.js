@@ -14,6 +14,7 @@ export const useCanvasStore = defineStore('canvas', () => {
 
     const stageRef = ref(null);
     const layerRef = ref(null);
+    const trRef = ref(null);
 
     const loading = ref(true);
     const history = ref([]);
@@ -314,6 +315,7 @@ export const useCanvasStore = defineStore('canvas', () => {
         defaultBackground,
         stageRef,
         layerRef,
+        trRef,
         history, 
         historyStep, 
         loading, 

@@ -33,6 +33,11 @@ const reset = () => {
 const setResetDrawnLines = (input) => {
   resetDrawnLines.value = input;
 }
+
+onMounted(() => {
+  canvasStore.resetCanvas();
+  setResetDrawnLines();
+})
 </script>
 
 <template>

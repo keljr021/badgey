@@ -14,12 +14,11 @@ const canvasStore = useCanvasStore();
 const draftsStore = useDraftStore();
 const badgeStore = useBadgeStore();
 
-const { stageRef, layerRef, canvasLayer, nodes: nodesFromStore, selectedNode, selectedCanvas, selectedCanvasSides, selectedBackgroundId, selectedBackgroundNode, selectedCanvasAngle, selectedCanvasFill, selectedCanvasBorder } = storeToRefs(canvasStore);
+const { stageRef, layerRef, trRef, canvasLayer, nodes: nodesFromStore, selectedNode, selectedCanvas, selectedCanvasSides, selectedBackgroundId, selectedBackgroundNode, selectedCanvasAngle, selectedCanvasFill, selectedCanvasBorder } = storeToRefs(canvasStore);
 
 const [myImage, status] = useImage(imagePlaceholder);
 
 const canvasNodes = ref([]);
-const trRef = ref(null);
 
 const bgCircle = ref(canvasConfig.bgCircle);
 const bgRect = ref(canvasConfig.bgRect);

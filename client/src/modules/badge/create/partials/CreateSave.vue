@@ -17,9 +17,10 @@ const draftStore = useDraftStore();
 const badgeStore = useBadgeStore();
 const userStore = useUserStore();
 
-const { layerRef, nodes, canvasName, canvasDescription } = storeToRefs(canvasStore);
+const { stageRef, trRef, nodes, canvasName, canvasDescription } = storeToRefs(canvasStore);
 const { loggedInUser } = storeToRefs(userStore);
 
+const defaultName = ref('');
 const openSaveDraftModal = ref(false);
 const openPublishBadgeModal = ref(false);
 const openPublishSuccessModal = ref(false);
@@ -31,6 +32,10 @@ const badgeImageElement = ref(null);
 const badgeNew = ref(null);
 
 const toggleModal = (type, input) => {
+  defaultName.value = 'draft' + new Date().getTime();
+  trRef.value.getNode().hide();
+  emit('reset-lines');
+
   if (type === 'draft') openSaveDraftModal.value = input ? input : !openSaveDraftModal.value;
   if (type === 'publish') openPublishBadgeModal.value = input ? input : !openPublishBadgeModal.value;
   if (type === 'success') openPublishSuccessModal.value = input ? input : !openPublishSuccessModal.value;
@@ -44,12 +49,8 @@ const reset = () => {
 const saveDraft = () => {
   console.log('save draft clicked.');
 
-  const defaultName = 'draft' + new Date().getTime();
-
-  draftStore.addDraft(canvasName.value ? canvasName.value : defaultName);
+  draftStore.addDraft(canvasName.value);
   toggleModal('draft', false);
-  toggleModal('publish', false);
-  toggleModal('success', false);
 };
 
 const todaysDate = () => {
@@ -66,7 +67,7 @@ const todaysDate = () => {
 
 const convertStageToUrl = () => {
   //Creates PNG from Konva stage
-  badgeImageUrl.value = layerRef.value.getNode().toDataURL({
+  badgeImageUrl.value = stageRef.value.getNode().toDataURL({
     pixelRatio: 2
   });
 
@@ -79,9 +80,7 @@ const convertStageToUrl = () => {
 const submitBadge = async () => {
   console.log('publish badge clicked.');
 
-  emit('reset-lines');
-  
-  const imageToBlob = await layerRef.value.getNode().toBlob({
+  const imageToBlob = await stageRef.value.getNode().toBlob({
     mimeType: 'image/png',
     pixelRatio: 2
   });
@@ -150,7 +149,7 @@ const submitBadge = async () => {
               <div class="save-dialog-form-input">
                 <div class="save-dialog-form-input-header pb-2">Badge name: </div>
                 <div class="save-dialog-form-input-field">
-                  {{ canvasName }}
+                  {{ canvasName === '' ? defaultName : canvasName }}
                 </div>
               </div>
               <div class="save-dialog-form-input">
