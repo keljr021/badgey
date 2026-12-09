@@ -1,6 +1,6 @@
 import { nextTick, ref } from 'vue';
 import { defineStore } from 'pinia';
-import * as canvasConfig from './../components/create/canvasConfig.js';
+import * as canvasConfig from '@/modules/badge/create/assets/canvasConfig.js';
 
 const { VITE_POST_URL } = import.meta.env;
 
