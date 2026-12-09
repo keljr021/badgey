@@ -1,8 +1,8 @@
 <script setup>
 import { ref, watch, onMounted } from 'vue';
 import { useColorMode } from '#imports';
-import Navbar from './components/Navbar.vue';
-import Footer from './components/Footer.vue';
+import Navbar from './globals/Navbar.vue';
+import Footer from './globals/Footer.vue';
 
 const colorMode = useColorMode();
 

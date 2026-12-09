@@ -5,17 +5,16 @@ Badgey Next Steps
   - Make menus draggable, resizeable
   - Lock shape (prevent dragging)
 
+- Add text section of create menu
+  - Name and description of badge
+  - Auto populate name for draft when saving
+
 
 - Resolve these issues found:
   - Navbar - Submenu issue with clicking links even when hidden
 
 - Create Canvas store for functions
   - Add Publish workflow
-
-
-- Modularize folder structure
-  - Each page has its own directory
-    - utils, pages, components (assets?)
 
 
 - Add followers and following workflow

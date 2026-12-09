@@ -3,7 +3,7 @@ import NavbarLinks from './NavbarLinks.vue'
 import { ref, watch, onMounted } from 'vue'
 import { useRoute } from 'vue-router';
 import { storeToRefs } from 'pinia'
-import { useUserStore } from './../store/user.js'
+import { useUserStore } from '@/store/user.js'
 
 const userStore = useUserStore();
 const route = useRoute();

@@ -18,7 +18,7 @@ import Release from '@/modules/release/release.vue'
 import Contact from '@/modules/contact/contact.vue'
 import Admin from '@/modules/admin/admin.vue'
 
-import PageNotFound from './../pages/PageNotFound.vue'
+import PageNotFound from '@/modules/404/notFound.vue'
 
 
 const routes = [
