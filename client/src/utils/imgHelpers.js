@@ -1,5 +1,5 @@
 export const getImageSrc = (input) => {
-  return new URL(`../img/${input}`, import.meta.url).href;
+  return new URL(`../assets/img/${input}`, import.meta.url).href;
 }
 
 export const checkIfExistingImage = (url) => {
