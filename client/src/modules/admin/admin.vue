@@ -1,13 +1,8 @@
 <script setup>
 import { ref } from 'vue'
-import { useRouter } from 'vue-router'
-
-import PendingBadgesTable from '../components/admin/PendingBadgesTable.vue'
-import BadgesTable from '../components/admin/BadgesTable.vue'
-import UsersTable from '../components/admin/UsersTable.vue'
-
-
-import { useUserStore } from './../store/user.js'
+import PendingBadgesTable from './partials/PendingBadgesTable.vue'
+import BadgesTable from './partials/BadgesTable.vue'
+import UsersTable from './partials/UsersTable.vue'
 
 const pendingBadgesTotal = ref(0);
 const badgesTotal = ref(0);

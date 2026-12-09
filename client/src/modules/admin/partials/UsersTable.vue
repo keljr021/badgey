@@ -3,7 +3,7 @@ import ChangePasswordModal from '@/globals/ChangePasswordModal.vue'
 import { getImageSrc } from '@/utils/imgHelpers.js'
 import { defineEmits, ref, h, onMounted } from 'vue'
 
-import { useUserStore } from '../../store/user.js'
+import { useUserStore } from '@/store/user.js'
 
 const userStore = useUserStore();
 

@@ -2,8 +2,8 @@
 import { getImageSrc } from '@/utils/imgHelpers.js'
 import { defineEmits, resolveComponent, ref, h, onMounted } from 'vue'
 
-import { useBadgeStore } from '../../store/badge.js'
-import { useUserStore } from '../../store/user.js'
+import { useBadgeStore } from '@/store/badge.js'
+import { useUserStore } from '@/store/user.js'
 
 const UBadge = resolveComponent('UBadge');
 const emits = defineEmits(['update-count']);

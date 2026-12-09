@@ -16,7 +16,7 @@ import Terms from '@/modules/terms/terms.vue'
 import Privacy from '@/modules/privacy/Privacy.vue'
 import Release from '@/modules/release/Release.vue'
 import Contact from '@/modules/contact/Contact.vue'
-import Admin from './../pages/Admin.vue'
+import Admin from '@/modules/admin/Admin.vue'
 
 import PageNotFound from './../pages/PageNotFound.vue'
 

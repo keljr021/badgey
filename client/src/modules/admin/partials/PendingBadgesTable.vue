@@ -2,8 +2,8 @@
 import { getImageSrc } from '@/utils/imgHelpers.js'
 import { defineEmits, h, resolveComponent, ref, onMounted, computed } from 'vue'
 
-import { useBadgeStore } from '../../store/badge.js'
-import { useUserStore } from '../../store/user.js'
+import { useBadgeStore } from '@/store/badge.js'
+import { useUserStore } from '@/store/user.js'
 
 const { VITE_POST_URL } = import.meta.env;
 
