@@ -4,9 +4,9 @@ import { storeToRefs } from 'pinia'
 import { ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router';
 
-import BadgeItem from '../components/badges/BadgeItem.vue'
+import BadgeItem from '@/globals/BadgeItem.vue'
 
-import { useUserStore } from './../store/user.js'
+import { useUserStore } from '@/store/user.js'
 
 const items = ['Backlog', 'Todo', 'In Progress', 'Done'];
 

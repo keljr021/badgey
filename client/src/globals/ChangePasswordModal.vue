@@ -1,6 +1,6 @@
 <script setup>
 import { ref, defineEmits, defineProps, toRefs, onMounted } from 'vue'
-import { useUserStore } from './../store/user.js'
+import { useUserStore } from '@/store/user.js'
 import { useRoute } from 'vue-router'
 
 const password = ref('');

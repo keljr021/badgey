@@ -1,10 +1,10 @@
 <script setup>
 import { getImageSrc } from '@/utils/imgHelpers.js'
-import ChangePasswordModal from '../components/ChangePasswordModal.vue' 
 import { storeToRefs } from 'pinia'
 import { ref, onMounted } from 'vue'
+import ChangePasswordModal from '@/globals/ChangePasswordModal.vue' 
 
-import { useUserStore } from './../store/user.js'
+import { useUserStore } from '@/store/user.js'
 
 const userStore = useUserStore();
 

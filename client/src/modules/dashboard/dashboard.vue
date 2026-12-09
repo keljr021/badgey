@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue' 
 import { storeToRefs } from 'pinia'
-import DashOptions from '../components/DashOptions.vue'
+import DashOptions from './partials/DashOptions.vue'
 import { getImageSrc } from '@/utils/imgHelpers.js'
 
 import { useUserStore } from '@/store/user.js'
