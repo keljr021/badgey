@@ -1,12 +1,12 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import LoginForm from './../components/login/LoginForm.vue'
-import LoginFormMobile from './../components/login/LoginFormMobile.vue'
-import RegisterForm from './../components/login/RegisterForm.vue'
-import RegisterFormMobile from './../components/login/RegisterFormMobile.vue'
+import LoginForm from './partials/LoginForm.vue'
+import LoginFormMobile from './partials/LoginFormMobile.vue'
+import RegisterForm from './partials/RegisterForm.vue'
+import RegisterFormMobile from './partials/RegisterFormMobile.vue'
 
-import { useUserStore } from './../store/user.js'
+import { useUserStore } from '@/store/user.js'
 
 const userStore = useUserStore();
 

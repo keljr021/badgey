@@ -1,7 +1,7 @@
 import { createWebHistory, createRouter } from 'vue-router'
 
-import Home from './../modules/home/index.vue'
-import Login from './../pages/Login.vue'
+import Home from '@/modules/home/home.vue'
+import Login from '@/modules/login/login.vue'
 
 import Dashboard from './../pages/Dashboard.vue'
 import Profile from './../pages/Profile.vue'
