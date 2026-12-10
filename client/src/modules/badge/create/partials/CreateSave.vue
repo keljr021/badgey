@@ -46,6 +46,30 @@ const reset = () => {
   emit('reset-lines');
 };
 
+const exportPng = async () => {
+   stageRef.value.getNode().toBlob({
+    mimeType: 'image/png',
+    pixelRatio: 2,
+    callback(blob) {
+      if (!blob) return;
+
+      const blobUrl = URL.createObjectURL(blob);
+
+      const link = document.createElement('a');
+      link.href = blobUrl;
+      link.download = filename.value; // Forces download instead of navigation
+      document.body.appendChild(link);
+      link.click();
+
+      // Clean up DOM and memory
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 100);
+    }
+  });
+
+
+};
+
 const saveDraft = () => {
   console.log('save draft clicked.');
 
@@ -101,7 +125,9 @@ const submitBadge = async () => {
   <div class="save-buttons" size="xl">
      <UFieldGroup orientation="horizontal">
        <UButton @click="reset" class="cursor-pointer" icon="i-lucide-trash-2" label="Reset" color="neutral" variant="outline" />
-            
+
+       <UButton @click="exportPng" class="cursor-pointer" icon="i-lucide-download" label="Export as PNG" color="neutral" variant="outline" />
+
         <UModal 
           v-model:open="openSaveDraftModal"
           title="Save as draft"
