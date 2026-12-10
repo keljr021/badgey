@@ -36,23 +36,7 @@ Badgey Next Steps
   - Add auto-signout when a user is locked or deleted
   - Add author functionality to badges
 
-
 - System
   - Create seeding for database tables
-
-
-
-
-
-  - Import badge
-
-  - Undo
-
-  - Redo
-
-  - Save as draft
-
-  - Publish badge
-    - Modal
-
-  - Autosave functionality
+  - Email system
+    - Badge approved/rejected
