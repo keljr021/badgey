@@ -2,7 +2,6 @@
 Badgey Next Steps
 ========================================
 - Nice to have:
-  - Make menus draggable, resizeable
   - Lock shape (prevent dragging)
 
   - Auto populate name for draft when saving
@@ -20,6 +19,8 @@ Badgey Next Steps
 - Upload assets file system
 - Add image workflow
 
+- Add user information to navbar
+  - Revise login?
 
 - Badges
   - Add system badges

@@ -4,7 +4,6 @@ import { storeToRefs } from 'pinia'
 import CreateMenu from './partials/CreateMenu.vue'
 import CreateUndo from './partials/CreateUndo.vue'
 import CreateCanvas from './partials/CreateCanvas.vue'
-import CreateSave from './partials/CreateSave.vue'
 import { useCanvasStore } from '@/store/canvas.js'
 import { useDraftStore } from '@/store/draft.js'
 import { useBadgeStore } from '@/store/badge.js'
@@ -52,9 +51,6 @@ onMounted(() => {
         </div>
         <div class="create-body-canvas-ui">
           <create-canvas />
-        </div>
-        <div class="create-body-canvas-save">
-          <create-save @reset-lines="resetDrawnLines" />
         </div>
       </div>
     </div>

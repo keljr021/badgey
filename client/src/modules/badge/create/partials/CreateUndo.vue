@@ -43,19 +43,19 @@ const publishBadge = () => {
 
 <template>
   <div class="undo-buttons">
-     <UTooltip text="Undo action">
-       <UButton @click="undo" :disabled="showUndo" class="mx-2 cursor-pointer" icon="i-lucide-undo" color="neutral" variant="outline" caption="Undo" />
+    <UFieldGroup orientation="horizontal">
+      <UTooltip text="Undo action">
+        <UButton @click="undo" :disabled="showUndo" class="cursor-pointer" icon="i-lucide-undo" color="neutral" label="Undo" variant="outline" caption="Undo" />
+      </UTooltip>
+ 
+     <UTooltip text="Resets the canvas back to default">
+       <UButton @click="reset" class="cursor-pointer" icon="i-lucide-eraser" color="neutral" variant="outline" label="Reset" />
      </UTooltip>
-
-     <template class="undo-buttons-mobile">
-      <UButton @click="reset" class="mx-2 cursor-pointer" icon="i-lucide-trash-2" color="neutral" variant="outline" />
-       <UButton @click="saveDraft" class="mx-2 cursor-pointer" icon="i-lucide-file-plus" label="Save" color="neutral" variant="outline" />
-       <UButton @click="publishBadge" class="mx-2 cursor-pointer" icon="i-lucide-upload" label="Publish" color="neutral" variant="outline" />
-     </template>
-
-     <UTooltip text="Redo action">
-       <UButton @click="redo" :disabled="showRedo" class="mx-2 cursor-pointer" trailing-icon="i-lucide-redo" color="neutral" variant="outline" caption="Redo" />
-     </UTooltip>
+ 
+      <UTooltip text="Redo action">
+        <UButton @click="redo" :disabled="showRedo" class="cursor-pointer" trailing-icon="i-lucide-redo" color="neutral" label="Redo" variant="outline" caption="Redo" />
+      </UTooltip>
+    </UFieldGroup>
   </div>
 </template>
 

@@ -101,8 +101,7 @@
 .create-body-canvas-save {
   width: 100%;
   display: flex;
-  justify-content: center;
-  padding-top: 20px;
+  justify-content: end;
 }
 
 .mobile { 
