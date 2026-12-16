@@ -29,24 +29,25 @@ const insertText = () => {
 </script>
 
 <template>
-  <div class="create-menu-insert">
-    <div class="create-menu-insert-header">
-      Insert
+  <div class="menubox" id="insert-menu">
+    <div class="menubox-header">
+      &nbsp;
       <UButton color="neutral" variant="ghost" size="md" icon="i-lucide-x" class="float-right" @click="emit('close')" />
     </div>
-    <div class="create-menu-insert-header-menu">
-      <div class="create-menu-insert-header-menu-list">
-        <div class="create-menu-insert-list-item" @click="insertShape">
-          <div class="create-menu-insert-list-item-icon"><UIcon name="i-lucide-diamond-plus" class="size-5" /></div>
-          <div class="create-menu-insert-list-item-text">Shape</div>
+    <div class="menubox-list">
+      <div class="menubox-list-header">Insert shape</div>
+      <div class="menubox-header-menu-list">
+        <div class="menubox-list-item-shape" @click="insertShape">
+          <div class="menubox-list-item-shape-icon"><UIcon name="i-lucide-diamond-plus" class="size-5" /></div>
+          <div class="menubox-list-item-shape-text">Shape</div>
         </div> 
-        <div class="create-menu-insert-list-item" @click="insertLine">
-          <div class="create-menu-insert-list-item-icon"><UIcon name="i-lucide-slash" class="size-5" /></div>
-          <div class="create-menu-insert-list-item-text">Line</div>
+        <div class="menubox-list-item-shape" @click="insertLine">
+          <div class="menubox-list-item-shape-icon"><UIcon name="i-lucide-slash" class="size-5" /></div>
+          <div class="menubox-list-item-shape-text">Line</div>
         </div> 
-        <div class="create-menu-insert-list-item" @click="insertText">
-          <div class="create-menu-insert-list-item-icon"><UIcon name="i-lucide-list-plus" class="size-5" /></div>
-          <div class="create-menu-insert-list-item-text">Text</div>
+        <div class="menubox-list-item-shape" @click="insertText">
+          <div class="menubox-list-item-shape-icon"><UIcon name="i-lucide-list-plus" class="size-5" /></div>
+          <div class="menubox-list-item-shape-text">Text</div>
         </div> 
       </div>
     </div>

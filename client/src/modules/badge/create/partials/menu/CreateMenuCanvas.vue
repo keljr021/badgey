@@ -63,6 +63,16 @@ const setCanvasFill = (input) => {
   canvasStore.changeCanvasFill(input);
 }
 
+const loadBorder = () => {
+  if (selectedCanvasBorder.value.stroke && selectedCanvasBorder.value.strokeWidth) {
+    setBorder.value = true;
+    showBorderOptions.value = true;
+
+    borderSizeValue.value = selectedCanvasBorder.value.strokeWidth;
+    borderStrokeValue.value = selectedCanvasBorder.value.stroke;
+  }
+}
+
 const handleBorder = (input) => {
     console.log('set border: ', input);
 
@@ -104,30 +114,34 @@ const setBorderStroke = () => {
   console.log('set border stroke: ', borderStrokeValue.value);
   handleBorder({ stroke: borderStrokeValue.value });
 };
+
+onMounted(() => {
+  loadBorder();
+})
 </script>
 
 <template>
-  <div class="create-menu-canvas">
-    <div class="create-menu-canvas-header">
-      Canvas shape
-
+  <div class="menubox" id="canvas-menu">
+    <div class="menubox-header">
+      &nbsp;
       <UButton color="neutral" variant="ghost" size="md" icon="i-lucide-x" class="float-right" @click="emit('close')" />
     </div>
-    <div class="create-menu-canvas-list">
-      <div class="create-menu-canvas-list-item" :class="{ 'active': selectedCanvas === 'circle' }" @click="setCanvas('circle')">
-        <div class="create-menu-canvas-list-item-icon"><UIcon name="i-lucide-circle" class="size-5" /></div>
-        <div class="create-menu-canvas-list-item-text">Circle</div>
+    <div class="menubox-list">
+      <div class="menubox-list-header">Canvas shape</div>
+      <div class="menubox-list-item-shape" :class="{ 'active': selectedCanvas === 'circle' }" @click="setCanvas('circle')">
+        <div class="menubox-list-item-shape-icon"><UIcon name="i-lucide-circle" class="size-5" /></div>
+        <div class="menubox-list-item-shape-text">Circle</div>
       </div> 
-      <div class="create-menu-canvas-list-item" :class="{ 'active': selectedCanvas === 'rectangle' }" @click="setCanvas('rectangle')">
-        <div class="create-menu-canvas-list-item-icon"><UIcon name="i-lucide-square" class="size-5" /></div>
-        <div class="create-menu-canvas-list-item-text">Rectangle</div>
+      <div class="menubox-list-item-shape" :class="{ 'active': selectedCanvas === 'rectangle' }" @click="setCanvas('rectangle')">
+        <div class="menubox-list-item-shape-icon"><UIcon name="i-lucide-square" class="size-5" /></div>
+        <div class="menubox-list-item-shape-text">Rectangle</div>
       </div>
-      <div class="create-menu-canvas-list-item" :class="{ 'active': selectedCanvas === 'polygon' }" @click="setCanvas('polygon')">
-        <div class="create-menu-canvas-list-item-icon"><UIcon name="i-lucide-octagon" class="size-5" /></div>
-        <div class="create-menu-canvas-list-item-text">Polygon</div>
+      <div class="menubox-list-item-shape" :class="{ 'active': selectedCanvas === 'polygon' }" @click="setCanvas('polygon')">
+        <div class="menubox-list-item-shape-icon"><UIcon name="i-lucide-octagon" class="size-5" /></div>
+        <div class="menubox-list-item-shape-text">Polygon</div>
       </div>  
     </div>
-    <div class="create-menu-canvas-options" v-if="selectedCanvas === 'polygon'">
+    <div class="menubox-options" v-if="selectedCanvas === 'polygon'">
       <div class="py-2">
         Sides:
         <UInputNumber v-model="canvasPolygonSides" @change="setCanvasPolygonSides" class="w-25 mx-2" :increment="{ size: 'sm' }" :decrement="{ size: 'sm' }" :min="3" />
@@ -138,7 +152,8 @@ const setBorderStroke = () => {
     </div>
 
     <div class="create-menu-fill">
-      <UPopover class="my-8 mx-2">
+      <div class="menubox-list-input-header float-left my-9">Background color</div>
+      <UPopover class="my-8 mx-3 float-right">
           <UButton color="neutral" variant="outline" size="lg">
             <template #leading>
               <span :style="canvasFillColor" class="size-4 rounded-full" />
@@ -151,6 +166,8 @@ const setBorderStroke = () => {
           </template>
         </UPopover>
     </div>
+
+    <USeparator />
 
     <div class="create-menu-border-header-menu">
       <div class="create-menu-border-header-menu-list">

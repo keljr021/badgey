@@ -17,19 +17,18 @@ const setImportedFile = () => {
 </script>
 
 <template>
-  <div class="create-menu-import">
-    <div class="create-menu-import-header">
+  <div class="menubox">
+    <div class="menubox-header">
       Import image
-
       <UButton color="neutral" variant="ghost" size="md" icon="i-lucide-x" class="float-right" @click="emit('close')" />
     </div>
-    <div class="create-menu-import-box">
+    <div class="menubox-box my-2">
       <UFileUpload
         v-model="upload"
         @update:modelValue="setImportedFile"
         label="Drop your image here"
         description="SVG, PNG, JPG or GIF (max. 2MB)"
-        class="w-96 min-h-48"
+        class="w-full min-h-48 py-2"
       />
     </div>
   </div>
