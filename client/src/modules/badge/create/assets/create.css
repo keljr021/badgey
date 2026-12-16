@@ -119,14 +119,14 @@
   left: 0;
   width: 100%;
   max-width: 375px;
-  height: 490px;
   max-height: 490px;
   padding: 15px 20px;
+  overflow-y: auto;
   background-color: #fff;
   border-top: 2px solid #e9e9e9;
 }
 
-.menubox-header {
+.menubox-header, .menubox-list-header {
   font-weight: 600;
 }
 
@@ -158,7 +158,14 @@
 .menubox-list-item.active .menubox-list-item-text {
     color: var(--badgey-green);
     font-weight: bold;
+}
 
+.menubox-list-input-header {
+  font-weight: 500;
+}
+
+.menubox-list-input-text {
+  opacity: 0.7
 }
 
 
