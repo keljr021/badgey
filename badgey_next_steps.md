@@ -6,12 +6,14 @@ Badgey Next Steps
 
   - Auto populate name for draft when saving
 
+- Create: Update UI based on Figma
+  - Revise Floating Menu for right side
+
 - Resolve these issues found:
   - Navbar - Submenu issue with clicking links even when hidden
 
 - Create Canvas store for functions
   - Add Publish workflow
-
 
 - Add followers and following workflow
 - Add top badges to profile
