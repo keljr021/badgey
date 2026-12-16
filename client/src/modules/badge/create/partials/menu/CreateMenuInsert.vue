@@ -30,12 +30,7 @@ const insertText = () => {
 
 <template>
   <div class="menubox" id="insert-menu">
-    <div class="menubox-header">
-      &nbsp;
-      <UButton color="neutral" variant="ghost" size="md" icon="i-lucide-x" class="float-right" @click="emit('close')" />
-    </div>
     <div class="menubox-list">
-      <div class="menubox-list-header">Insert shape</div>
       <div class="menubox-header-menu-list">
         <div class="menubox-list-item-shape" @click="insertShape">
           <div class="menubox-list-item-shape-icon"><UIcon name="i-lucide-diamond-plus" class="size-5" /></div>

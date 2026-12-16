@@ -446,6 +446,9 @@ watch(() => nodesFromStore.value, (newVal) => {
 
 <template>
   <div class="canvas">
+    <div v-if="showFloatingMenu" class="floatbox-close cursor-pointer">
+      <UButton variant="ghost" size="md" icon="i-lucide-x" @click="hideMenuItem()" />
+    </div>
     <floating-menu 
       v-if="showFloatingMenu"
       :node="menuItem"

@@ -121,11 +121,15 @@ const submitBadge = async () => {
         <div class="menu-item-icon"><UIcon name="i-lucide-import" class="size-5" /></div>
         <div class="menu-item-text">Import</div>
     </div>
-    <div :class="`menu-item`" @click="toggleModal('publish', true);convertStageToUrl()">
+    <div :class="`menu-item`" @click="hideMenuItem();toggleModal('publish', true);convertStageToUrl()">
         <div class="menu-item-icon"><UIcon name="i-lucide-upload" class="size-5" /></div>
         <div class="menu-item-text">Publish</div>
     </div> 
     
+    <div v-if="showMenu !== ''" class="menu-close cursor-pointer">
+      <UButton variant="ghost" size="md" icon="i-lucide-x" @click="hideMenuItem()" />
+    </div>
+
     <create-menu-file v-if="showMenu === 'file'" @close="hideMenuItem" />
     <create-menu-canvas v-if="showMenu === 'canvas'" @close="hideMenuItem" />
     <create-menu-insert v-if="showMenu === 'insert'" @close="hideMenuItem" />

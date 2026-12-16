@@ -122,10 +122,6 @@ onMounted(() => {
 
 <template>
   <div class="menubox" id="canvas-menu">
-    <div class="menubox-header">
-      &nbsp;
-      <UButton color="neutral" variant="ghost" size="md" icon="i-lucide-x" class="float-right" @click="emit('close')" />
-    </div>
     <div class="menubox-list">
       <div class="menubox-list-header">Canvas shape</div>
       <div class="menubox-list-item-shape" :class="{ 'active': selectedCanvas === 'circle' }" @click="setCanvas('circle')">

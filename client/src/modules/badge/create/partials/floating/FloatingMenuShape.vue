@@ -223,9 +223,12 @@ watch(() => height.value, () => {
           </template>
         </UPopover>
       </div>
+
+      <USeparator class="py-4" />
+
       <div class="floatbox-shape-menu-stroke">
         <USwitch 
-          class="w-50 py-2"
+          class="w-50 py-6"
           v-model="shapeStroke" 
           @change="updateShape('stroke')"
           label="Add stroke" 

@@ -8,6 +8,9 @@ Badgey Next Steps
 
 - Create: Update UI based on Figma
   - Revise Floating Menu for right side
+  - Image: Image doesn't reopen when grabbed from draft
+  - Image: Publish badge image didn't generate after publish
+
 
 - Resolve these issues found:
   - Navbar - Submenu issue with clicking links even when hidden

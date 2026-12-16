@@ -86,11 +86,7 @@ watch(() => drafts.value, () => {
 
 <template>
   <div class="menubox" id="file-menu">
-    <div class="menubox-header">
-        &nbsp;
-        <UButton color="neutral" variant="ghost" size="md" icon="i-lucide-x" class="float-right" @click="closeMenu" />
-    </div>
-    <div class="menubox-list py-8">
+    <div class="menubox-list pb-8">
       <div class="menubox-list-input py-2">
         <div class="menubox-list-input-header">Badge name</div>
         <UInput v-model="fileName" @update:modelValue="setText" class="w-full py-2" />
@@ -142,6 +138,5 @@ watch(() => drafts.value, () => {
         </div>
       </div>
     </div>
-
   </div>
 </template>

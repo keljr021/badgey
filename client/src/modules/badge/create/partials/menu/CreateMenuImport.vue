@@ -20,7 +20,6 @@ const setImportedFile = () => {
   <div class="menubox">
     <div class="menubox-header">
       Import image
-      <UButton color="neutral" variant="ghost" size="md" icon="i-lucide-x" class="float-right" @click="emit('close')" />
     </div>
     <div class="menubox-box my-2">
       <UFileUpload

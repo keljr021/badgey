@@ -40,9 +40,10 @@
 /* CreateMenu.vue */
 .menu {
     position: absolute;
-    top: 50px;
+    top: 52px;
     width: 375px;
     height: 75px;
+    border-top: 2px solid #e9e9e9;
     background-color: #fff;
     z-index: 1;
     display: flex;
@@ -84,6 +85,14 @@
     font-weight: bold;
 }
 
+.menu-close {
+  position: absolute;
+  top: 70px;
+  left: 375px;
+  background-color: white;
+  margin-top: 2px;
+}
+
 /* CreateMenuBorder.vue */
 .create-menu-border {
     position: absolute;
@@ -119,7 +128,7 @@
   left: 0;
   width: 100%;
   max-width: 375px;
-  max-height: 490px;
+  max-height: 485px;
   padding: 15px 20px;
   overflow-y: auto;
   background-color: #fff;

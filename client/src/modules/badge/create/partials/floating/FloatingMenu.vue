@@ -43,7 +43,6 @@ const deleteNode = () => {
 <template>
   <div ref="menuRef" class="floatbox">
     <div class="floatbox-header">
-      <UButton color="neutral" variant="ghost" size="md" icon="i-lucide-x" class="float-right" @click="emit('close')" />
       <div class="floatbox-header-text">{{ node.attrs.id }}</div>
     </div>
 
