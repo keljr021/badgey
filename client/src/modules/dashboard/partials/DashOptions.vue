@@ -23,9 +23,6 @@ function handleLink() {
         @click="handleLink()"
         orientation="vertical" 
         color="primary"
-        :ui="{
-            leadingIcon: 'text-green-500'
-        }"
         :icon="icon" 
         :title="title" 
         :description="description"
