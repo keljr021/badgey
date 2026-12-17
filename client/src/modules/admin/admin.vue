@@ -1,9 +1,12 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted, watch } from 'vue'
+import { useRoute } from 'vue-router'
 import PendingBadgesTable from './partials/PendingBadgesTable.vue'
 import BadgesTable from './partials/BadgesTable.vue'
 import UsersTable from './partials/UsersTable.vue'
 
+const route = useRoute();
+const activeTab = ref('0')
 const pendingBadgesTotal = ref(0);
 const badgesTotal = ref(0);
 const usersTotal = ref(0);
@@ -39,13 +42,38 @@ function updateTableCount(type, number) {
       break;
   }
 };
+
+function loadTable() {
+  let id = route.params.table;
+  switch(id) {
+    case 'pending':
+      activeTab.value = '0';
+      break;
+    case 'badges':
+      activeTab.value = '1';
+      break;
+    case 'users':
+      activeTab.value = '2';
+      break;
+    default:
+      break;
+  }
+}
+
+onMounted(() => {
+  loadTable();
+});
+
+watch(route.params.table, () => {
+  activeTab.value = route.params.table;
+});
 </script>
 
 <template>
     <div class="admin">
         <div class="admin-title">Admin Page</div>
         <div class="admin-content">
-          <UTabs :items="pageTabs" orientation="vertical" variant="link" size="xl" color="success" class="flex items-start">
+          <UTabs v-model="activeTab" :items="pageTabs" orientation="vertical" variant="link" size="xl" color="success" class="flex items-start">
 
             <template #pending>
               <div class="admin-content-tab flex flex-col">

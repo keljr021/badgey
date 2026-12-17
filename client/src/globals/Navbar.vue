@@ -1,37 +1,17 @@
 <script setup>
 import NavbarLinks from './NavbarLinks.vue'
-import { ref, watch, onMounted } from 'vue'
-import { useRoute } from 'vue-router';
-import { storeToRefs } from 'pinia'
-import { useUserStore } from '@/store/user.js'
+import { useRouter } from 'vue-router';
 
-const userStore = useUserStore();
-const route = useRoute();
-const { loggedInUser } = storeToRefs(userStore);
-
-const userLoggedIn = ref(false);
-
-async function logout() {
-    await userStore.handleLogout();
-}
-
-watch(loggedInUser, (newValue) => {
-  userLoggedIn.value = newValue !== null;
-});
-
-onMounted(() => {
-  userLoggedIn.value = loggedInUser.value !== null;
-  console.log('Navbar mounted. userLoggedIn: ', userLoggedIn.value);
-});
+const router = useRouter();
 </script>
 
 <template>
   <div class="nav">
-    <div class="nav-logo" @click="$router.push({ name: 'home'})">
+    <div class="nav-logo" @click="$router.push({ name: 'home' })">
       <img src="./../assets/img/logo_black.png" />
     </div>
     <div class="nav-links">
-      <NavbarLinks @logout="logout()" :loggedInUser="loggedInUser" :userLoggedIn="userLoggedIn" />
+      <NavbarLinks />
     </div>
   </div>
 </template>

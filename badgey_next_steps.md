@@ -10,10 +10,9 @@ Badgey Next Steps
   - Revise Floating Menu for right side
   - Image: Image doesn't reopen when grabbed from draft
   - Image: Publish badge image didn't generate after publish
+  - Align mobile styling
 
-
-- Resolve these issues found:
-  - Navbar - Submenu issue with clicking links even when hidden
+- Research login workflow
 
 - Create Canvas store for functions
   - Add Publish workflow
@@ -23,9 +22,6 @@ Badgey Next Steps
 
 - Upload assets file system
 - Add image workflow
-
-- Add user information to navbar
-  - Revise login?
 
 - Badges
   - Add system badges

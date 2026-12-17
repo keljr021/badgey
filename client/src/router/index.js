@@ -57,7 +57,18 @@ const routes = [
   { path: '/privacy', name: 'privacy', component: Privacy },
   { path: '/release', name: 'release', component: Release },
   { path: '/contact', name: 'contact', component: Contact },
-  { path: '/admin', name: 'admin', component: Admin },
+  { 
+    path: '/admin', 
+    name: 'admin',
+    component: Admin,
+    children: [
+      {
+        path: ':table',
+        component: Admin,
+      }
+
+    ] 
+  },
   { path: '/notFound', name: 'notFound', component: PageNotFound},
 ]
 

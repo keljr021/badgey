@@ -1,5 +1,6 @@
 <script setup>
 import { ref, defineProps, defineEmits } from 'vue'
+import { getImageSrc } from '@/utils/imgHelpers.js'
 
 const showMenu = ref(false);
 const emit = defineEmits(['logout']);
@@ -20,12 +21,19 @@ function toggleMenu() {
 
         <div v-if="showMenu" class="nav-menu">
             <div class="nav-menu-user">
-                <UAvatar src="https://github.com/benjamincanac.png" />
+                <UAvatar :src="loggedInUser.image ? loggedInUser.image : getImageSrc('default-user.png')" />
                 <div class="nav-menu-user-name">
-                    Brad
+                    {{ loggedInUser.name }}
                 </div>
             </div>
-            <div v-if="loggedInUser.userType === '3'" class="nav-menu-link" @click="toggleMenu();$router.push({ name: 'admin' })">Dashboard</div>
+            
+            <template v-if="loggedInUser.userType === '3'">
+                <div class="nav-menu-link" @click="toggleMenu();$router.push({ path: 'admin/' })">Admin dashboard</div>
+                <div class="nav-menu-link" @click="toggleMenu();$router.push({ path: 'admin/pending' })">Pending badges</div>
+                <div class="nav-menu-link" @click="toggleMenu();$router.push({ path: 'admin/badges' })">All Badges</div>
+                <div class="nav-menu-link" @click="toggleMenu();$router.push({ path: 'admin/users' })">Users</div>
+            </template>
+
             <div class="nav-menu-link" @click="toggleMenu();$router.push({ name: 'dashboard' })">Dashboard</div>
             <div class="nav-menu-link" @click="toggleMenu();$router.push({ name: 'create' })">Create badge</div>
             <div class="nav-menu-link" @click="toggleMenu();$router.push({ name: 'manage' })">Manage badges</div>

@@ -1,71 +1,147 @@
 <script setup>
-import { defineProps, ref, defineEmits } from 'vue'
-import { useRoute } from 'vue-router';
+import { defineProps, ref, computed, watch, onMounted } from 'vue';
+import { storeToRefs } from 'pinia';
+import { useRoute, useRouter } from 'vue-router';
+import { getImageSrc } from '@/utils/imgHelpers.js'
+import { useUserStore } from '@/store/user.js'
 import NavbarLinksMobile from './NavbarLinksMobile.vue'
 
 const route = useRoute();
-const emit = defineEmits(['logout']);
+const router = useRouter();
+
+const userStore = useUserStore();
+
+const { loggedInUser } = storeToRefs(userStore);
+
+const userLoggedIn = ref(false);
+
 const props = defineProps({
     loggedInUser: Object,
     userLoggedIn: Boolean
 });
 
-const openBadgeSubmenu = ref(false);
-const openAccountSubmenu = ref(false);
+const adminItems = ref([
+{
+    label: 'Admin',
+    to: '/admin',
+    children: [
+      {
+        label: 'Pending badges',
+        description: 'Badges submitted and needs approval.',
+        icon: 'i-lucide-badge-question-mark',
+        to: '/admin/pending'
+      },
+      {
+        label: 'All badges',
+        description: 'All badges currently on the site.',
+        icon: 'i-lucide-badge',
+        to: '/admin/badges'
+      },
+      {
+        label: 'Users',
+        icon: 'i-lucide-users',
+        description: 'Users registered across the site.',
+        to: '/admin/users'
+      }
+    ]
+  }
+]);
 
-function toggleSubmenu(target, input) {
-    openBadgeSubmenu.value = false;
-    openAccountSubmenu.value = false;
+const items = ref([
+  {
+    label: 'Dashboard',
+    to: '/dashboard'
+  },
+  {
+    label: 'Badges',
+    children: [
+      {
+        label: 'Create new badge',
+        icon: 'i-lucide-pencil',
+        description: 'Create a new custom badge.',
+        to: '/badges/create'
+      },
+      {
+        label: 'Manage badges',
+        icon: 'i-lucide-folders',
+        description: 'Manage your created and saved badge list.',
+        to: '/badges/manage'
+      },
+      {
+        label: 'Redeem a new badge',
+        icon: 'i-lucide-ticket-check',
+        description: 'Redeem a new badge using your badge ID.',
+        to: '/badges/redeem'
+      }
+    ]
+  },
+   {
+    avatar: { src:  (loggedInUser.value.image) ? loggedInUser.value.image : getImageSrc('default-user.png') },
+    label: loggedInUser.value.name,
+    children: [
+      {
+        label: 'Profile',
+        icon: 'i-lucide-square-user',
+        description: 'View your current profile.',
+        to: '/profile/me'
+      },
+      {
+        label: 'Followers',
+        icon: 'i-lucide-user-group',
+        description: 'View your current followers.',
+        to: '/profile/me'
+      },
+      {
+        label: 'Account settings',
+        icon: 'i-lucide-settings',
+        description: 'Manage your account settings.',
+        to: '/settings'
+      },
+      {
+        label: 'Logout',
+        icon: 'i-lucide-log-out',
+        to: '/'
+      }
+    ]
+  }
+])
 
-    if (target === 'badge') openBadgeSubmenu.value = input;
-    if (target === 'account') openAccountSubmenu.value = input;
+const getLinks = computed(() => {
+    let isAdminUser = loggedInUser.value.userType === '3';
+    let output = []; 
+
+    if (isAdminUser) 
+        output.push(adminItems.value);
+
+    output.push(items.value);
+    return output;
+});
+
+const logout = async () => {
+    await userStore.handleLogout();
 }
 
-function hideSubmenus() {
-    const timeout = setTimeout(() => {
-        toggleSubmenu('badge', false);
-        toggleSubmenu('account', false);
-        clearTimeout(timeout);
-    }, 1500);
-}
+watch(loggedInUser, (newValue) => {
+  userLoggedIn.value = newValue !== null;
+});
 
+onMounted(() => {
+  userLoggedIn.value = loggedInUser.value !== null;
+});
 </script>
 
 <template>
-    <div @mouseleave="hideSubmenus()">
+    <div>
         <div v-if="userLoggedIn">    
-            <div class="desktop">
-                <UButton v-if="loggedInUser.userType === '3'" @click="$router.push({ name: 'admin' })" @mouseover="hideSubmenus()" color="neutral" variant="link" size="md" class="nav-links-item hover:text-black mr-3">Admin</UButton>
-                <UButton @click="toggleSubmenu();$router.push({ name: 'dashboard' })" @mouseover="hideSubmenus()" color="neutral" variant="link" size="md" class="nav-links-item hover:text-black mr-3">Dashboard</UButton>
-                <UButton @click="toggleSubmenu('badge', true)" @mouseover="toggleSubmenu('badge', true)" color="neutral" variant="link" size="md" class="nav-links-item hover:text-black mr-3">Badges</UButton>
-                <UButton @click="toggleSubmenu('account', true)" @mouseover="toggleSubmenu('account', true)" :avatar="{ src: 'https://github.com/nuxt.png' }" color="neutral" variant="outline" size="md" class="nav-links-item text-muted border-muted hover:bg-gray-100 hover:text-black">Brad</UButton>
-
-
-                <div class="nav-links-submenu" :class="{ 'active': openBadgeSubmenu }">
-                    <UButton @click="$router.push({ name: 'create' });toggleSubmenu()" color="neutral" variant="link" size="md" class="nav-links-submenu-item hover:text-black mr-3">
-                        Create badge
-                    </UButton>
-                    <UButton @click="$router.push({ name: 'manage' });toggleSubmenu()" color="neutral" variant="link" size="md" class="nav-links-submenu-item hover:text-black mr-3">
-                        Manage badges
-                    </UButton>
-                    <UButton @click="$router.push({ name: 'redeem' });toggleSubmenu()" color="neutral" variant="link" size="md" class="nav-links-submenu-item hover:text-black mr-3">
-                        Redeem badge
-                    </UButton>
-                </div>
-
-
-                <div class="nav-links-submenu" :class="{ 'active': openAccountSubmenu }">
-                    <UButton @click="$router.push({ path: 'profile/me' });toggleSubmenu()" color="neutral" variant="link" size="md" class="nav-links-submenu-item hover:text-black mr-3">
-                        Profile
-                    </UButton>
-                    <UButton @click="$router.push({ name: 'settings' });toggleSubmenu()" color="neutral" variant="link" size="md" class="nav-links-submenu-item hover:text-black mr-3">
-                        Settings
-                    </UButton>
-                    <UButton @click="$router.push({ name: 'home' });emit('logout')" color="neutral" variant="link" size="md" class="nav-links-submenu-item hover:text-black mr-3">
-                        Logout
-                    </UButton>
-                </div>
-            </div>
+            <UNavigationMenu
+             :viewport="{
+                align: 'end'
+             }"
+             arrow
+             content-orientation="vertical"
+             :items="getLinks"
+             class="w-full justify-center desktop"
+            />
 
             <NavbarLinksMobile class="mobile" :loggedInUser="loggedInUser" :userLoggedIn="userLoggedIn" @logout="logout()" />
         </div>

@@ -112,7 +112,7 @@ watch(() => drafts.value, () => {
 
     <div class="menubox-list py-8">
       <div class="menubox-list-input pt-2">
-        <div class="menubox-list-input-header">Safe canvas as draft</div>
+        <div class="menubox-list-input-header">Save canvas as draft</div>
         <div class="menubox-list-input-text">Save existing canvas work to reload at a later date.</div>
         <div class="menubox-list-input justify-space-between my-4">
           <UModal 
