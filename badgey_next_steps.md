@@ -3,7 +3,6 @@ Badgey Next Steps
 ========================================
 - Nice to have:
   - Lock shape (prevent dragging)
-
   - Auto populate name for draft when saving
 
 - Create: Update UI based on Figma

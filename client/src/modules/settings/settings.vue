@@ -1,7 +1,7 @@
 <script setup>
 import { getImageSrc } from '@/utils/imgHelpers.js'
 import { storeToRefs } from 'pinia'
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, computed } from 'vue'
 import ChangePasswordModal from '@/globals/ChangePasswordModal.vue' 
 
 import { useUserStore } from '@/store/user.js'
@@ -43,6 +43,10 @@ async function loadUserType() {
       value: "3",
     });
 }
+
+const displayAvatar = computed(() => {
+  return (loggedInUser.value.image) ? loggedInUser.value.image : getImageSrc('default-user.png')
+});
 
 function showPasswordModal(input) {
   togglePassword.value = input;
@@ -109,7 +113,7 @@ onMounted(async () => {
       <div class="settings-body-profile-form">
         <UFormField label="Profile image" size="lg" class="py-4 text-[var(--badgey-black)]" :ui="inputStyling" required>
           <div class="settings-body-profile-form-image py-3">
-            <img class="my-3" :src="getImageSrc('badgey_brad.png')" />
+            <img class="my-3" :src="displayAvatar" />
           </div>
         </UFormField>
         <UFormField size="lg" class="py-4 text-[var(--badgey-black)]" :ui="inputStyling" required>

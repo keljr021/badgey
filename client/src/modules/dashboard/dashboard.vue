@@ -10,6 +10,8 @@ const userStore = useUserStore();
 
 const { loggedInUser } = storeToRefs(userStore);
 
+const showFollowers = ref(false);
+
 const formattedLoginDate = computed(() => {
   let inputLoginDate = loggedInUser.value.lastLogin;
   let dateObject = new Date(inputLoginDate);
@@ -27,7 +29,9 @@ const formattedLoginDate = computed(() => {
   return `${m}/${d}/${y}`;
 });
 
-const showFollowers = ref(false);
+const displayAvatar = computed(() => {
+  return (loggedInUser.value.image) ? loggedInUser.value.image : getImageSrc('default-user.png')
+});
 
 function toggleFollowers() {
   showFollowers.value = !showFollowers.value;
@@ -37,8 +41,8 @@ function toggleFollowers() {
 <template>
   <div class="dash">
     <div class="dash-header py-4">
-      <div class="dash-header-image">
-        <img :src="getImageSrc('badgey_brad.png')" />
+      <div class="dash-header-image" @click="$router.push({ path: '/settings' })">
+        <img :src="displayAvatar" />
       </div>
       <div class="dash-header-text">
         <div class="dash-header-text-welcome">Welcome <br class="mobile" />{{ loggedInUser.name }}</div>
@@ -50,20 +54,20 @@ function toggleFollowers() {
     </div>
     <div class="dash-options">
       <DashOptions 
-        @click="toggleFollowers()" 
-        icon="i-lucide-users" 
-        title="View followers" 
-        description="View who's following you, friends, and friend requests."/>
-
-      <DashOptions 
         routeTo="/profile/me" 
         icon="i-lucide-square-user" 
         title="View profile" 
         description="View your current profile and customize to your liking."/>
 
       <DashOptions 
+        @click="toggleFollowers()" 
+        icon="i-lucide-user-group" 
+        title="View followers" 
+        description="View who's following you, friends, and friend requests."/>
+
+      <DashOptions 
         routeTo="/badges/manage" 
-        icon="i-lucide-badge" 
+        icon="i-lucide-folders" 
         title="Manage badges" 
         description="Organize your badges as you see fit."/>
 
@@ -78,16 +82,17 @@ function toggleFollowers() {
 
 <style scoped>
 .dash {
-  background-color: var(--badgey-light-green);
+  background-color: var(--badgey-white);
   width: 100%;
   padding: 50px 200px;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
 }
 
 .dash-header {
   flex: 1;
   display: flex;
+  flex-direction: column;
   justify-content: flex-start;
   align-items: start;
 }
@@ -98,6 +103,7 @@ function toggleFollowers() {
   width: 200px;
   height: 200px;
   margin: 20px;
+  cursor: pointer;
 }
 
 .dash-header-image img {
@@ -132,9 +138,11 @@ function toggleFollowers() {
 .dash-options {
   flex: 1;
   display: flex;
+  flex-direction: row;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
+  width: 100%;
   padding: 20px;
 }
 
