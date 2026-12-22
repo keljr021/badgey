@@ -11,19 +11,17 @@ Badgey Next Steps
   - Image: Publish badge image didn't generate after publish
   - Align mobile styling
 
+- CTA: Make login and register flows modals
+
 - Research login workflow
 
-- Create Canvas store for functions
-  - Add Publish workflow
-
 - Add followers and following workflow
-- Add top badges to profile
 
-- Upload assets file system
-- Add image workflow
+- Assets: Upload assets file system and store
+  - Add image workflow
 
 - Badges
-  - Add system badges
+  - Add system badges for achievements
 
 - Search workflow
 
