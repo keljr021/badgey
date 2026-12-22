@@ -13,7 +13,20 @@ Badgey Next Steps
 
 - CTA: Make login and register flows modals
 
-- Research login workflow
+- Login workflow
+  - Add check if the user is locked
+    - If so, alert the user
+
+  - Add Logout workflow
+    - Deletes cookie and goes back to home screen
+
+  - Add check if a session cookie exists
+    - If so, read the session ID and get the user data
+
+  - Register workflow
+
+  - Forgot password flow
+
 
 - Add followers and following workflow
 
