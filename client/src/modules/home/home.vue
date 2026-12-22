@@ -4,6 +4,8 @@ import Cta from './partials/Cta.vue'
 import Features from './partials/Features.vue'
 import LoginModals from './partials/LoginModals.vue'
 
+const userIsLoggedIn = ref(true);
+
 const showLoginModal = ref(false);
 const showRegisterModal = ref(false);
 const showForgotModal = ref(false);
@@ -59,8 +61,8 @@ const handleForgotPassword = () => {
 <template>
   <div>
     <div>
-      <Cta @modal="toggleModal" />
-      <Features @modal="toggleModal" />
+      <Cta @modal="toggleModal" :userIsLoggedIn="userIsLoggedIn"/>
+      <Features @modal="toggleModal" :userIsLoggedIn="userIsLoggedIn" />
       
       <LoginModals 
         :loginModal="showLoginModal" 

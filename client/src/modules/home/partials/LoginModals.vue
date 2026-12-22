@@ -44,14 +44,17 @@ const toggleModal = (type, input) => {
 };
 
 const setAlertDescription = () => {
-  if (loginAlertType.value === 'invalid-login')
-    alertDescription.value = "This username/password is incorrect. Please try again.";
+    if (loginAlertType.value === 'invalid-login')
+        alertDescription.value = "This username/password is incorrect. Please try again.";
 
-  if (registerAlertType === 'already registered')
-    alertDescription.value = 'This email has already been registered to another account. Please use the login form.';
+    if (registerAlertType === 'already registered')
+        alertDescription.value = 'This email has already been registered to another account. Please use the login form.';
 
-  if (registerAlertType !== '')
-    alertDescription.value = registerAlertType;
+    if (registerAlertType === 'account locked')
+        alertDescription.value = 'This account has been locked.';
+
+    if (registerAlertType !== '')
+        alertDescription.value = registerAlertType;
 }
 
 const validateLoginForm = () => {

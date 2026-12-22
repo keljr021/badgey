@@ -1,10 +1,18 @@
 <script setup>
-import { defineEmits } from 'vue'
+import { defineEmits, defineProps, toRefs } from 'vue'
+import { useRouter } from 'vue-router'
 import { getImageSrc } from '@/utils/imgHelpers.js'
 import FeaturesSection from './FeaturesSection.vue'
 import FeaturesItem from './FeaturesItem.vue'
 
 const emits = defineEmits([ 'modal' ]);
+const router = useRouter();
+
+const props = defineProps({
+  userIsLoggedIn: Boolean,
+})
+
+const { userIsLoggedIn } = toRefs(props);
 
 const openLoginModal = () => {
   emits('modal', 'login');
@@ -63,7 +71,8 @@ const openLoginModal = () => {
       </div>
     </div>
     <div class="features-button">
-      <UButton @click="openLoginModal" color="neutral" variant="outline" size="xl" class="text-[var(--badgey-black)] hover:text-white p-3">Create an account</UButton>
+      <UButton v-if="userIsLoggedIn" @click="router.push({ name: 'dashboard' })" color="neutral" variant="outline" size="xl" class="text-[var(--badgey-black)] hover:text-white p-3">Go to dashboard</UButton>
+      <UButton v-else @click="openLoginModal" color="neutral" variant="outline" size="xl" class="text-[var(--badgey-black)] hover:text-white p-3">Create an account</UButton>
     </div>
   </div>
 </template>
