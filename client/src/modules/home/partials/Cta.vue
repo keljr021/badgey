@@ -13,8 +13,8 @@ const props = defineProps({
 
 const { userIsLoggedIn } = toRefs(props);
 
-const openLoginModal = () => {
-  emits('modal', 'login');
+const openRegisterModal = () => {
+  emits('modal', 'register');
 };
 
 </script>
@@ -33,7 +33,7 @@ const openLoginModal = () => {
 
         <UButton v-if="userIsLoggedIn" @click="router.push({ name: 'dashboard' })" color="neutral" variant="outline" size="xl" class="text-[var(--badgey-black)] hover:text-white p-3">Go to dashboard</UButton>
 
-        <UButton v-else @click="openLoginModal" color="neutral" variant="outline" size="xl" class="text-[var(--badgey-black)] hover:text-white p-3">Create an account</UButton>
+        <UButton v-else @click="openRegisterModal" color="neutral" variant="outline" size="xl" class="text-[var(--badgey-black)] hover:text-white p-3">Create an account</UButton>
       </div>
     </div>
   </div>

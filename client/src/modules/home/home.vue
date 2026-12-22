@@ -4,7 +4,7 @@ import Cta from './partials/Cta.vue'
 import Features from './partials/Features.vue'
 import LoginModals from './partials/LoginModals.vue'
 
-const userIsLoggedIn = ref(true);
+const userIsLoggedIn = ref(false);
 
 const showLoginModal = ref(false);
 const showRegisterModal = ref(false);

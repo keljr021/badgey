@@ -21,7 +21,7 @@ const user = ref('');
 const password = ref('');
 const showPassword = ref(false);
 
-const type = ref('');
+const type = ref('2');
 const company = ref('');
 const name = ref('');
 const username = ref('');
@@ -62,22 +62,14 @@ const validateLoginForm = () => {
 }
 
 const validateRegisterForm = () => {
-  if (type.value !== null && 
-      name.value !== null && 
-      username.value !== null && 
-      email.value !== null && 
-      dob.value !== null && 
-      password.value !== null) {
-    allValuesFilled.value = true;
-  }
-  else {
-    allValuesFilled.value = false;
-  }
 
-  if (password.value === confirm.value)
-    doesPasswordsMatch.value = true;
-  else 
-    doesPasswordsMatch.value = false;
+    if (name.value === '' || username.value === '' || email.value === '' || dob.value === '' || password.value === '')
+        allValuesFilled.value = false;
+    else
+        allValuesFilled.value = true;
+
+    doesPasswordsMatch.value = !!(password.value === confirm.value);
+    console.log(' - [validateRegisterForm] allValuesFilled: ', allValuesFilled.value, ' - doesPasswordsMatch: ', doesPasswordsMatch.value);
 }
 
 const handleLogin = () => {
@@ -102,9 +94,10 @@ const handleRegister = () => {
 }
 
 const handleForgotPassword = () => {
-    const payload = {};
-
-    emit('forgot', payload)
+    const payload = {
+        user: user.value,
+    };
+    emit('forgot', payload);
 };
 </script>
 
@@ -120,6 +113,10 @@ const handleForgotPassword = () => {
         }">
 
         <template #body class="py-4 px-4">
+            <UFormField class="w-full pb-4 text-right" :ui="inputStyling">
+                <UButton @click="hideModals();toggleModal('register', true)" size="sm" variant="link" class="text-[var(--badgey-black)] font-underline cursor-pointer">New user? Register an account here!</UButton>
+            </UFormField>
+
             <UFormField label="Username or email" size="lg" class="py-4 text-[var(--badgey-black)]" :ui="inputStyling">
                 <UInput @input="validateLoginForm" v-model="user" class="w-full"/>
             </UFormField>
@@ -140,15 +137,12 @@ const handleForgotPassword = () => {
                 </UInput>
             </UFormField>
             
-            <UFormField class="w-full py-4 text-center" :ui="inputStyling">
-                <UButton @click="handleLogin()" icon="i-lucide-log-in" color="neutral" size="lg" variant="outline" class="text-[var(--badgey-black)]">Login</UButton>
+            <UFormField class="w-full pt-8 text-center" :ui="inputStyling">
+                <UButton @click="handleLogin()" icon="i-lucide-log-in"  color="primary" variant="soft" block>Login</UButton>
             </UFormField>
 
             <UFormField class="w-full py-2 text-center" :ui="inputStyling">
                 <UButton @click="hideModals();toggleModal('forgot', true)" size="sm" variant="link" class="text-[var(--badgey-black)] font-underline cursor-pointer">Forgot password</UButton>
-            </UFormField>
-            <UFormField class="w-full py-2 text-center" :ui="inputStyling">
-                <UButton @click="hideModals();toggleModal('register', true)" size="sm" variant="link" class="text-[var(--badgey-black)] font-underline cursor-pointer">New user? Register an account here!</UButton>
             </UFormField>
         </template>
     </UModal>
@@ -172,6 +166,9 @@ const handleForgotPassword = () => {
                 variant="soft"
             />
 
+            <UFormField class="w-full pb-4 text-right" :ui="inputStyling">
+                <UButton @click="hideModals();toggleModal('login', true)" size="sm" variant="link" class="text-[var(--badgey-black)] font-underline cursor-pointer">Already have an account? Login here</UButton>
+            </UFormField>
 
             <UFormField label="Company/Event name (if any)" size="lg" class="py-4 text-[var(--badgey-black)]" :ui="inputStyling">
                 <UInput @input="validateRegisterForm" v-model="company" class="w-full" />
@@ -189,7 +186,7 @@ const handleForgotPassword = () => {
                 <UInput @input="validateRegisterForm" type="date" v-model="dob" class="w-full" />
             </UFormField>
             <UFormField label="Password" size="lg" class="py-4 text-[var(--badgey-black)]" :ui="inputStyling" required>
-                <UInput @input="validateRegisterForm" :type="showPassword ? 'text' : 'password'" v-model="password" class="w-full">
+                <UInput @blur="validateRegisterForm" :type="showPassword ? 'text' : 'password'" v-model="password" class="w-full">
                 <template #trailing>
                     <UButton
                     color="neutral"
@@ -205,7 +202,7 @@ const handleForgotPassword = () => {
                 </UInput>
             </UFormField>
             <UFormField label="Confirm password" size="lg" class="py-4 text-[var(--badgey-black)]" :ui="inputStyling" required>
-                <UInput @input="validateRegisterForm" :type="showPassword ? 'text' : 'password'" v-model="confirm" class="w-full">
+                <UInput @blur="validateRegisterForm" :type="showPassword ? 'text' : 'password'" v-model="confirm" class="w-full">
                 <template #trailing>
                     <UButton
                     color="neutral"
@@ -221,12 +218,8 @@ const handleForgotPassword = () => {
                 </UInput>
             </UFormField>
             
-            <UFormField class="w-100 py-4" :ui="inputStyling">
-                <UButton @click="handleRegister()" color="neutral" variant="outline" class="text-[var(--badgey-black)] hover:text-white">Register</UButton>
-            </UFormField>
-
-            <UFormField class="w-full py-2 text-center" :ui="inputStyling">
-                <UButton @click="hideModals();toggleModal('login', true)" size="sm" variant="link" class="text-[var(--badgey-black)] font-underline cursor-pointer">Already have an account? Login here</UButton>
+            <UFormField class="w-full pt-8" :ui="inputStyling">
+                <UButton @click="handleRegister()" :disabled="!allValuesFilled" color="primary" variant="soft" icon="i-lucide-user-round-plus" block>Register</UButton>
             </UFormField>
 
             <div v-if="!allValuesFilled" class="px-4 text-error">*Required fields must have a value.</div>
@@ -251,6 +244,11 @@ const handleForgotPassword = () => {
             <UFormField label="Username or email" size="lg" class="py-4 text-[var(--badgey-black)]" :ui="inputStyling">
                 <UInput v-model="user" class="w-full"/>
             </UFormField>
+            <UFormField class="w-full pt-8 pb-4" :ui="inputStyling">
+                <UButton @click="handleForgotPassword()" color="primary" variant="soft" icon="i-lucide-send" block>Register</UButton>
+            </UFormField>
+
+
             <UFormField class="w-full py-2 text-center" :ui="inputStyling">
                 <UButton @click="hideModals();toggleModal('login', true)" size="sm" variant="link" class="text-[var(--badgey-black)] font-underline cursor-pointer">Back to login</UButton>
             </UFormField>
