@@ -207,7 +207,6 @@ export const useCanvasStore = defineStore('canvas', () => {
 
     async function deleteItem(id) {
         console.log('-- [deleteItem] - id: ', id);
-        debugger;
         let updatedNodes = [];
         for (let i = 0; i < nodes.value.length; i++) {
             let node = nodes.value[i];

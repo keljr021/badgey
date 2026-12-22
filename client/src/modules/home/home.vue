@@ -2,15 +2,19 @@
 import { ref } from 'vue'
 import Cta from './partials/Cta.vue'
 import Features from './partials/Features.vue'
-import LoginModal from './partials/LoginModal.vue'
+import LoginModals from './partials/LoginModals.vue'
 
 const showLoginModal = ref(false);
 const showRegisterModal = ref(false);
 const showForgotModal = ref(false);
 
-const toggleModal = (type, input) => {
-  debugger;
+const hideAllModals = () => {
+  showLoginModal.value = false;
+  showRegisterModal.value = false;
+  showForgotModal.value = false;
+};
 
+const toggleModal = (type, input) => {
   switch(type) {
     case 'login':
       showLoginModal.value = input ? input : !showLoginModal.value;
@@ -26,6 +30,30 @@ const toggleModal = (type, input) => {
   }
 };
 
+const handleLogin = async () => {
+  const loggedInUser = await userStore.handleLogin(user.value, password.value);
+
+  if (loggedInUser)
+    router.push('/dashboard');
+  else
+    loginAlertType.value = 'invalid-login';
+};
+
+const handleRegister = async () => {
+
+  //Check if user has an account first
+  const registerUser = await userStore.handleRegister(payload);
+
+  if (registerUser === 'successful') {
+    router.push('/dashboard');
+  } else {
+    registerAlertType.value = registerUser;
+  }
+};
+
+const handleForgotPassword = () => {
+
+};
 </script>
 
 <template>
@@ -34,11 +62,16 @@ const toggleModal = (type, input) => {
       <Cta @modal="toggleModal" />
       <Features @modal="toggleModal" />
       
-      <LoginModal 
-        :login="showLoginModal" 
-        :register="showRegisterModal" 
-        :forgot="showForgotModal"
+      <LoginModals 
+        :loginModal="showLoginModal" 
+        :registerModal="showRegisterModal" 
+        :forgotModal="showForgotModal"
+        :registerAlertTypes="registerAlertTypes"
         @modal="toggleModal"
+        @hideAll="hideAllModals"
+        @login="handleLogin"
+        @register="handleRegister"
+        @forgot="handleForgotPassword"
       />
     </div>
   </div>

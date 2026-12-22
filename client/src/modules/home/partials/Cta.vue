@@ -5,7 +5,6 @@ import { getImageSrc } from '@/utils/imgHelpers.js'
 const emits = defineEmits([ 'modal' ]);
 
 const openLoginModal = () => {
-  debugger;
   emits('modal', 'login');
 };
 
