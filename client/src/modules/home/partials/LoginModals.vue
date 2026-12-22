@@ -7,10 +7,11 @@ const props = defineProps({
     loginModal: Boolean,
     registerModal: Boolean,
     forgotModal: Boolean,
-    registerAlertType: String
+    loginAlertType: String,
+    registerAlertType: String,
 });
 
-const { loginModal, registerModal, forgotModal, registerAlertType } = toRefs(props);
+const { loginModal, registerModal, forgotModal, loginAlertType, registerAlertType } = toRefs(props);
 
 const inputStyling = {
   borderColor: 'bg-[var(--badgey-black)]',
@@ -73,7 +74,7 @@ const validateRegisterForm = () => {
 }
 
 const handleLogin = () => {
-    emit('login', user, password);
+    emits('login', user.value, password.value);
     setAlertDescription();
 }
 
@@ -89,7 +90,7 @@ const handleRegister = () => {
         description: '',
         password: password.value,
     }
-    emit('register', payload);
+    emits('register', payload);
     setAlertDescription();
 }
 
@@ -97,7 +98,7 @@ const handleForgotPassword = () => {
     const payload = {
         user: user.value,
     };
-    emit('forgot', payload);
+    emits('forgot', payload);
 };
 </script>
 

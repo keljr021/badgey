@@ -13,13 +13,6 @@ const userStore = useUserStore();
 
 const { loggedInUser } = storeToRefs(userStore);
 
-const userLoggedIn = ref(false);
-
-const props = defineProps({
-    loggedInUser: Object,
-    userLoggedIn: Boolean
-});
-
 const adminItems = ref([
 {
     label: 'Admin',
@@ -120,19 +113,11 @@ const getLinks = computed(() => {
 const logout = async () => {
     await userStore.handleLogout();
 }
-
-watch(loggedInUser, (newValue) => {
-  userLoggedIn.value = newValue !== null;
-});
-
-onMounted(() => {
-  userLoggedIn.value = loggedInUser.value !== null;
-});
 </script>
 
 <template>
     <div>
-        <div v-if="userLoggedIn">    
+        <div v-if="loggedInUser">    
             <UNavigationMenu
              :viewport="{
                 align: 'end'
@@ -143,7 +128,7 @@ onMounted(() => {
              class="w-full justify-center desktop"
             />
 
-            <NavbarLinksMobile class="mobile" :loggedInUser="loggedInUser" :userLoggedIn="userLoggedIn" @logout="logout()" />
+            <NavbarLinksMobile class="mobile" :loggedInUser="loggedInUser" @logout="logout()" />
         </div>
 
         <div v-else>

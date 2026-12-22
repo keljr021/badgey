@@ -8,11 +8,13 @@ import bcrypt from 'bcrypt';
 
 import multer from 'multer';
 import express from 'express';
+import session from 'express-session';
 import cors from 'cors';
 
 import { User } from './models/user.js';
 import { Badge } from './models/badge.js';
 import { Draft } from './models/drafts.js';
+import { Session as UserSession } from './models/sessions.js';
 import { Relations } from './models/relations.js';
  
 // Construct a schema, using GraphQL schema language
@@ -422,21 +424,104 @@ const upload = multer({
   limits: { fileSize: 50 * 1024 * 1024 }, // Allow up to 50MB
 });
 
+
 const app = express();
 app.use(cors());
- 
-// Create and use the GraphQL handler.
-app.all(
-  '/graphql',
-  createHandler({
-    schema: schema,
-    rootValue: root,
-  }),
-);
+
+app.use(express.json());
+
+// Set up session middleware
+app.use(session({
+  genid: (req) => {
+      console.log('session id created');
+    return uuidv4();
+  },
+  secret: 'mySecretKey', // used to sign the session ID cookie
+  resave: false, // do not save the session if it's not modified
+  // do not save new sessions that have not been modified
+  saveUninitialized: false,
+  }
+));
+
+// Middleware to log session data
+app.use((req, res, next) => {
+  console.log('Session:', req.session);
+  next();
+});
+
 
 app.get('/', (_req, res) => {
   res.type('html');
   res.end(ruruHTML({ endpoint: '/graphql' }));
+});
+
+
+app.post('/login', async (req, res, next) => {
+
+  //Check user values 
+  const loginUser = await root.loginUser({
+    username: req.body.username,
+    password: req.body.password,
+  });
+
+  //If password matches
+  if (loginUser) {
+  
+    //Set a new session in the DB
+    const sessionInfo = {
+      id: uuidv4(),
+      userId: loginUser.id,
+      email: loginUser.email,
+      createdAt: sql`NOW()`,
+    }
+    
+    await db.insert(UserSession).values(sessionInfo);
+
+    const newSession = await db.select()
+      .from(UserSession)
+      .where(eq(UserSession.userId, loginUser.id))
+      .limit(1);
+    
+    if (newSession) {
+      res.send({
+        session: newSession[0],
+        user: loginUser,
+      });
+    } else {
+    res.status(404).send('No session found.');
+    }
+  }
+  else {
+    res.status(404).send('No user found.');
+  }
+});
+
+app.get('/session', async (req, res) => {
+
+  //Check if a session exists
+  const targetUserId = req.body.userId;
+
+  const existingSession = await db.select()
+    .from(UserSession)
+    .where(eq(UserSession.userId, targetUserId)
+    .limit(1));
+
+    //If so, return the session data
+    if (existingSession) return JSON.stringify(existingSession);
+
+    //Else, return null
+    return null;
+});
+
+app.post('/logout', (req, res) => {
+
+  //Delete session in the DB
+  const targetSessionId = req.body.sessionId;
+  
+  db.delete.from(UserSession).where(eq(UserSession.id), targetSessionId);
+
+  //Destroy cookie
+  return 'session ID ' + targetSessionId + '  destroyed';
 });
 
 app.get('/image/:id', async (req, res) => {
@@ -472,6 +557,17 @@ app.post('/upload', upload.single('file'), async (req, res) => {
 
   res.json({ createBadge: badge });
 });
+
+
+// Create and use the GraphQL handler.
+app.all(
+  '/graphql',
+  createHandler({
+    schema: schema,
+    rootValue: root,
+  }),
+);
+
 
 app.listen(4000, () =>
   console.log(`🚀 Server ready at http://localhost:4000`)

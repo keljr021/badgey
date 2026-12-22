@@ -1,14 +1,22 @@
 <script setup>
 import { ref } from 'vue'
+import { useRouter } from 'vue-router'
 import Cta from './partials/Cta.vue'
 import Features from './partials/Features.vue'
 import LoginModals from './partials/LoginModals.vue'
+import { useUserStore } from '@/store/user.js'
+
+const router = useRouter();
+const userStore = useUserStore();
 
 const userIsLoggedIn = ref(false);
 
 const showLoginModal = ref(false);
 const showRegisterModal = ref(false);
 const showForgotModal = ref(false);
+
+const loginAlertType = ref('');
+const registerAlertType = ref('');
 
 const hideAllModals = () => {
   showLoginModal.value = false;
@@ -32,11 +40,11 @@ const toggleModal = (type, input) => {
   }
 };
 
-const handleLogin = async () => {
-  const loggedInUser = await userStore.handleLogin(user.value, password.value);
+const handleLogin = async (user, password) => {
+  const loggedInUser = await userStore.handleLogin(user, password);
 
   if (loggedInUser)
-    router.push('/dashboard');
+    router.push({ name: 'dashboard' });
   else
     loginAlertType.value = 'invalid-login';
 };
@@ -47,7 +55,7 @@ const handleRegister = async () => {
   const registerUser = await userStore.handleRegister(payload);
 
   if (registerUser === 'successful') {
-    router.push('/dashboard');
+    router.push({ name: 'dashboard' });
   } else {
     registerAlertType.value = registerUser;
   }
@@ -68,7 +76,8 @@ const handleForgotPassword = () => {
         :loginModal="showLoginModal" 
         :registerModal="showRegisterModal" 
         :forgotModal="showForgotModal"
-        :registerAlertTypes="registerAlertTypes"
+        :loginAlertType="loginAlertType"
+        :registerAlertType="registerAlertType"
         @modal="toggleModal"
         @hideAll="hideAllModals"
         @login="handleLogin"

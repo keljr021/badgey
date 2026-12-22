@@ -7,7 +7,6 @@ const emit = defineEmits(['logout']);
 
 const props = defineProps({
     loggedInUser: Object,
-    userLoggedIn: Boolean
 });
 
 function toggleMenu() {

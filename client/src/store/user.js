@@ -1,6 +1,7 @@
 import { ref, reactive, computed, toRaw } from 'vue';
 import { defineStore } from 'pinia';
 import axios from 'axios';
+import { useSessionStore } from './session.js';
 import { fetchUsers, findUser, loginUser, searchUsers, createUser, updateUser, updatePassword, deleteUser } from './../gql/userQuery.js'
 
 const { VITE_POST_URL } = import.meta.env;
@@ -24,6 +25,8 @@ const callServer = async (query, variables = null) => {
 }
 
 export const useUserStore = defineStore('user', () => {
+
+    const sessionStore = useSessionStore();
 
     const users = ref([]);
     const loggedInUser = ref(null);
@@ -60,15 +63,13 @@ export const useUserStore = defineStore('user', () => {
     }
 
     async function handleLogin(username, password) {
-        const data = await callServer(loginUser, { username, password });
+        const sessionData = await sessionStore.login({ username: username, password: password });
+        console.log('- [handleLogin] session data: ', sessionData);
 
-        if (data.loginUser) {
-            // normalize id (some servers return _id)
-            loggedInUser.value = data.loginUser;
-            loggedInUser.value.id = data.loginUser.id || data.loginUser._id || loggedInUser.value.id;
-            return true;
+        if (sessionData) {
+            loggedInUser.value = sessionData;
+            return loggedInUser.value;
         }
-        return false;
     }
 
     async function handleRegister(input) {
