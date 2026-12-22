@@ -1,5 +1,13 @@
 <script setup>
+import { defineEmits } from 'vue'
 import { getImageSrc } from '@/utils/imgHelpers.js'
+
+const emits = defineEmits([ 'modal' ]);
+
+const openLoginModal = () => {
+  debugger;
+  emits('modal', 'login');
+};
 
 </script>
 
@@ -15,7 +23,7 @@ import { getImageSrc } from '@/utils/imgHelpers.js'
       <div class="cta-caption">
         <b>Badgey</b> is an application to create, redeem, and share digital badges with your community.<br><br>
 
-        <UButton @click="$router.push({ name: 'login' })" color="neutral" variant="outline" size="xl" class="text-[var(--badgey-black)] hover:text-white p-3">Create an account</UButton>
+        <UButton @click="openLoginModal" color="neutral" variant="outline" size="xl" class="text-[var(--badgey-black)] hover:text-white p-3">Create an account</UButton>
       </div>
     </div>
   </div>
