@@ -63,12 +63,18 @@ export const useUserStore = defineStore('user', () => {
     }
 
     async function handleLogin(username, password) {
-        const sessionData = await sessionStore.login({ username: username, password: password });
-        console.log('- [handleLogin] session data: ', sessionData);
+        try {
+            const sessionData = await sessionStore.login({ username: username, password: password });
+            console.log('- [handleLogin] session data: ', sessionData);
 
-        if (sessionData) {
-            loggedInUser.value = sessionData;
-            return loggedInUser.value;
+            if (sessionData) {
+                loggedInUser.value = sessionData;
+                return loggedInUser.value;
+            }
+        }
+        catch (e) {
+            console.log(' -- [user] Error caught: ', e);
+            return null;
         }
     }
 
@@ -79,21 +85,32 @@ export const useUserStore = defineStore('user', () => {
             if (found && Array.isArray(found.searchUsers) && found.searchUsers.length > 0) {
                 return 'already registered';
             }
-        } catch (err) {
-            console.error('handleRegister: searchUsers error', err);
+        } catch (e) {
+            console.log('- [user] handleRegister searchUsers error: ', e);
             return false;
         }
 
-        const data = await callServer(createUser, { input: input });
+        // create a new user
+        try {
+            const data = await callServer(createUser, { input: input });
 
-        if (data && data.createUser) {
-            // normalize id (some servers return _id)
-            loggedInUser.value = data.createUser;
-            loggedInUser.value.id = data.createUser.id || data.createUser._id || loggedInUser.value.id;
-            console.log('handleRegister: loggedInUser stored =>', loggedInUser.value);
-            return 'successful';
+            loggedInUser.value = null;
+
+            if (data && data.createUser) {
+                // normalize id (some servers return _id)
+                loggedInUser.value = data.createUser;
+                loggedInUser.value.id = data.createUser.id || data.createUser._id || loggedInUser.value.id;
+                console.log('handleRegister: loggedInUser stored =>', loggedInUser.value);
+
+                //login the new user
+                const newLoginUser = await handleLogin(input.username, input.password);
+                return newLoginUser;
+            }
+            return false;
+        } catch (e) {
+            console.log(' - [user] handleRegister createUser error: ', e);
+            return false;
         }
-        return false;
     }
 
     async function saveSettings(updatedInfo) {

@@ -483,16 +483,48 @@ app.post('/login', async (req, res, next) => {
       .limit(1);
     
     if (newSession) {
-      res.send({
+      return res.send({
         session: newSession[0],
         user: loginUser,
       });
     } else {
-    res.status(404).send('No session found.');
+      return res.status(401).json({ 
+        code: 'NO_SESSION',
+        message: 'No session found.'
+      });
     }
   }
   else {
-    res.status(404).send('No user found.');
+    return res.status(401).json({ 
+      code: 'INVALID_CREDENTIALS',
+      message: 'invalid username or password.'
+    });
+  }
+});
+
+app.post('/register', async (req, res, next) => {
+
+  //Create a new user 
+  const registerUser = await root.createUser({
+      userType: req.body.userType,
+      name: req.body.name,
+      username: req.body.username,
+      password: req.body.password,
+      email: req.body.email,
+      dob: req.body.dob,
+      company: req.body.company,
+      description: req.body.description,
+  });
+  
+  if (registerUser) {
+    return res.send({
+      user: registerUser,
+    });
+  } else {
+    return res.status(401).json({ 
+      code: 'NO_SESSION',
+      message: 'No session found.'
+    });
   }
 });
 
@@ -513,15 +545,16 @@ app.get('/session', async (req, res) => {
     return null;
 });
 
-app.post('/logout', (req, res) => {
+app.post('/logout', async (req, res) => {
 
   //Delete session in the DB
-  const targetSessionId = req.body.sessionId;
-  
-  db.delete.from(UserSession).where(eq(UserSession.id), targetSessionId);
+  const targetSessionId = req.body.sessionId;  
+  const deleteData = await db.delete(UserSession).where(eq(UserSession.id, targetSessionId));
 
-  //Destroy cookie
-  return 'session ID ' + targetSessionId + '  destroyed';
+  if (deleteData)
+    res.send(`Session ID ${targetSessionId} is deleted. Details: ${JSON.stringify(deleteData)}`);
+  else
+    res.status(404).send('No session found.');
 });
 
 app.get('/image/:id', async (req, res) => {

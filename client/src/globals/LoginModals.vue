@@ -3,10 +3,13 @@ import { ref, watch, onMounted } from 'vue';
 import { storeToRefs } from 'pinia';
 import { useLoginStore } from '@/store/login.js';
 import { useUserStore } from '@/store/user.js';
+import { useSessionStore } from '@/store/session.js';
 
 const loginStore = useLoginStore();
+const sessionStore = useSessionStore();
 
-const { toggleLoginModal, toggleRegisterModal, toggleForgotModal, loginAlertType, registerAlertType } = storeToRefs(loginStore);
+const { toggleLoginModal, toggleRegisterModal, toggleForgotModal } = storeToRefs(loginStore);
+const { loginErr, registerErr } = storeToRefs(sessionStore);
 
 const inputStyling = {
   borderColor: 'bg-[var(--badgey-black)]',
@@ -30,17 +33,24 @@ const allValuesFilled = ref(false);
 const doesPasswordsMatch = ref(false);
 
 const setAlertDescription = () => {
-    if (loginAlertType.value === 'invalid-login')
-        alertDescription.value = "This username/password is incorrect. Please try again.";
+    
+    if (loginErr.value && loginErr.value.code) {
+        if (loginErr.value.code === 'INVALID_CREDENTIALS')
+            alertDescription.value = "This username/password is incorrect. Please try again.";
+        else
+            alertDescription.value = loginErr.value.message;
+    }
 
-    if (registerAlertType === 'already registered')
-        alertDescription.value = 'This email has already been registered to another account. Please use the login form.';
+    if (registerErr.value && registerErr.value.code) {
+         if (registerErr.value.code === 'ALREADY_REG')
+            alertDescription.value = 'This email has already been registered to another account. Please use the login form.';
 
-    if (registerAlertType === 'account locked')
-        alertDescription.value = 'This account has been locked.';
+        else if (registerErr.value.code === 'ACCOUNT_LOCKED')
+            alertDescription.value = 'This account has been locked.';
 
-    if (registerAlertType !== '')
-        alertDescription.value = registerAlertType;
+        else
+            alertDescription.value = registerErr.value.message;
+    }
 }
 
 const validateLoginForm = () => {
@@ -104,7 +114,7 @@ const hideModals = () => {
 
         <template #body class="py-4 px-4">
             <UFormField class="w-full pb-4 text-right" :ui="inputStyling">
-                <UButton @click="hideModals();toggleModal('register', true)" size="sm" variant="link" class="text-[var(--badgey-black)] font-underline cursor-pointer">New user? Register an account here!</UButton>
+                <UButton @click="hideModals();toggleModal('register', true)" size="sm" variant="link" class="text-[var(--badgey-black)] font-underline cursor-pointer">I'm a new user</UButton>
             </UFormField>
 
             <UFormField label="Username or email" size="lg" class="py-4 text-[var(--badgey-black)]" :ui="inputStyling">
@@ -157,7 +167,7 @@ const hideModals = () => {
             />
 
             <UFormField class="w-full pb-4 text-right" :ui="inputStyling">
-                <UButton @click="hideModals();toggleModal('login', true)" size="sm" variant="link" class="text-[var(--badgey-black)] font-underline cursor-pointer">Already have an account? Login here</UButton>
+                <UButton @click="hideModals();toggleModal('login', true)" size="sm" variant="link" class="text-[var(--badgey-black)] font-underline cursor-pointer">I already have an account</UButton>
             </UFormField>
 
             <UFormField label="Company/Event name (if any)" size="lg" class="py-4 text-[var(--badgey-black)]" :ui="inputStyling">

@@ -38,27 +38,38 @@ export const useLoginStore = defineStore('login', () => {
     };
 
     const handleLogin = async (user, password) => {
-        const loggedInUser = await userStore.handleLogin(user, password);
 
-        if (loggedInUser) {
-            router.push({ name: 'dashboard' });
-            toggleLoginModal.value = false;
+        try {
+            const loggedInUser = await userStore.handleLogin(user, password);
+
+            if (loggedInUser) {
+                router.push({ name: 'dashboard' });
+                toggleLoginModal.value = false;
+            }
         }
-        else
-            loginAlertType.value = 'invalid-login';
+        catch (e) {
+            console.log(' -- [login store] handleLogin error: ', e);
+            return null;
+        }
     };
 
-    const handleRegister = async () => {
+    const handleRegister = async (payload) => {
 
-        //Check if user has an account first
-        const registerUser = await userStore.handleRegister(payload);
+         try {
+            //Check if user has an account first
+            const registerUser = await userStore.handleRegister(payload);
 
-        if (registerUser === 'successful') {
-            router.push({ name: 'dashboard' });
-            toggleRegisterModal.value = false;
-        } else {
-            registerAlertType.value = registerUser;
+            if (registerUser) {
+                router.push({ name: 'dashboard' });
+                toggleRegisterModal.value = false;
+            } else {
+                registerAlertType.value = registerUser;
+            }
         }
+        catch (e) {
+            console.log(' -- [login store] handleRegister error: ', e);
+            return null;
+        } 
     };
 
     const handleForgotPassword = () => {

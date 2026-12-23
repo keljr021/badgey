@@ -46,7 +46,7 @@ function toggleFollowers() {
       </div>
       <div class="dash-header-text">
         <div class="dash-header-text-welcome">Welcome <br class="mobile" />{{ loggedInUser.name }}</div>
-        <div class="dash-header-text-last">Last login {{ formattedLoginDate }}</div>
+        <div v-if="formattedLoginDate !== 'Invalid Date'" class="dash-header-text-last">Last login {{ formattedLoginDate }}</div>
       </div>
       <div class="dash-header-status">
         &nbsp;
