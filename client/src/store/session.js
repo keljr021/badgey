@@ -1,3 +1,4 @@
+import { ref } from 'vue';
 import { defineStore } from 'pinia';
 import axios from 'axios';
 
@@ -44,6 +45,10 @@ const callServer = async (query, params = null) => {
 }
 
 export const useSessionStore = defineStore('session', () => {
+
+    const toggleLoginModal = ref(false);
+    const toggleRegisterModal = ref(false);
+    const toggleForgotModal = ref(false);
 
     async function fetchAll() {
         //Call register and get data
@@ -95,15 +100,20 @@ export const useSessionStore = defineStore('session', () => {
 
 
 
-    async function logout(input) {
+    async function logout() {
+
+        //Get the session cookie
+        const sessionData = $cookies.get('loginSession');
+
         //Call logout
-        const logoutData = await callServer('logout', input);
+        const logoutData = await callServer('logout', { sessionId: sessionData.id });
 
         console.log('[logout] data returned: ', logoutData);
 
         //Delete cookie
+        $cookies.remove('loginSession');
     };
 
 
-return { fetchAll, register, login, get, refresh, logout };
+return { toggleLoginModal, toggleRegisterModal, toggleForgotModal, fetchAll, register, login, get, refresh, logout };
 }, { persist: true });

@@ -1,17 +1,12 @@
 <script setup>
-import { defineEmits, defineProps, toRefs, ref } from 'vue'
+import { ref, watch, onMounted } from 'vue';
+import { storeToRefs } from 'pinia';
+import { useLoginStore } from '@/store/login.js';
+import { useUserStore } from '@/store/user.js';
 
-const emits = defineEmits(['modal', 'hideAll', 'login', 'register', 'forgot']);
+const loginStore = useLoginStore();
 
-const props = defineProps({
-    loginModal: Boolean,
-    registerModal: Boolean,
-    forgotModal: Boolean,
-    loginAlertType: String,
-    registerAlertType: String,
-});
-
-const { loginModal, registerModal, forgotModal, loginAlertType, registerAlertType } = toRefs(props);
+const { toggleLoginModal, toggleRegisterModal, toggleForgotModal, loginAlertType, registerAlertType } = storeToRefs(loginStore);
 
 const inputStyling = {
   borderColor: 'bg-[var(--badgey-black)]',
@@ -33,16 +28,6 @@ const confirm = ref('');
 const alertDescription = ref('');
 const allValuesFilled = ref(false);
 const doesPasswordsMatch = ref(false);
-
-const hideModals = () => {
-    emits('hideAll');
-    allValuesFilled.value = false;
-}
-
-const toggleModal = (type, input) => {
-    emits('modal', type, input);
-    allValuesFilled.value = false;
-};
 
 const setAlertDescription = () => {
     if (loginAlertType.value === 'invalid-login')
@@ -70,14 +55,12 @@ const validateRegisterForm = () => {
         allValuesFilled.value = true;
 
     doesPasswordsMatch.value = !!(password.value === confirm.value);
-    console.log(' - [validateRegisterForm] allValuesFilled: ', allValuesFilled.value, ' - doesPasswordsMatch: ', doesPasswordsMatch.value);
 }
 
 const handleLogin = () => {
-    emits('login', user.value, password.value);
+    loginStore.handleLogin(user.value, password.value);
     setAlertDescription();
 }
-
 
 const handleRegister = () => {
     const payload = {
@@ -90,27 +73,33 @@ const handleRegister = () => {
         description: '',
         password: password.value,
     }
-    emits('register', payload);
+    loginStore.handleRegister(payload);
     setAlertDescription();
 }
 
 const handleForgotPassword = () => {
-    const payload = {
-        user: user.value,
-    };
-    emits('forgot', payload);
+    loginStore.handleForgotPassword(user.value);
 };
+
+const toggleModal = (type, value) => {
+    loginStore.toggleModal(type, value);
+};
+
+const hideModals = () => {
+    loginStore.hideAllModals();
+};
+
 </script>
 
 <template>
     <UModal 
-        v-model:open="loginModal"
+        v-model:open="toggleLoginModal"
         title="Login"
         :close="{
             color: 'primary',
             variant: 'link',
             class: 'border-none',
-            onClick: () => toggleModal('login', false),
+            onClick: () => hideModals(),
         }">
 
         <template #body class="py-4 px-4">
@@ -119,7 +108,7 @@ const handleForgotPassword = () => {
             </UFormField>
 
             <UFormField label="Username or email" size="lg" class="py-4 text-[var(--badgey-black)]" :ui="inputStyling">
-                <UInput @input="validateLoginForm" v-model="user" class="w-full"/>
+                <UInput @input="validateLoginForm" v-model="user" class="w-full" autofocus/>
             </UFormField>
             <UFormField label="Password" size="lg" class="py-4 text-[var(--badgey-black)]" :ui="inputStyling">
                 <UInput @input="validateLoginForm" :type="showPassword ? 'text' : 'password'" v-model="password" class="w-full">
@@ -149,13 +138,13 @@ const handleForgotPassword = () => {
     </UModal>
 
     <UModal 
-        v-model:open="registerModal"
+        v-model:open="toggleRegisterModal"
         title="Register"
         :close="{
             color: 'primary',
             variant: 'link',
             class: 'border-none',
-            onClick: () => toggleModal('register', false),
+            onClick: () => hideModals(),
         }">
 
         <template #body class="py-4 px-4">
@@ -172,7 +161,7 @@ const handleForgotPassword = () => {
             </UFormField>
 
             <UFormField label="Company/Event name (if any)" size="lg" class="py-4 text-[var(--badgey-black)]" :ui="inputStyling">
-                <UInput @input="validateRegisterForm" v-model="company" class="w-full" />
+                <UInput @input="validateRegisterForm" v-model="company" class="w-full" autofocus />
             </UFormField>
             <UFormField label="Name" size="lg" class="py-4 text-[var(--badgey-black)]" :ui="inputStyling" required>
                 <UInput @input="validateRegisterForm" v-model="name" class="w-full" />
@@ -229,13 +218,13 @@ const handleForgotPassword = () => {
     </UModal>
 
     <UModal 
-        v-model:open="forgotModal"
+        v-model:open="toggleForgotModal"
         title="Forgot password"
         :close="{
             color: 'primary',
             variant: 'link',
             class: 'border-none',
-            onClick: () => toggleModal('forgot', false),
+            onClick: () => hideModals(),
         }">
 
         <template #body class="py-4 px-4">
@@ -243,7 +232,7 @@ const handleForgotPassword = () => {
                 Enter your username or email below, and we'll send you an email to recover your password once we confirm your account.
             </div>
             <UFormField label="Username or email" size="lg" class="py-4 text-[var(--badgey-black)]" :ui="inputStyling">
-                <UInput v-model="user" class="w-full"/>
+                <UInput v-model="user" class="w-full" autofocus />
             </UFormField>
             <UFormField class="w-full pt-8 pb-4" :ui="inputStyling">
                 <UButton @click="handleForgotPassword()" color="primary" variant="soft" icon="i-lucide-send" block>Register</UButton>

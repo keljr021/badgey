@@ -4,12 +4,14 @@ import { storeToRefs } from 'pinia';
 import { useRoute, useRouter } from 'vue-router';
 import { getImageSrc } from '@/utils/imgHelpers.js'
 import { useUserStore } from '@/store/user.js'
+import { useLoginStore } from '@/store/login.js';
 import NavbarLinksMobile from './NavbarLinksMobile.vue'
 
 const route = useRoute();
 const router = useRouter();
 
 const userStore = useUserStore();
+const loginStore = useLoginStore();
 
 const { loggedInUser } = storeToRefs(userStore);
 
@@ -69,8 +71,8 @@ const items = ref([
     ]
   },
    {
-    avatar: { src:  (loggedInUser.value.image) ? loggedInUser.value.image : getImageSrc('default-user.png') },
-    label: loggedInUser.value.name,
+    avatar: { src:  (loggedInUser.value && loggedInUser.value.image) ? loggedInUser.value.image : getImageSrc('default-user.png') },
+    label: (loggedInUser.value && loggedInUser.value.name) ? loggedInUser.value.name : '',
     children: [
       {
         label: 'Profile',
@@ -93,7 +95,7 @@ const items = ref([
       {
         label: 'Logout',
         icon: 'i-lucide-log-out',
-        to: '/'
+        onClick: () => logout(),
       }
     ]
   }
@@ -110,8 +112,13 @@ const getLinks = computed(() => {
     return output;
 });
 
+const openLoginModal = () => {
+  loginStore.toggleModal('login', true);
+}
+
 const logout = async () => {
     await userStore.handleLogout();
+    router.push({ name: 'home' });
 }
 </script>
 
@@ -132,7 +139,7 @@ const logout = async () => {
         </div>
 
         <div v-else>
-            <UButton @click="$router.push({ name: 'login' })" color="neutral" variant="outline" size="md" icon="i-mdi-login" class="nav-links-item text-muted border-muted hover:bg-gray-100 hover:text-black">Login / Register</UButton>
+            <UButton @click="openLoginModal" color="neutral" variant="outline" size="md" icon="i-mdi-login" class="nav-links-item text-muted border-muted hover:bg-gray-100 hover:text-black">Login / Register</UButton>
         </div>
     </div>
 </template>

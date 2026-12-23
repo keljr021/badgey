@@ -2,10 +2,11 @@
 import { defineEmits, defineProps, toRefs } from 'vue'
 import { useRouter } from 'vue-router'
 import { getImageSrc } from '@/utils/imgHelpers.js'
+import { useLoginStore } from '@/store/login';
 
-const emits = defineEmits([ 'modal' ]);
 
 const router = useRouter();
+const loginStore = useLoginStore();
 
 const props = defineProps({
   userIsLoggedIn: Boolean,
@@ -14,7 +15,7 @@ const props = defineProps({
 const { userIsLoggedIn } = toRefs(props);
 
 const openRegisterModal = () => {
-  emits('modal', 'register');
+  loginStore.toggleModal('register', true);
 };
 
 </script>

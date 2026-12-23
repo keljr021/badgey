@@ -2,6 +2,7 @@
 import { ref, watch, onMounted } from 'vue';
 import { useColorMode } from '#imports';
 import Navbar from './globals/Navbar.vue';
+import LoginModals from './globals/LoginModals.vue';
 import Footer from './globals/Footer.vue';
 
 const colorMode = useColorMode();
@@ -21,8 +22,9 @@ onMounted(() => {
     <div class="page">
       <router-view></router-view>
     </div>
-
+    
     <Footer />
+    <LoginModals />
   </UApp>
 </template>
 

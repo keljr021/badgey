@@ -139,6 +139,8 @@ export const useUserStore = defineStore('user', () => {
     }
 
     async function handleLogout() {
+        const sessionData = await sessionStore.logout();
+        console.log('- [handleLogout] session data: ', sessionData);
         loggedInUser.value = null;
     }
 
