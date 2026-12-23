@@ -47,11 +47,12 @@ export const useSessionStore = defineStore('session', () => {
             })
             .then(response => {
                 console.log('-[sessions.js] response data: ', response.data);
+                loginErr.value = null;
+                registerErr.value = null;
                 return response.data;
             });
         }
         catch(e) {
-            debugger;
             console.log(' -- [session - callServer] error caught: ', e);
             await handleError(query, e);
             return null;

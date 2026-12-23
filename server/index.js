@@ -342,19 +342,19 @@ const root = {
     if (targetUser.length > 0) {
       targetUser = targetUser[0];
 
-      if (targetUser.isLocked !== true) {
-        let passwordMatches = await bcrypt.compare(password, targetUser.password);
-        if (passwordMatches) {
-          await db.update(User)
-            .set({ lastLogin:  sql`NOW()` })
-            .where(eq(User.id, targetUser.id));
-          
-          return targetUser;
-        }
+      if (targetUser.isLocked === true) {
+        return { message: 'user-locked' };
+      }
+
+      let passwordMatches = await bcrypt.compare(password, targetUser.password);
+      if (passwordMatches) {
+        await db.update(User)
+          .set({ lastLogin:  sql`NOW()` })
+          .where(eq(User.id, targetUser.id));
+        
+        return targetUser;
       }
     }
-
-    return null;
   },
 
   async drafts() {
@@ -466,6 +466,20 @@ app.post('/login', async (req, res, next) => {
 
   //If password matches
   if (loginUser) {
+
+    if (loginUser.message) {
+      if (loginUser.message === 'user-locked') {
+        return res.status(401).json({
+          code: 'USER_LOCKED',
+          message: 'This user account has been locked.',
+        });
+      } else {
+        return res.status(401).json({
+          code: 'LOGIN_ERROR',
+          message: 'Login cannot be completed at this time. Please try again later.',
+        });
+      }
+    }
   
     //Set a new session in the DB
     const sessionInfo = {
@@ -497,7 +511,7 @@ app.post('/login', async (req, res, next) => {
   else {
     return res.status(401).json({ 
       code: 'INVALID_CREDENTIALS',
-      message: 'invalid username or password.'
+      message: 'The username or password is incorrect. Please check your credentials and try again.'
     });
   }
 });

@@ -102,6 +102,7 @@ const hideModals = () => {
 </script>
 
 <template>
+
     <UModal 
         v-model:open="toggleLoginModal"
         title="Login"
@@ -113,10 +114,21 @@ const hideModals = () => {
         }">
 
         <template #body class="py-4 px-4">
+            
             <UFormField class="w-full pb-4 text-right" :ui="inputStyling">
                 <UButton @click="hideModals();toggleModal('register', true)" size="sm" variant="link" class="text-[var(--badgey-black)] font-underline cursor-pointer">I'm a new user</UButton>
             </UFormField>
 
+            <UFormField v-if="loginErr" class="w-full pb-4">
+                <UAlert 
+                    color="warning"
+                    variant="soft"
+                    icon="i-lucide-circle-exclamation-point" 
+                    :description="loginErr.message"
+                    close
+                />
+            </UFormField>
+            
             <UFormField label="Username or email" size="lg" class="py-4 text-[var(--badgey-black)]" :ui="inputStyling">
                 <UInput @input="validateLoginForm" v-model="user" class="w-full" autofocus/>
             </UFormField>
@@ -168,6 +180,16 @@ const hideModals = () => {
 
             <UFormField class="w-full pb-4 text-right" :ui="inputStyling">
                 <UButton @click="hideModals();toggleModal('login', true)" size="sm" variant="link" class="text-[var(--badgey-black)] font-underline cursor-pointer">I already have an account</UButton>
+            </UFormField>
+
+            <UFormField v-if="registerErr" class="w-full pb-4">
+                <UAlert 
+                    color="warning"
+                    variant="subtle"
+                    icon="i-lucide-circle-exclamation-point" 
+                    :description="registerErr.message"
+                    close
+                />
             </UFormField>
 
             <UFormField label="Company/Event name (if any)" size="lg" class="py-4 text-[var(--badgey-black)]" :ui="inputStyling">

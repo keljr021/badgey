@@ -30,7 +30,7 @@ const formattedLoginDate = computed(() => {
 });
 
 const displayAvatar = computed(() => {
-  return (loggedInUser.value.image) ? loggedInUser.value.image : getImageSrc('default-user.png')
+  return (loggedInUser.value && loggedInUser.value.image) ? loggedInUser.value.image : getImageSrc('default-user.png')
 });
 
 function toggleFollowers() {
