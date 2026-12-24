@@ -143,6 +143,26 @@ query searchUsers($query: String) {
 }
 `;
 
+export const queryUsers = `
+query queryUsers($key: String, $value: String) {
+  queryUsers(key: $key, value: $value) {
+    id
+    name
+    company
+    createdAt
+    description
+    dob
+    email
+    id
+    image
+    userType
+    username
+    isLocked
+  }
+}
+`;
+
+
 export const createUser = `
 mutation createUser($input: UserInfo) {
   createUser(input: $input) {

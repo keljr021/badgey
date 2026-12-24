@@ -1,8 +1,8 @@
 import { ref, reactive, computed, toRaw } from 'vue';
-import { defineStore } from 'pinia';
+import { defineStore, storeToRefs } from 'pinia';
 import axios from 'axios';
 import { useSessionStore } from './session.js';
-import { fetchUsers, findUser, loginUser, searchUsers, createUser, updateUser, updatePassword, deleteUser } from './../gql/userQuery.js'
+import { fetchUsers, findUser, loginUser, searchUsers, queryUsers, createUser, updateUser, updatePassword, deleteUser } from './../gql/userQuery.js'
 
 const { VITE_POST_URL } = import.meta.env;
 
@@ -47,6 +47,14 @@ export const useUserStore = defineStore('user', () => {
         return null;
     }
 
+    async function queryUser(key, val) {
+        const queryUserCall = await callServer(queryUsers, { key: key, value: val });
+        if (queryUserCall && queryUserCall.queryUsers) {
+            return queryUserCall.queryUsers;
+        }
+        return null;
+    }
+
     async function addUser(input) {
         const data = await callServer(createUser, { input });
         return data.createUser;
@@ -65,7 +73,6 @@ export const useUserStore = defineStore('user', () => {
     async function handleLogin(username, password) {
         try {
             const sessionData = await sessionStore.login({ username: username, password: password });
-            console.log('- [handleLogin] session data: ', sessionData);
 
             if (sessionData) {
                 loggedInUser.value = sessionData;
@@ -73,43 +80,27 @@ export const useUserStore = defineStore('user', () => {
             }
         }
         catch (e) {
-            console.log(' -- [user] Error caught: ', e);
+            console.log(' -- [user handleLogin] Error caught: ', e);
             return null;
         }
     }
 
     async function handleRegister(input) {
-        // check for existing user by username
         try {
-            const found = await callServer(searchUsers, { query: `username='${input.username}'` });
-            if (found && Array.isArray(found.searchUsers) && found.searchUsers.length > 0) {
-                return 'already registered';
+            const registerData = await sessionStore.register(input);
+            if (registerData) {
+                try {
+                    return await handleLogin(input.username, input.password);   
+                }
+                catch (e) {
+                    console.log(' -- [user handleRegister] Error caught during login: ', e);
+                    return null;
+                }
             }
-        } catch (e) {
-            console.log('- [user] handleRegister searchUsers error: ', e);
-            return false;
         }
-
-        // create a new user
-        try {
-            const data = await callServer(createUser, { input: input });
-
-            loggedInUser.value = null;
-
-            if (data && data.createUser) {
-                // normalize id (some servers return _id)
-                loggedInUser.value = data.createUser;
-                loggedInUser.value.id = data.createUser.id || data.createUser._id || loggedInUser.value.id;
-                console.log('handleRegister: loggedInUser stored =>', loggedInUser.value);
-
-                //login the new user
-                const newLoginUser = await handleLogin(input.username, input.password);
-                return newLoginUser;
-            }
-            return false;
-        } catch (e) {
-            console.log(' - [user] handleRegister createUser error: ', e);
-            return false;
+        catch (e) {
+            console.log(' -- [user handleRegister] Error caught during register: ', e);
+            return null;
         }
     }
 
@@ -161,5 +152,5 @@ export const useUserStore = defineStore('user', () => {
         loggedInUser.value = null;
     }
 
-    return { users, loggedInUser, allUsers, fetchAllUsers, fetchUser, addUser, modifyUser, removeUser, handleLogin, handleRegister, saveSettings, changePassword, handleLogout };
+    return { users, loggedInUser, allUsers, fetchAllUsers, fetchUser, queryUser, addUser, modifyUser, removeUser, handleLogin, handleRegister, saveSettings, changePassword, handleLogout };
 }, { persist: true });

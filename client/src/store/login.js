@@ -2,11 +2,13 @@ import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { defineStore } from 'pinia';
 import { useUserStore } from './user.js';
+import { useSessionStore } from './session.js';
 
 export const useLoginStore = defineStore('login', () => {
 
     const router = useRouter();
     const userStore = useUserStore();
+    const sessionStore = useSessionStore();
 
     const toggleLoginModal = ref(false);
     const toggleRegisterModal = ref(false);
@@ -60,10 +62,12 @@ export const useLoginStore = defineStore('login', () => {
             const registerUser = await userStore.handleRegister(payload);
 
             if (registerUser) {
+                if (registerUser === 'already registered') {
+                    return null;
+                }
+
                 router.push({ name: 'dashboard' });
                 toggleRegisterModal.value = false;
-            } else {
-                registerAlertType.value = registerUser;
             }
         }
         catch (e) {

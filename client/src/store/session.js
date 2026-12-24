@@ -14,6 +14,9 @@ export const useSessionStore = defineStore('session', () => {
     const registerErr = ref(null);
 
     async function _callServer(query, params = null) {
+        loginErr.value = null;
+        registerErr.value = null;
+        
         let endpoint = VITE_POST_URL;
 
         switch(query) {
@@ -47,8 +50,6 @@ export const useSessionStore = defineStore('session', () => {
             })
             .then(response => {
                 console.log('-[sessions.js] response data: ', response.data);
-                loginErr.value = null;
-                registerErr.value = null;
                 return response.data;
             });
         }
@@ -70,10 +71,6 @@ export const useSessionStore = defineStore('session', () => {
         try {
             //Call register and get data
             const registerData = await _callServer('register', input);
-
-            //Set a cookie
-            $cookies.set('loginSession', registerData.session, '12h');
-
             return registerData.user;
         }
         catch(e) {

@@ -115,6 +115,7 @@ const schema = buildSchema(
     badge(id: String): Badge
     users: [User] 
     user(id: String): User
+    queryUsers(key: String, value: String): [User]
     searchUsers(query: String): [User]
     loginUser(username: String, password: String): User
     drafts: [Draft]
@@ -259,6 +260,15 @@ const root = {
     });
   },
 
+  async queryUsers({ key, value }) {
+
+    const users = await db.select()
+      .from(User)
+      .where(eq(User[key], value));
+
+    return users;
+  },
+
   async searchUsers({ query }) {
     const users = await db.select()
       .from(User)
@@ -275,9 +285,11 @@ const root = {
   },
 
   async createUser({ input }) {
-    const newauthorId = uuidv4();
+    const newUserId = uuidv4();
 
-    input.id = newauthorId;
+    console.log(' - [createUser] input: ', input);
+
+    input.id = newUserId;
     input.password = await bcrypt.hash(input.password, 10);
     input.dob = new Date(input.dob);
     input.createdAt = sql`NOW()`;
@@ -287,7 +299,7 @@ const root = {
 
     const target = await db.select()
       .from(User)
-      .where(eq(User.id, newauthorId))
+      .where(eq(User.id, newUserId))
       .limit(1);
 
     return target[0];
@@ -518,16 +530,28 @@ app.post('/login', async (req, res, next) => {
 
 app.post('/register', async (req, res, next) => {
 
+  //Search to make sure user doesn't already exist
+  const searchUsers = await root.searchUsers({ query: req.body.email });
+  
+  if (searchUsers.length > 0) {
+    return res.status(401).json({
+      code: 'ALREADY_REG',
+      message: 'User account already registered.'
+    });
+  }
+
   //Create a new user 
   const registerUser = await root.createUser({
-      userType: req.body.userType,
-      name: req.body.name,
-      username: req.body.username,
-      password: req.body.password,
-      email: req.body.email,
-      dob: req.body.dob,
-      company: req.body.company,
-      description: req.body.description,
+      input: {
+        userType: req.body.userType,
+        name: req.body.name,
+        username: req.body.username,
+        password: req.body.password,
+        email: req.body.email,
+        dob: req.body.dob,
+        company: req.body.company,
+        description: req.body.description,
+      }
   });
   
   if (registerUser) {
