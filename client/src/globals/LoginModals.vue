@@ -28,7 +28,7 @@ const email = ref('');
 const dob = ref('');
 const confirm = ref('');
 
-const alertDescription = ref('');
+const alertObject = ref({});
 const allValuesFilled = ref(false);
 const doesPasswordsMatch = ref(false);
 
@@ -36,20 +36,41 @@ const setAlertDescription = () => {
     
     if (loginErr.value && loginErr.value.code) {
         if (loginErr.value.code === 'INVALID_CREDENTIALS')
-            alertDescription.value = "This username/password is incorrect. Please try again.";
+            alertObject.value = {
+                color: 'warning',
+                icon: 'i-lucide-circle-exclamation-point',
+                text: 'This username/password is incorrect. Please try again.',
+            }
+
+        else if (loginErr.value.code === 'USER_LOCKED')
+            alertObject.value = {
+                color: 'error',
+                icon: 'i-lucide-user-lock',
+                text: 'This account has been locked.',
+            }
+
         else
-            alertDescription.value = loginErr.value.message;
+            alertObject.value = {
+                color: 'warning',
+                icon: 'i-lucide-circle-exclamation-point',
+                text: loginErr.value.message,
+            }
     }
 
     if (registerErr.value && registerErr.value.code) {
          if (registerErr.value.code === 'ALREADY_REG')
-            alertDescription.value = 'This email has already been registered to another account. Please use the login form.';
-
-        else if (registerErr.value.code === 'ACCOUNT_LOCKED')
-            alertDescription.value = 'This account has been locked.';
+            alertObject.value = {
+                color: 'warning',
+                icon: 'i-lucide-circle-exclamation-point',
+                text: 'This email has already been registered to another account. Please use the login form.',
+            }
 
         else
-            alertDescription.value = registerErr.value.message;
+            alertObject.value = {
+                color: 'warning',
+                icon: 'i-lucide-circle-exclamation-point',
+                text: registerErr.value.message,
+            }
     }
 }
 
@@ -99,6 +120,11 @@ const hideModals = () => {
     loginStore.hideAllModals();
 };
 
+onMounted(() => {
+    if (loginErr.value || registerErr.value) {
+        setAlertDescription();
+    }
+})
 </script>
 
 <template>
@@ -121,11 +147,10 @@ const hideModals = () => {
 
             <UFormField v-if="loginErr" class="w-full pb-4">
                 <UAlert 
-                    color="warning"
+                    :color="alertObject.color"
+                    :icon="alertObject.icon" 
+                    :description="alertObject.text"
                     variant="soft"
-                    icon="i-lucide-circle-exclamation-point" 
-                    :description="loginErr.message"
-                    close
                 />
             </UFormField>
             
@@ -170,13 +195,6 @@ const hideModals = () => {
         }">
 
         <template #body class="py-4 px-4">
-            <UAlert
-                v-if="alertDescription !== ''"
-                :description="alertDescription"
-                icon="i-lucide-ban"
-                color="error"
-                variant="soft"
-            />
 
             <UFormField class="w-full pb-4 text-right" :ui="inputStyling">
                 <UButton @click="hideModals();toggleModal('login', true)" size="sm" variant="link" class="text-[var(--badgey-black)] font-underline cursor-pointer">I already have an account</UButton>
@@ -184,11 +202,10 @@ const hideModals = () => {
 
             <UFormField v-if="registerErr" class="w-full pb-4">
                 <UAlert 
-                    color="warning"
-                    variant="subtle"
-                    icon="i-lucide-circle-exclamation-point" 
-                    :description="registerErr.message"
-                    close
+                    :color="alertObject.color"
+                    :icon="alertObject.icon" 
+                    :description="alertObject.text"
+                    variant="soft"
                 />
             </UFormField>
 

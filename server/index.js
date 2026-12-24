@@ -342,17 +342,17 @@ const root = {
     if (targetUser.length > 0) {
       targetUser = targetUser[0];
 
-      if (targetUser.isLocked === true) {
+      if (targetUser.isLocked === 1) 
         return { message: 'user-locked' };
-      }
-
-      let passwordMatches = await bcrypt.compare(password, targetUser.password);
-      if (passwordMatches) {
-        await db.update(User)
-          .set({ lastLogin:  sql`NOW()` })
-          .where(eq(User.id, targetUser.id));
-        
-        return targetUser;
+      else {
+        let passwordMatches = await bcrypt.compare(password, targetUser.password);
+        if (passwordMatches) {
+          await db.update(User)
+            .set({ lastLogin:  sql`NOW()` })
+            .where(eq(User.id, targetUser.id));
+          
+          return targetUser;
+        }
       }
     }
   },
