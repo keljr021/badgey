@@ -12,9 +12,6 @@ Badgey Next Steps
   - Align mobile styling
 
 - Login workflow
-  - Add route that auto opens home page with login modal open
-    - Add session expired message
-
   - Add session timer between cookie expiration and current time
     - Is this needed?
  
