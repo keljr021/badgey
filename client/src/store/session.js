@@ -89,7 +89,7 @@ export const useSessionStore = defineStore('session', () => {
             const loginData = await _callServer('login', input);
 
             //Set a cookie
-            $cookies.set('loginSession', loginData.session, '12h');
+            $cookies.set('badgeyLoginSession', loginData.session, '12h');
 
             return loginData.user;
         }
@@ -100,7 +100,7 @@ export const useSessionStore = defineStore('session', () => {
     };
 
     async function get() {
-        const sessionCookie = $cookies.get('loginSession');
+        const sessionCookie = $cookies.get('badgeyLoginSession');
         if (sessionCookie) {
             const userId = sessionCookie.userId;
 
@@ -114,7 +114,7 @@ export const useSessionStore = defineStore('session', () => {
 
     async function checkSession() {
 
-        let sessionCookie = $cookies.get('loginSession');
+        let sessionCookie = $cookies.get('badgeyLoginSession');
         let sessionQuery = await get();
 
         let cookieExist = !!sessionCookie;
@@ -123,12 +123,12 @@ export const useSessionStore = defineStore('session', () => {
         if (!cookieExist && !sessionExist)
             return null;
         else if (cookieExist && sessionExist) {
-            $cookies.set('loginSession', sessionQuery.session[0], '12h');
+            $cookies.set('badgeyLoginSession', sessionQuery.session[0], '12h');
             return 'yes';
         }
         else {
             userStore.resetAll();
-            $cookies.remove('loginSession');
+            $cookies.remove('badgeyLoginSession');
             return 'expired';
         }
     };
@@ -150,7 +150,7 @@ export const useSessionStore = defineStore('session', () => {
     async function logout() {
 
         //Get the session cookie
-        const sessionData = $cookies.get('loginSession');
+        const sessionData = $cookies.get('badgeyLoginSession');
 
         if (sessionData) {
 
@@ -159,7 +159,7 @@ export const useSessionStore = defineStore('session', () => {
             console.log('[logout] data returned: ', logoutData);
 
             //Delete cookie
-            $cookies.remove('loginSession');
+            $cookies.remove('badgeyLoginSession');
         }
     };
 
