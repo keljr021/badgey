@@ -11,13 +11,18 @@ Badgey Next Steps
   - Image: Publish badge image didn't generate after publish
   - Align mobile styling
 
-- CTA: Make login and register flows modals
-
 - Login workflow
-  - Add check if a session cookie exists
-    - If so, read the session ID and get the user data
+  - Add route that auto opens home page with login modal open
+    - Add session expired message
+
+  - Add session timer between cookie expiration and current time
+    - Is this needed?
  
   - Forgot password flow
+    - Create new secure route for this
+      - Link should only work with the user ID added
+      - Password and confirm password
+      - Goes to dashboard once changed
 
 
 

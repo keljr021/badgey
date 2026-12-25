@@ -118,12 +118,14 @@ export const useSessionStore = defineStore('session', () => {
         let sessionQuery = await get();
 
         let cookieExist = !!sessionCookie;
-        let sessionExist = !!(sessionQuery.session && sessionQuery.session.length > 0);
+        let sessionExist = !!(sessionQuery && sessionQuery.session && sessionQuery.session.length > 0);
 
         if (!cookieExist && !sessionExist)
             return null;
-        else if (cookieExist && sessionExist)
+        else if (cookieExist && sessionExist) {
+            $cookies.set('loginSession', sessionQuery.session[0], '12h');
             return 'yes';
+        }
         else {
             userStore.resetAll();
             $cookies.remove('loginSession');
