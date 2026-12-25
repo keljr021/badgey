@@ -9,7 +9,7 @@ const loginStore = useLoginStore();
 const userStore = useUserStore();
 const sessionStore = useSessionStore();
 
-const { toggleLoginModal, toggleRegisterModal, toggleForgotModal } = storeToRefs(loginStore);
+const { toggleLoginModal, toggleRegisterModal, toggleForgotModal, toggleSessionExpiredMessage } = storeToRefs(loginStore);
 const { loginErr, registerErr } = storeToRefs(sessionStore);
 
 const inputStyling = {
@@ -192,18 +192,18 @@ watch(registerErr, () => {
         }">
 
         <template #body class="py-4 px-4">
+
+            <UFormField v-if="toggleSessionExpiredMessage" class="w-full pb-4">
+                <UAlert 
+                    color="warning"
+                    icon="i-lucide-clock-x" 
+                    description="Your login session has expired. Please log in again."
+                    variant="soft"
+                />
+            </UFormField>
             
             <UFormField class="w-full pb-4 text-right" :ui="inputStyling">
                 <UButton @click="hideModals();toggleModal('register', true)" size="sm" variant="link" class="text-[var(--badgey-black)] underline cursor-pointer">I'm a new user</UButton>
-            </UFormField>
-
-            <UFormField v-if="loginErr && alertObject" class="w-full pb-4">
-                <UAlert 
-                    :color="alertObject.color"
-                    :icon="alertObject.icon" 
-                    :description="alertObject.text"
-                    variant="soft"
-                />
             </UFormField>
             
             <UFormField label="Username or email" size="lg" class="py-4 text-[var(--badgey-black)]" :ui="inputStyling">
@@ -226,6 +226,15 @@ watch(registerErr, () => {
                 </UInput>
             </UFormField>
             
+            <UFormField v-if="loginErr && alertObject" class="w-full pb-4">
+                <UAlert 
+                    :color="alertObject.color"
+                    :icon="alertObject.icon" 
+                    :description="alertObject.text"
+                    variant="soft"
+                />
+            </UFormField>
+
             <UFormField class="w-full pt-8 text-center" :ui="inputStyling">
                 <UButton @click="handleLogin()" icon="i-lucide-log-in"  color="primary" variant="soft" block>Login</UButton>
             </UFormField>

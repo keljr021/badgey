@@ -1,7 +1,6 @@
 import { createWebHistory, createRouter } from 'vue-router'
 
 import Home from '@/modules/home/home.vue'
-import Login from '@/modules/login/login.vue'
 
 import Dashboard from '@/modules/dashboard/dashboard.vue'
 import Profile from '@/modules/profile/profile.vue'
@@ -22,8 +21,26 @@ import PageNotFound from '@/modules/404/notFound.vue'
 
 
 const routes = [
-  { path: '/', name: 'home', component: Home },
-  { path: '/login', name: 'login', component: Login },
+  { path: '/', name: 'home', component: Home,
+    children: [
+      {
+        path: 'login',
+        name: 'login',
+        component: Home,
+      },
+      {
+        path: 'expired',
+        name: 'expired',
+        component: Home,
+      },
+      {
+        path: 'register',
+        name: 'register',
+        component: Home,
+      }
+    ]
+   },
+  { path: '/login', name: 'login', component: Home,  },
   { path: '/dashboard', name: 'dashboard', component: Dashboard },
   { path: '/settings', name: 'settings', component: Settings },
 

@@ -13,6 +13,7 @@ export const useLoginStore = defineStore('login', () => {
     const toggleLoginModal = ref(false);
     const toggleRegisterModal = ref(false);
     const toggleForgotModal = ref(false);
+    const toggleSessionExpiredMessage = ref(false);
 
     const loginAlertType = ref('');
     const registerAlertType = ref('');
@@ -80,5 +81,5 @@ export const useLoginStore = defineStore('login', () => {
 
     };
 
-return { toggleLoginModal, toggleRegisterModal, toggleForgotModal, loginAlertType, registerAlertType, hideAllModals, toggleModal, handleLogin, handleRegister, handleForgotPassword };
+return { toggleLoginModal, toggleRegisterModal, toggleForgotModal, toggleSessionExpiredMessage, loginAlertType, registerAlertType, hideAllModals, toggleModal, handleLogin, handleRegister, handleForgotPassword };
 }, { persist: true });

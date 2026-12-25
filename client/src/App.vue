@@ -18,10 +18,10 @@ const loadSession = async () => {
 
   if (sessionActive) {
     if (sessionActive === 'expired')
-      router.push({ name: 'home' });
+      router.push({ path: '/expired' });
 
     if (sessionActive !== 'yes') {
-      router.push({ name: 'home' });
+      router.push({ path: '/expired' });
       userStore.resetAll();
     }
   }
