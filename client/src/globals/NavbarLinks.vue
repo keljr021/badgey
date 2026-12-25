@@ -101,6 +101,10 @@ const items = ref([
   }
 ])
 
+const userIsLoggedIn = computed(() => {
+  return loggedInUser.value;
+})
+
 const getLinks = computed(() => {
     let isAdminUser = loggedInUser.value.userType === '3';
     let output = []; 
@@ -124,7 +128,7 @@ const logout = async () => {
 
 <template>
     <div>
-        <div v-if="loggedInUser">    
+        <div v-if="userIsLoggedIn">    
             <UNavigationMenu
              :viewport="{
                 align: 'end'

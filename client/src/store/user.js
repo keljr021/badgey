@@ -152,5 +152,10 @@ export const useUserStore = defineStore('user', () => {
         loggedInUser.value = null;
     }
 
-    return { users, loggedInUser, allUsers, fetchAllUsers, fetchUser, queryUser, addUser, modifyUser, removeUser, handleLogin, handleRegister, saveSettings, changePassword, handleLogout };
+    async function resetAll() {
+        loggedInUser.value = null;
+        users.value = [];
+    }
+
+    return { users, loggedInUser, allUsers, fetchAllUsers, fetchUser, queryUser, addUser, modifyUser, removeUser, handleLogin, handleRegister, saveSettings, changePassword, handleLogout, resetAll };
 }, { persist: true });

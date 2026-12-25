@@ -1,10 +1,13 @@
 import { handleError, ref } from 'vue';
 import { defineStore } from 'pinia';
+import { useUserStore } from './user.js';
 import axios from 'axios';
 
 const { VITE_POST_URL } = import.meta.env;
 
 export const useSessionStore = defineStore('session', () => {
+
+    const userStore = useUserStore();
 
     const toggleLoginModal = ref(false);
     const toggleRegisterModal = ref(false);
@@ -30,7 +33,7 @@ export const useSessionStore = defineStore('session', () => {
                 endpoint += '/login';
                 break;
             case 'session':
-                endpoint += '/get-session';
+                endpoint += '/session';
                 break;
             case 'logout':
                 endpoint += '/logout';
@@ -96,15 +99,36 @@ export const useSessionStore = defineStore('session', () => {
         }
     };
 
-    async function get(input) {
-        //Call session and get data if it exists
-        const sessionData = await _callServer('session', input);
+    async function get() {
+        const sessionCookie = $cookies.get('loginSession');
+        if (sessionCookie) {
+            const userId = sessionCookie.userId;
 
-        console.log('[getSession] data returned: ', sessionData);
+            const sessionData = await _callServer('session', { userId });
+            console.log('[getSession] data returned: ', sessionData);
 
-            //If so return session
+            return sessionData;
+        }
+        return null;
+    };
 
-            //Else return null
+    async function checkSession() {
+
+        let sessionCookie = $cookies.get('loginSession');
+        let sessionQuery = await get();
+
+        let cookieExist = !!sessionCookie;
+        let sessionExist = !!(sessionQuery.session && sessionQuery.session.length > 0);
+
+        if (!cookieExist && !sessionExist)
+            return null;
+        else if (cookieExist && sessionExist)
+            return 'yes';
+        else {
+            userStore.resetAll();
+            $cookies.remove('loginSession');
+            return 'expired';
+        }
     };
 
 
@@ -148,5 +172,5 @@ export const useSessionStore = defineStore('session', () => {
     }
 
 
-return { toggleLoginModal, toggleRegisterModal, toggleForgotModal, loginErr, registerErr, fetchAll, register, login, get, refresh, logout };
+return { toggleLoginModal, toggleRegisterModal, toggleForgotModal, loginErr, registerErr, fetchAll, register, login, get, checkSession, refresh, logout };
 }, { persist: true });

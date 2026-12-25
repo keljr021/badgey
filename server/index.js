@@ -566,21 +566,19 @@ app.post('/register', async (req, res, next) => {
   }
 });
 
-app.get('/session', async (req, res) => {
+app.post('/session', async (req, res) => {
 
   //Check if a session exists
   const targetUserId = req.body.userId;
 
   const existingSession = await db.select()
     .from(UserSession)
-    .where(eq(UserSession.userId, targetUserId)
-    .limit(1));
+    .where(eq(UserSession.userId, targetUserId))
+    .limit(1);
 
-    //If so, return the session data
-    if (existingSession) return JSON.stringify(existingSession);
-
-    //Else, return null
-    return null;
+    return res.send({
+      session: existingSession ? existingSession : null
+    });
 });
 
 app.post('/logout', async (req, res) => {
