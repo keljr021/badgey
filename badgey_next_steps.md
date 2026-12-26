@@ -2,25 +2,24 @@
 Badgey Next Steps
 ========================================
 - Nice to have:
-  - Lock shape (prevent dragging)
+  - Create badge: Lock shapes to prevent dragging
   - Auto populate name for draft when saving
 
-- Create: Update UI based on Figma
+- Create badge
   - Revise Floating Menu for right side
   - Image: Image doesn't reopen when grabbed from draft
   - Image: Publish badge image didn't generate after publish
   - Align mobile styling
 
-- Login workflow
-  - Add email integration for forgot password flow
-
 - Add followers and following workflow
 
 - Assets: Upload assets file system and store
+  - Add assets to Create Badge flow?
   - Add image workflow
+  - Add way to change image in dashboard and settings
 
 - Badges
-  - Add system badges for achievements
+  - Integrate badges into badge pages
 
 - Search workflow
 
@@ -36,5 +35,8 @@ Badgey Next Steps
 
 - System
   - Create seeding for database tables
-  - Email system
+
+  - Email integration
     - Badge approved/rejected
+    - Forgot password workflow
+    - Administrator approved
