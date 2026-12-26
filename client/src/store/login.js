@@ -1,11 +1,12 @@
 import { ref } from 'vue';
-import { useRouter } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import { defineStore } from 'pinia';
 import { useUserStore } from './user.js';
 import { useSessionStore } from './session.js';
 
 export const useLoginStore = defineStore('login', () => {
 
+    const route = useRoute();
     const router = useRouter();
     const userStore = useUserStore();
     const sessionStore = useSessionStore();
@@ -77,7 +78,33 @@ export const useLoginStore = defineStore('login', () => {
         } 
     };
 
-    const handleForgotPassword = () => {
+    const handleForgotPassword = async (email) => {
+        
+        const userByEmail = await userStore.queryUser('email', email);
+        if (userByEmail) {
+            let forgotPasswordRoute = router.resolve({ name: 'changePassword', params: { id: userByEmail[0].id }});
+            let forgotPasswordUrl = new URL(forgotPasswordRoute.href, window.location.origin).href;
+            console.log('[login handleForgotPassword] URL generated: ', forgotPasswordUrl);
+
+            //Send an email when the user is found
+
+            toggleForgotModal.value = false;
+
+            const toast = useToast();
+            toast.add({
+                description: 'Change password request sent. You will receive an email within the next few minutes.',
+                icon: 'i-lucide-check',
+                'onUpdate:open': (open) => {
+                    if (open) {
+                        return;
+                    }
+                    
+                },
+            });
+        }
+        else {
+            console.log('- [handleForgotPassword] user email undefined.');
+        }
 
     };
 

@@ -136,14 +136,14 @@ export const useUserStore = defineStore('user', () => {
         return false;
     }
 
-    async function changePassword(password) {
+    async function changePassword(id, password) {
         const passwordObject = {
-            id: loggedInUser.value.id,
+            id: id,
             password: password
         };
 
         const data = await callServer(updatePassword, passwordObject);
-        return data.updateUser;
+        return data.updatePassword;
     }
 
     async function handleLogout() {

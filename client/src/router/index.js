@@ -1,6 +1,7 @@
 import { createWebHistory, createRouter } from 'vue-router'
 
 import Home from '@/modules/home/home.vue'
+import ChangePassword from '@/modules/changePassword/changePassword.vue';
 
 import Dashboard from '@/modules/dashboard/dashboard.vue'
 import Profile from '@/modules/profile/profile.vue'
@@ -41,6 +42,7 @@ const routes = [
     ]
    },
   { path: '/login', name: 'login', component: Home,  },
+  { path: '/changePassword/:id', name: 'changePassword', component: ChangePassword, },
   { path: '/dashboard', name: 'dashboard', component: Dashboard },
   { path: '/settings', name: 'settings', component: Settings },
 

@@ -119,7 +119,7 @@ const handleRegister = async () => {
 }
 
 const handleForgotPassword = () => {
-    loginStore.handleForgotPassword(user.value);
+    loginStore.handleForgotPassword(email.value);
 };
 
 const toggleModal = (type, value) => {
@@ -349,13 +349,13 @@ watch(registerErr, () => {
 
         <template #body class="py-4 px-4">
             <div class="py-2">
-                Enter your username or email below, and we'll send you an email to recover your password once we confirm your account.
+                Enter your email below, and we'll send you an email to recover your password once we confirm your account.
             </div>
-            <UFormField label="Username or email" size="lg" class="py-4 text-[var(--badgey-black)]" :ui="inputStyling">
-                <UInput v-model="user" class="w-full" autofocus />
+            <UFormField label="Email" size="lg" class="py-4 text-[var(--badgey-black)]" :ui="inputStyling">
+                <UInput v-model="email" class="w-full" autofocus />
             </UFormField>
             <UFormField class="w-full pt-8 pb-4" :ui="inputStyling">
-                <UButton @click="handleForgotPassword()" color="primary" variant="soft" icon="i-lucide-send" block>Register</UButton>
+                <UButton @click="handleForgotPassword()" color="primary" variant="soft" icon="i-lucide-send" block>Submit</UButton>
             </UFormField>
 
 

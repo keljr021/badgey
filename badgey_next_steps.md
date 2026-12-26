@@ -12,16 +12,7 @@ Badgey Next Steps
   - Align mobile styling
 
 - Login workflow
-  - Add session timer between cookie expiration and current time
-    - Is this needed?
- 
-  - Forgot password flow
-    - Create new secure route for this
-      - Link should only work with the user ID added
-      - Password and confirm password
-      - Goes to dashboard once changed
-
-
+  - Add email integration for forgot password flow
 
 - Add followers and following workflow
 

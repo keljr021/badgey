@@ -227,8 +227,40 @@ mutation UpdateUser ($id: String, $input: UserInfo) {
 export const updatePassword = `
 mutation UpdatePassword ($id: String, $password: String) {
   updatePassword(id: $id, password: $password) {
-    id
-    password
+id
+    userType
+    image
+    name
+    username
+    email
+    dob
+    company
+    description
+    createdAt
+    lastLogin
+    isEmailVerified
+    isLocked
+    ownedBadges
+    badgesCreated {
+      id
+      authorId
+      name
+      description
+      image
+      createdAt
+      isDraft
+      status
+      rejectReason
+    }
+    draftsCreated {
+      id
+      authorId
+      name
+      canvas
+      nodes
+      createdAt
+      updatedAt
+    }
   }
 }
 `;
