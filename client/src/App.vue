@@ -27,7 +27,7 @@ const loadSession = async () => {
   }
 }
 
-onMounted(() => {
+onMounted(async () => {
   if (colorMode.preference !== 'light') {
     colorMode.preference = 'light';
   }
@@ -35,7 +35,11 @@ onMounted(() => {
   const navEntries = performance.getEntriesByType('navigation');
   const userReloadedPage = navEntries[0].type === 'reload';
   if (!userReloadedPage)
-    loadSession();
+    await loadSession();
+
+  if (userStore.loggedInUser && userStore.loggedInUser.id) {
+    await userStore.refreshLoggedInUser();
+  }
 })
 
 </script>

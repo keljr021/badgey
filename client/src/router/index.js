@@ -45,7 +45,7 @@ const routes = [
   { path: '/login', name: 'login', component: Home,  },
   { path: '/changePassword/:id', name: 'changePassword', component: ChangePassword, },
   { path: '/dashboard', name: 'dashboard', component: Dashboard },
-  { path: '/followers/:id', name: 'followers', component: Followers },
+  { path: '/followers', name: 'followers', component: Followers },
   { path: '/settings', name: 'settings', component: Settings },
 
   { path: '/badges', 

@@ -47,6 +47,21 @@ export const useUserStore = defineStore('user', () => {
         return null;
     }
 
+    async function refreshLoggedInUser() {
+        if (!loggedInUser.value || !loggedInUser.value.id) {
+            return null;
+        }
+
+        const user = await fetchUser(loggedInUser.value.id);
+        if (!user) {
+            console.error(`Unable to refresh logged-in user ${loggedInUser.value.id}`);
+            return null;
+        }
+
+        loggedInUser.value = user;
+        return user;
+    }
+
     async function queryUser(key, val) {
         const queryUserCall = await callServer(queryUsers, { key: key, value: val });
         if (queryUserCall && queryUserCall.queryUsers) {
@@ -162,5 +177,5 @@ export const useUserStore = defineStore('user', () => {
         users.value = [];
     }
 
-    return { users, loggedInUser, allUsers, fetchAllUsers, fetchUser, queryUser, addUser, modifyUser, removeUser, handleLogin, handleRegister, saveSettings, changePassword, handleLogout, resetAll };
+    return { users, loggedInUser, allUsers, fetchAllUsers, fetchUser, refreshLoggedInUser, queryUser, addUser, modifyUser, removeUser, handleLogin, handleRegister, saveSettings, changePassword, handleLogout, resetAll };
 }, { persist: true });
