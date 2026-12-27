@@ -27,13 +27,23 @@ onMounted(async () => {
     <div class="follow">
         <div class="follow-title">Followers</div>
         <div class="follow-body">
-            <UTabs :items="pageTabs" variant="link" size="xl" color="success">
+            <UTabs :items="pageTabs" variant="link" size="xl" color="success" class="cursor-pointer">
                 <template #following>
-                    <FollowItem />
+                    <div class="follow-total">11 total</div>
+                    <template v-for="i in 11" :key="i">
+                        <FollowItem 
+                            
+                        />
+                    </template>
                 </template>
 
                 <template #followers>
-                    <FollowItem />
+                    <div class="follow-total">5 total</div>
+                    <template v-for="i in 5" :key="i">
+                        <FollowItem 
+                            
+                        />
+                    </template>
                 </template>
             </UTabs>
         </div>
@@ -59,7 +69,14 @@ onMounted(async () => {
 
 .follow-body {
   flex: 1;
+  display: flex;
+  flex-direction: row;
   width: 100%;
   padding: 20px;
+}
+
+.follow-total {
+    font-size: 1.25em;
+    padding: 20px;
 }
 </style>
