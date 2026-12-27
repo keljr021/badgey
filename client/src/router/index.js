@@ -4,6 +4,7 @@ import Home from '@/modules/home/home.vue'
 import ChangePassword from '@/modules/changePassword/changePassword.vue';
 
 import Dashboard from '@/modules/dashboard/dashboard.vue'
+import Followers from '@/modules/followers/followers.vue'
 import Profile from '@/modules/profile/profile.vue'
 import CreateBadge from '@/modules/badge/create/create.vue'
 import ManageBadge from '@/modules/badge/manage/manage.vue'
@@ -44,6 +45,7 @@ const routes = [
   { path: '/login', name: 'login', component: Home,  },
   { path: '/changePassword/:id', name: 'changePassword', component: ChangePassword, },
   { path: '/dashboard', name: 'dashboard', component: Dashboard },
+  { path: '/followers/:id', name: 'followers', component: Followers },
   { path: '/settings', name: 'settings', component: Settings },
 
   { path: '/badges', 

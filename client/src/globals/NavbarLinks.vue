@@ -84,7 +84,7 @@ const items = ref([
         label: 'Followers',
         icon: 'i-lucide-user-group',
         description: 'View your current followers.',
-        to: '/profile/me'
+        to: '/followers/me'
       },
       {
         label: 'Account settings',
