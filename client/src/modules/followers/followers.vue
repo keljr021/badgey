@@ -17,6 +17,10 @@ const pageTabs = ref([
   },
 ]);
 
+const handleUnfollow = (id) => {
+    console.log('unfollow user: ', id);
+}
+
 onMounted(async () => {
   console.log('Follow finding ID: ', route.params.id);
 });
@@ -32,7 +36,15 @@ onMounted(async () => {
                     <div class="follow-total">11 total</div>
                     <template v-for="i in 11" :key="i">
                         <FollowItem 
-                            
+                            :user="{
+                                name: 'Test User',
+                                company: 'Test Company',
+                                username: 'testuser',
+                                id: '12345',
+                                followers: 11,
+                                following: 22,
+                            }"
+                            @unfollow="handleUnfollow"
                         />
                     </template>
                 </template>
@@ -41,7 +53,15 @@ onMounted(async () => {
                     <div class="follow-total">5 total</div>
                     <template v-for="i in 5" :key="i">
                         <FollowItem 
-                            
+                            :user="{
+                                name: 'Test User',
+                                company: 'Test Company',
+                                username: 'testuser',
+                                id: '12345',
+                                followers: 11,
+                                following: 22,
+                            }"
+                            @unfollow="handleUnfollow"
                         />
                     </template>
                 </template>

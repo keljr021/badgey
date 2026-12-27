@@ -1,6 +1,18 @@
 <script setup>
-import { ref, computed, onMounted } from 'vue'; 
+import { ref, defineProps, defineEmits, toRefs } from 'vue'; 
 import { useRoute } from 'vue-router';
+
+const emits = defineEmits(['unfollow']);
+
+const props = defineProps({
+    user: Object,
+});
+
+const { user } = toRefs(props);
+
+const handleUnfollow = () => {
+    emits('unfollow', user.value.id);
+}
 
 </script>
 
@@ -28,9 +40,9 @@ import { useRoute } from 'vue-router';
         </div>
         <div class="follow-item-actions py-2">
             <div class="follow-item-actions-button">
-                <UButton @click="router.push({ name: 'profile', params: { id: 'me' }})" color="neutral" variant="ghost" class="text-[var(--badgey-black)] hover:text-white float-left mr-3 cursor-pointer" icon="i-lucide-square-user">View profile</UButton>
+                <UButton @click="router.push({ name: 'profile', params: { id: user.id }})" color="neutral" variant="ghost" class="text-[var(--badgey-black)] hover:text-white float-left mr-3 cursor-pointer" icon="i-lucide-square-user">View profile</UButton>
 
-                <UButton @click="router.push({ name: 'profile', params: { id: 'me' }})" color="neutral" variant="ghost" class="text-[var(--badgey-black)] hover:text-white float-left ml-3 cursor-pointer" icon="i-lucide-user-x">Unfollow</UButton>
+                <UButton @click="handleUnfollow" color="neutral" variant="ghost" class="text-[var(--badgey-black)] hover:text-white float-left ml-3 cursor-pointer" icon="i-lucide-user-x">Unfollow</UButton>
             </div>
         </div>
     </UCard>
