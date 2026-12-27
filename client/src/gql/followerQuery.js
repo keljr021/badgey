@@ -1,0 +1,60 @@
+export const fetchFollowers = `
+query Followers {
+  followers {
+    id
+    userId
+    followingUserId
+    createdAt
+  }
+}
+`;
+
+export const findFollower = `
+query Follower($id: String) {
+  followers(id: $id) {
+    id
+    userId
+    followingUserId
+    createdAt
+  }
+}
+`;
+
+export const findFollowersByUserId = `
+query Follower($userId: String) {
+  followers(userId: $userId) {
+    id
+    userId
+    followingUserId
+    createdAt
+  }
+}
+`;
+
+export const findFollowersByFollowingUserId = `
+query Follower($followingUserId: String) {
+  followers(followingUserId: $followingUserId) {
+    id
+    userId
+    followingUserId
+    createdAt
+  }
+}
+`;
+
+export const createFollower = `
+mutation createFollower($input: FollowerInfo) {
+    createFollower(input: $input) {
+        id
+        userId
+        followingUserId
+        createdAt
+    }
+}
+`;
+
+export const deleteFollower = `
+mutation DeleteFollower ($id: String) {
+  deleteFollower(id: $id)
+}
+`;

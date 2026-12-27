@@ -37,6 +37,32 @@ query Users {
       createdAt
       updatedAt
     }
+    followingYou {
+      id
+      name
+      company
+      description
+      dob
+      email
+      id
+      image
+      username
+      lastLogin
+      ownedBadges
+    }
+    youreFollowing {
+      id
+      name
+      company
+      description
+      dob
+      email
+      id
+      image
+      username
+      lastLogin
+      ownedBadges
+    }
   }
 }
 `;
@@ -79,6 +105,32 @@ query User($id: String) {
       createdAt
       updatedAt
     }
+    followingYou {
+      id
+      name
+      company
+      description
+      dob
+      email
+      id
+      image
+      username
+      lastLogin
+      ownedBadges
+    }
+    youreFollowing {
+      id
+      name
+      company
+      description
+      dob
+      email
+      id
+      image
+      username
+      lastLogin
+      ownedBadges
+    }
   }
 }
 `;
@@ -120,6 +172,32 @@ query loginUser($username: String, $password: String) {
       createdAt
       updatedAt
     }
+    followingYou {
+      id
+      name
+      company
+      description
+      dob
+      email
+      id
+      image
+      username
+      lastLogin
+      ownedBadges
+    }
+    youreFollowing {
+      id
+      name
+      company
+      description
+      dob
+      email
+      id
+      image
+      username
+      lastLogin
+      ownedBadges
+    }
   }
 }
 `;
@@ -139,6 +217,32 @@ query searchUsers($query: String) {
     userType
     username
     isLocked
+    followingYou {
+      id
+      name
+      company
+      description
+      dob
+      email
+      id
+      image
+      username
+      lastLogin
+      ownedBadges
+    }
+    youreFollowing {
+      id
+      name
+      company
+      description
+      dob
+      email
+      id
+      image
+      username
+      lastLogin
+      ownedBadges
+    }
   }
 }
 `;
@@ -158,6 +262,32 @@ query queryUsers($key: String, $value: String) {
     userType
     username
     isLocked
+    followingYou {
+      id
+      name
+      company
+      description
+      dob
+      email
+      id
+      image
+      username
+      lastLogin
+      ownedBadges
+    }
+    youreFollowing {
+      id
+      name
+      company
+      description
+      dob
+      email
+      id
+      image
+      username
+      lastLogin
+      ownedBadges
+    }
   }
 }
 `;
@@ -179,6 +309,30 @@ mutation createUser($input: UserInfo) {
     username
     password
     isLocked
+    followingYou {
+      id
+      name
+      company
+      description
+      dob
+      email
+      image
+      username
+      lastLogin
+      ownedBadges
+    }
+    youreFollowing {
+      id
+      name
+      company
+      description
+      dob
+      email
+      image
+      username
+      lastLogin
+      ownedBadges
+    }
   }
 }
 `;
@@ -219,6 +373,32 @@ mutation UpdateUser ($id: String, $input: UserInfo) {
       nodes
       createdAt
       updatedAt
+    }
+    followingYou {
+      id
+      name
+      company
+      description
+      dob
+      email
+      id
+      image
+      username
+      lastLogin
+      ownedBadges
+    }
+    youreFollowing {
+      id
+      name
+      company
+      description
+      dob
+      email
+      id
+      image
+      username
+      lastLogin
+      ownedBadges
     }
   }
 }

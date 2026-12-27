@@ -41,7 +41,7 @@ export const useUserStore = defineStore('user', () => {
 
     async function fetchUser(id) {
         const findUserCall = await callServer(findUser, { id: id });
-        if (findUserCall && findUserCall.user !== null) {
+        if (findUserCall && findUserCall.user) {
             return findUserCall.user;
         }
         return null;
@@ -75,7 +75,12 @@ export const useUserStore = defineStore('user', () => {
             const sessionData = await sessionStore.login({ username: username, password: password });
 
             if (sessionData) {
-                loggedInUser.value = sessionData;
+                const user = await fetchUser(sessionData.id);
+                if (!user) {
+                    throw new Error(`Unable to load user ${sessionData.id} after login`);
+                }
+
+                loggedInUser.value = user;
                 return loggedInUser.value;
             }
         }

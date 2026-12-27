@@ -14,6 +14,7 @@ import cors from 'cors';
 import { User } from './models/user.js';
 import { Badge } from './models/badge.js';
 import { Draft } from './models/drafts.js';
+import { Follower } from './models/followers.js';
 import { Session as UserSession } from './models/sessions.js';
 import { Relations } from './models/relations.js';
  
@@ -71,6 +72,8 @@ const schema = buildSchema(
     ownedBadges: String
     badgesCreated: [Badge]
     draftsCreated: [Draft]
+    followingYou: [User]
+    youreFollowing: [User]
   }
 
   input UserInfo {
@@ -110,6 +113,20 @@ const schema = buildSchema(
     updatedAt: String
   }
 
+  type Follower {
+    id: String
+    userId: String
+    followingUserId: String
+    createdAt: String
+  }
+
+  input FollowerInfo {
+    id: String
+    userId: String
+    followingUserId: String
+    createdAt: String
+  }
+
   type Query {
     badges: [Badge]
     badge(id: String): Badge
@@ -120,6 +137,8 @@ const schema = buildSchema(
     loginUser(username: String, password: String): User
     drafts: [Draft]
     draft(id: String): Draft
+    followers: [Follower]
+    follower(id: String): Follower 
   }
 
   type Mutation {
@@ -132,6 +151,8 @@ const schema = buildSchema(
     deleteUser(id: String): String
     createDraft(input: DraftInfo): Draft
     deleteDraft(id: String): String
+    createFollower(input: FollowerInfo): Follower
+    deleteFollower(id: String): String
   }
 `
 );
@@ -146,6 +167,22 @@ for (const typeName of ['Badge', 'Draft']) {
     fields[fieldName].resolve = (source) => serializeJsonString(source[fieldName]);
   }
 }
+
+const userFields = schema.getType('User').getFields();
+userFields.followingYou.resolve = async ({ id }) => {
+  const followers = await db.query.followers.findMany({
+    where: eq(Follower.followingUserId, id),
+    with: { follower: true },
+  });
+  return followers.map(({ follower }) => follower);
+};
+userFields.youreFollowing.resolve = async ({ id }) => {
+  const followedUsers = await db.query.followers.findMany({
+    where: eq(Follower.userId, id),
+    with: { followedUser: true },
+  });
+  return followedUsers.map(({ followedUser }) => followedUser);
+};
  
 // The root provides a resolver function for each API endpoint
 const badgeQueryOptions = {
@@ -425,6 +462,31 @@ const root = {
     await db.delete(Draft).where(eq(Draft.id, id));
     return 'Draft ' + id + ' deleted.';
   },
+
+  async createFollower({ input }) {
+    const newFollowerId = uuidv4();
+
+    const followerInfo = {
+      id: newFollowerId,
+      userId: input.userId,
+      followingUserId: input.followingUserId,
+      createdAt: sql`NOW()`
+    };
+
+    await db.insert(Follower).values(followerInfo);
+
+    const target = await db.select()
+      .from(Follower)
+      .where(eq(Follower.id), newFollowerId)
+      .limit(1);
+
+    return target[0];
+  },
+
+  async deleteFollower({ id }) {
+    await db.delete(Follower).where(eq(Follower.id, id));
+    return 'Follower ' + id + ' deleted.';
+  }
 
 };
  
