@@ -82,7 +82,7 @@ function handleClick() {
   font-family: var(--badgey-text-title-font);
   font-size: var(--badgey-text-title-size);
   padding-top: 20px;
-  padding-bottom: 80px;
+  padding-bottom: 40px;
 }
 
 .manage-sort {
