@@ -2,7 +2,7 @@
 import { getImageSrc } from '@/utils/imgHelpers.js'
 import { storeToRefs } from 'pinia'
 import { ref, onMounted } from 'vue'
-import { useRoute } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 
 import BadgeItem from '@/globals/BadgeItem.vue';
 
@@ -10,36 +10,106 @@ import { useUserStore } from '@/store/user.js'
 
 const items = ['Backlog', 'Todo', 'In Progress', 'Done'];
 
-const route = useRoute()
+const route = useRoute();
+const router = useRouter();
 const userStore = useUserStore();
 
 const { loggedInUser } = storeToRefs(userStore);
 
 let member = ref(null);
+let followers = ref([]);
+let following = ref([]);
+
 const toggleFollowersModal = ref(false);
+const toggleFollowingModal = ref(false);
+
+const followersList = ref([
+  {
+    id: 'followersList',
+    items: []
+  }
+]);
+
+const followingList = ref([
+  {
+    id: 'followingList',
+    items: []
+  }
+]);
+
 
 const fetchUserProfile = async () => {
-  console.log('fetching user profile for id: ', route.params.id);
   if (route.params.id === 'me') {
-    console.log('logged in user: ', loggedInUser.value);
     member.value = loggedInUser.value;
   } else {
     const fetchedUser = await userStore.fetchUser(route.params.id);
-    console.log('fetched user: ', fetchedUser);
     if (fetchedUser) {
       member.value = fetchedUser;
     }
   }
+
+  if (member.value) {
+    followers.value = member.value.followingYou;
+    following.value = member.value.youreFollowing;
+    setFollowersList();
+  }
 };
 
+const setFollowersList = () => {
+  for (let i = 0; i < followers.value.length; i++) {
+    let followerItem = followers.value[i];
+    let listItem = {
+      label: followerItem.name,
+      suffix: '@' + followerItem.username,
+      avatar: {
+        src: 'https://github.com/benjamincanac.png',
+        loading: 'lazy'
+      },
+      to: router.resolve({ path: '/profile/' + followerItem.id })
+    };
+
+    followersList.value[0].items.push(listItem);
+  }
+
+  for (let j = 0; j < following.value.length; j++) {
+    let followingItem = following.value[j];
+    let listItem = {
+      label: followingItem.name,
+      suffix: '@' + followingItem.username,
+      avatar: {
+        src: 'https://github.com/benjamincanac.png',
+        loading: 'lazy'
+      },
+      to: router.resolve({ path: '/profile/' + followingItem.id })
+    };
+
+    followingList.value[0].items.push(listItem);
+  }
+}
+
 const handleFollowersModal = (input) => {
-  toggleFollowersModal.value = input;
-  console.log('toggle modal, set to:', input);
+  if (followers.value.length > 0)
+    toggleFollowersModal.value = input;
+}
+
+const handleFollowingModal = (input) => {
+    if (following.value.length > 0)
+      toggleFollowingModal.value = input;
+}
+
+const followUser = () => {
+  userStore.follow(member.value.id);
+  
+  const toast = useToast();
+  toast.add({
+    description: 'You\'re now following ' + member.value.name,
+    icon: 'i-lucide-user-plus',
+    duration: 10000,
+  });
 }
 
 onMounted(async () => {
   await fetchUserProfile();
-  console.log('member: ', member.value);
 });
 </script>
 
@@ -52,12 +122,15 @@ onMounted(async () => {
       <div class="profile-header-text">
         <div class="profile-header-text-name">{{ member.name }}</div>
         <div class="profile-header-text-user">@{{ member.username }}</div>
-        <div @click="handleFollowersModal(true)" class="profile-header-text-follow cursor-pointer">
-          <div class="profile-header-text-followers">{{ member.followingYou.length }} Followers</div>
-          <div class="profile-header-text-following">{{ member.youreFollowing.length }} Following</div>
+        <div class="profile-header-text-follow cursor-pointer">
+          <div @click="handleFollowersModal(true)" class="profile-header-text-followers">{{ followers.length }} Followers</div>
+          <div @click="handleFollowingModal(true)" class="profile-header-text-following">{{ following.length }} Following</div>
         </div>
         <div class="profile-about desktop py-5">
           {{  member.description }}
+        </div>
+        <div v-if="route.params.id !== 'me'" class="profile-follow">
+          <UButton @click="followUser" color="neutral" variant="outline" size="lg" class="text-[var(--badgey-black)] hover:text-white float-left cursor-pointer" icon="i-lucide-user-plus">Follow</UButton>
         </div>
       </div>
     </div>
@@ -89,18 +162,31 @@ onMounted(async () => {
     </div>
 
     <UModal 
-        v-model:open="toggleFollowersModal"
-        title="Followers"
-        :close="{
-            color: 'primary',
-            variant: 'link',
-            class: 'border-none',
-            onClick: () => handleFollowersModal(false),
-        }">
+      v-model:open="toggleFollowersModal"
+      :title="'Followers (' + followers.length + ' total)'"
+      :close="{
+          color: 'primary',
+          variant: 'link',
+          class: 'border-none',
+          onClick: () => handleFollowersModal(false),
+      }">
+      <template #body>
+        <UCommandPalette v-model="value" placeholder="Search users..." :groups="followersList" class="flex-1 h-75" size="lg" ignoreFilter="false"/>
+      </template>
+    </UModal>
 
-        <template #body class="py-4 px-4">
-            [Followers modal here]
-        </template>
+    <UModal 
+      v-model:open="toggleFollowingModal"
+      :title="'Following (' + following.length + ' total)'"
+      :close="{
+          color: 'primary',
+          variant: 'link',
+          class: 'border-none',
+          onClick: () => handleFollowingModal(false),
+      }">
+      <template #body>
+        <UCommandPalette v-model="value" placeholder="Search users..." :groups="followingList" class="flex-1 h-75" size="lg" ignoreFilter="false" />
+      </template>
     </UModal>
 
   </div>
@@ -209,6 +295,11 @@ onMounted(async () => {
   display: flex;
   justify-content: space-around;
   flex-wrap: wrap;
+}
+
+.profile-followers {
+  max-height: 200px;
+  overflow-y: auto;
 }
 
 @media all and (max-width: 1023px) {

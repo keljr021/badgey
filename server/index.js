@@ -464,24 +464,31 @@ const root = {
     return 'Draft ' + id + ' deleted.';
   },
 
-  async createFollower({ input }) {
-    const newFollowerId = uuidv4();
+  async createFollower({ userId, followingUserId }) {
 
-    const followerInfo = {
-      id: newFollowerId,
-      userId: input.userId,
-      followingUserId: input.followingUserId,
-      createdAt: sql`NOW()`
-    };
-
-    await db.insert(Follower).values(followerInfo);
-
-    const target = await db.select()
-      .from(Follower)
-      .where(eq(Follower.id), newFollowerId)
-      .limit(1);
-
-    return target[0];
+    try {
+      const newFollowerId = uuidv4();
+  
+      const followerInfo = {
+        id: newFollowerId,
+        userId: userId,
+        followingUserId: followingUserId,
+        createdAt: sql`NOW()`,
+      };
+  
+      await db.insert(Follower).values(followerInfo);
+  
+      const target = await db.select()
+        .from(Follower)
+        .where(eq(Follower.userId), userId)
+        .where(eq(Follower.followingUserId), followingUserId)
+        .limit(1);
+  
+      return target[0];
+    } catch (e) {
+      console.error('[createFollower] error: ', e.message);
+      console.error('[createFollower] error: ', e.cause);
+    }
   },
 
   async deleteFollower({ userId, followingUserId }) {

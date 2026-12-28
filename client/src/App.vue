@@ -49,7 +49,7 @@ onMounted(async () => {
     <Navbar />
 
     <div class="page">
-      <router-view></router-view>
+      <router-view v-slot="{ Component, route }"><component :is="Component" :key="route.path" /></router-view>
     </div>
     
     <Footer />
