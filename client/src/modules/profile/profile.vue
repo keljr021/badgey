@@ -4,7 +4,7 @@ import { storeToRefs } from 'pinia'
 import { ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router';
 
-import BadgeItem from '@/globals/BadgeItem.vue'
+import BadgeItem from '@/globals/BadgeItem.vue';
 
 import { useUserStore } from '@/store/user.js'
 
@@ -16,6 +16,7 @@ const userStore = useUserStore();
 const { loggedInUser } = storeToRefs(userStore);
 
 let member = ref(null);
+const toggleFollowersModal = ref(false);
 
 const fetchUserProfile = async () => {
   console.log('fetching user profile for id: ', route.params.id);
@@ -30,6 +31,11 @@ const fetchUserProfile = async () => {
     }
   }
 };
+
+const handleFollowersModal = (input) => {
+  toggleFollowersModal.value = input;
+  console.log('toggle modal, set to:', input);
+}
 
 onMounted(async () => {
   await fetchUserProfile();
@@ -46,7 +52,7 @@ onMounted(async () => {
       <div class="profile-header-text">
         <div class="profile-header-text-name">{{ member.name }}</div>
         <div class="profile-header-text-user">@{{ member.username }}</div>
-        <div class="profile-header-text-follow">
+        <div @click="handleFollowersModal(true)" class="profile-header-text-follow cursor-pointer">
           <div class="profile-header-text-followers">{{ member.followingYou.length }} Followers</div>
           <div class="profile-header-text-following">{{ member.youreFollowing.length }} Following</div>
         </div>
@@ -81,6 +87,21 @@ onMounted(async () => {
         </template>
       </div>
     </div>
+
+    <UModal 
+        v-model:open="toggleFollowersModal"
+        title="Followers"
+        :close="{
+            color: 'primary',
+            variant: 'link',
+            class: 'border-none',
+            onClick: () => handleFollowersModal(false),
+        }">
+
+        <template #body class="py-4 px-4">
+            [Followers modal here]
+        </template>
+    </UModal>
 
   </div>
 </template>
@@ -135,6 +156,11 @@ onMounted(async () => {
 .profile-header-text-follow {
   display: inline-block;
   padding: 10px 0;
+}
+
+.profile-header-text-followers:hover,
+.profile-header-text-following:hover {
+  text-decoration: underline;
 }
 
 .profile-header-text-followers,
