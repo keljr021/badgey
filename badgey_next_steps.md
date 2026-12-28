@@ -37,6 +37,7 @@ Badgey Next Steps
 
 - System
   - Create seeding for database tables
+  - Add none found messages to components (no badges, etc.)
 
   - Email integration
     - Badge approved/rejected
