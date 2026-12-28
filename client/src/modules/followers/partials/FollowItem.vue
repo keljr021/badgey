@@ -1,7 +1,8 @@
 <script setup>
 import { ref, defineProps, defineEmits, toRefs } from 'vue'; 
-import { useRoute } from 'vue-router';
+import { useRouter } from 'vue-router';
 
+const router = useRouter();
 const emits = defineEmits(['unfollow']);
 
 const props = defineProps({
@@ -13,30 +14,29 @@ const { user } = toRefs(props);
 const handleUnfollow = () => {
     emits('unfollow', user.value.id);
 }
-
 </script>
 
 <template>
     <UCard class="follow-item">
         <div class="follow-item-text pb-2">
             <div class="follow-item-image">
-                <UTooltip text="Benjamin Canac">
+                <UTooltip :text="user.name">
                     <UAvatar 
                         class="m-2"
                         src="https://github.com/benjamincanac.png" 
                         size="xl" 
-                        alt="Benjamin Canac" 
+                        :alt="user.name" 
                         loading="lazy"
                     />
                 </UTooltip>
             </div>
-            <div class="follow-item-text-name">Name</div>
-            <div class="follow-item-text-company">Test Company</div>
-            <div class="follow-item-text-username">@username</div>
+            <div class="follow-item-text-name">{{ user.name }}</div>
+            <div v-if="user.company" class="follow-item-text-company">{{ user.company }}</div>
+            <div class="follow-item-text-username">@{{ user.username }}</div>
         </div>
         <div class="follow-item-follows py-2">
-            <div class="follow-item-follows-followers float-left">11 Followers</div>
-            <div class="follow-item-follows-following float-right">22 Following</div>
+            <div class="follow-item-follows-followers float-left">{{ user.followingYou.length }} Follower<span v-if="user.followingYou.length !== 1">s</span></div>
+            <div class="follow-item-follows-following float-right">{{ user.youreFollowing.length }} Following</div>
         </div>
         <div class="follow-item-actions py-2">
             <div class="follow-item-actions-button">

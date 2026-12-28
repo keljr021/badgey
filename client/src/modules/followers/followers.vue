@@ -1,17 +1,12 @@
 <script setup>
-import { ref, computed, onMounted } from 'vue'; 
-import { useRoute } from 'vue-router';
+import { ref } from 'vue'; 
 import { storeToRefs } from 'pinia';
 import { useUserStore } from '@/store/user.js';
 import FollowItem from './partials/FollowItem.vue'
 
-const route = useRoute();
 const userStore = useUserStore();
 
 const { loggedInUser } = storeToRefs(userStore);
-
-const youreFollowingTotal = ref(0);
-const followingYouTotal = ref(0);
 
 const pageTabs = ref([
   {
@@ -26,13 +21,8 @@ const pageTabs = ref([
 
 const handleUnfollow = (id) => {
     console.log('unfollow user: ', id);
+    userStore.unfollow(id);
 }
-
-onMounted(async () => {
-    youreFollowingTotal.value = loggedInUser.value.youreFollowing.length;
-    followingYouTotal.value = loggedInUser.value.followingYou.length;
-});
-
 </script>
 
 <template>
@@ -41,22 +31,16 @@ onMounted(async () => {
         <div class="follow-body">
             <UTabs :items="pageTabs" variant="link" size="xl" color="success" class="cursor-pointer">
                 <template #following>
-                    <div class="follow-total">{{ youreFollowingTotal }} total</div>
-                    <template v-for="x in youreFollowingTotal" :key="user">
-                        <FollowItem 
-                            :user="loggedInUser.youreFollowing[x]"
-                            @unfollow="handleUnfollow"
-                        />
+                    <div class="follow-total">{{ loggedInUser.youreFollowing.length }} total</div>
+                    <template v-for="(followedUser, x) in loggedInUser.youreFollowing" :key="x">
+                        <FollowItem :user="followedUser" @unfollow="handleUnfollow" />
                     </template>
                 </template>
 
                 <template #followers>
-                    <div class="follow-total">{{ followingYouTotal }} total</div>
-                    <template v-for="y in followingYouTotal" :key="y">
-                        <FollowItem 
-                            :user="loggedInUser.followingYou[y]"
-                            @unfollow="handleUnfollow"
-                        />
+                    <div class="follow-total">{{ loggedInUser.followingYou.length }} total</div>
+                    <template v-for="(followingUser, y) in loggedInUser.followingYou" :key="y">
+                        <FollowItem :user="followingUser" />
                     </template>
                 </template>
             </UTabs>

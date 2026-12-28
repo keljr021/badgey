@@ -47,8 +47,8 @@ onMounted(async () => {
         <div class="profile-header-text-name">{{ member.name }}</div>
         <div class="profile-header-text-user">@{{ member.username }}</div>
         <div class="profile-header-text-follow">
-          <div class="profile-header-text-followers">3 Followers</div>
-          <div class="profile-header-text-following">12 Following</div>
+          <div class="profile-header-text-followers">{{ member.followingYou.length }} Followers</div>
+          <div class="profile-header-text-following">{{ member.youreFollowing.length }} Following</div>
         </div>
         <div class="profile-about desktop py-5">
           {{  member.description }}

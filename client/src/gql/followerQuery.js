@@ -43,8 +43,8 @@ query Follower($followingUserId: String) {
 `;
 
 export const createFollower = `
-mutation createFollower($input: FollowerInfo) {
-    createFollower(input: $input) {
+mutation createFollower($userId: String, $followingUserId: String) {
+    createFollower(userId: $userId, followingUserId: $followingUserId) {
         id
         userId
         followingUserId
@@ -54,7 +54,7 @@ mutation createFollower($input: FollowerInfo) {
 `;
 
 export const deleteFollower = `
-mutation DeleteFollower ($id: String) {
-  deleteFollower(id: $id)
+mutation DeleteFollower ($userId: String, $followingUserId: String) {
+  deleteFollower(userId: $userId, followingUserId: $followingUserId)
 }
 `;

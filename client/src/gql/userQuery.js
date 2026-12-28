@@ -1,3 +1,84 @@
+const followingRelations = `
+  followingYou {
+    id
+    name
+    company
+    description
+    dob
+    email
+    id
+    image
+    username
+    lastLogin
+    ownedBadges
+    followingYou {
+      id
+      name
+      company
+      description
+      dob
+      email
+      id
+      image
+      username
+      lastLogin
+      ownedBadges
+    }
+    youreFollowing {
+      id
+      name
+      company
+      description
+      dob
+      email
+      id
+      image
+      username
+      lastLogin
+      ownedBadges
+    }
+  }
+  youreFollowing {
+    id
+    name
+    company
+    description
+    dob
+    email
+    id
+    image
+    username
+    lastLogin
+    ownedBadges
+    followingYou {
+      id
+      name
+      company
+      description
+      dob
+      email
+      id
+      image
+      username
+      lastLogin
+      ownedBadges
+    }
+    youreFollowing {
+      id
+      name
+      company
+      description
+      dob
+      email
+      id
+      image
+      username
+      lastLogin
+      ownedBadges
+    }
+  }
+`;
+
 export const fetchUsers = `
 query Users {
   users {
@@ -37,32 +118,7 @@ query Users {
       createdAt
       updatedAt
     }
-    followingYou {
-      id
-      name
-      company
-      description
-      dob
-      email
-      id
-      image
-      username
-      lastLogin
-      ownedBadges
-    }
-    youreFollowing {
-      id
-      name
-      company
-      description
-      dob
-      email
-      id
-      image
-      username
-      lastLogin
-      ownedBadges
-    }
+    ${followingRelations}
   }
 }
 `;
@@ -105,32 +161,7 @@ query User($id: String) {
       createdAt
       updatedAt
     }
-    followingYou {
-      id
-      name
-      company
-      description
-      dob
-      email
-      id
-      image
-      username
-      lastLogin
-      ownedBadges
-    }
-    youreFollowing {
-      id
-      name
-      company
-      description
-      dob
-      email
-      id
-      image
-      username
-      lastLogin
-      ownedBadges
-    }
+    ${followingRelations}
   }
 }
 `;
@@ -172,32 +203,7 @@ query loginUser($username: String, $password: String) {
       createdAt
       updatedAt
     }
-    followingYou {
-      id
-      name
-      company
-      description
-      dob
-      email
-      id
-      image
-      username
-      lastLogin
-      ownedBadges
-    }
-    youreFollowing {
-      id
-      name
-      company
-      description
-      dob
-      email
-      id
-      image
-      username
-      lastLogin
-      ownedBadges
-    }
+    ${followingRelations}
   }
 }
 `;
@@ -217,32 +223,7 @@ query searchUsers($query: String) {
     userType
     username
     isLocked
-    followingYou {
-      id
-      name
-      company
-      description
-      dob
-      email
-      id
-      image
-      username
-      lastLogin
-      ownedBadges
-    }
-    youreFollowing {
-      id
-      name
-      company
-      description
-      dob
-      email
-      id
-      image
-      username
-      lastLogin
-      ownedBadges
-    }
+    ${followingRelations}
   }
 }
 `;
@@ -262,32 +243,7 @@ query queryUsers($key: String, $value: String) {
     userType
     username
     isLocked
-    followingYou {
-      id
-      name
-      company
-      description
-      dob
-      email
-      id
-      image
-      username
-      lastLogin
-      ownedBadges
-    }
-    youreFollowing {
-      id
-      name
-      company
-      description
-      dob
-      email
-      id
-      image
-      username
-      lastLogin
-      ownedBadges
-    }
+    ${followingRelations}
   }
 }
 `;
@@ -309,30 +265,7 @@ mutation createUser($input: UserInfo) {
     username
     password
     isLocked
-    followingYou {
-      id
-      name
-      company
-      description
-      dob
-      email
-      image
-      username
-      lastLogin
-      ownedBadges
-    }
-    youreFollowing {
-      id
-      name
-      company
-      description
-      dob
-      email
-      image
-      username
-      lastLogin
-      ownedBadges
-    }
+    ${followingRelations}
   }
 }
 `;
@@ -374,32 +307,7 @@ mutation UpdateUser ($id: String, $input: UserInfo) {
       createdAt
       updatedAt
     }
-    followingYou {
-      id
-      name
-      company
-      description
-      dob
-      email
-      id
-      image
-      username
-      lastLogin
-      ownedBadges
-    }
-    youreFollowing {
-      id
-      name
-      company
-      description
-      dob
-      email
-      id
-      image
-      username
-      lastLogin
-      ownedBadges
-    }
+    ${followingRelations}
   }
 }
 `;

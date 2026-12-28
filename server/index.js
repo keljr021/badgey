@@ -1,7 +1,7 @@
 import { buildSchema } from 'graphql';
 import { createHandler } from 'graphql-http/lib/use/express';
 import { db } from './drizzle.js'
-import { relations, eq, or, like, sql } from 'drizzle-orm';
+import { relations, eq, or, like, sql, and } from 'drizzle-orm';
 import { ruruHTML } from 'ruru/server';
 import { v4 as uuidv4 } from 'uuid';
 import bcrypt from 'bcrypt';
@@ -17,6 +17,7 @@ import { Draft } from './models/drafts.js';
 import { Follower } from './models/followers.js';
 import { Session as UserSession } from './models/sessions.js';
 import { Relations } from './models/relations.js';
+import { createFollower } from '../client/src/gql/followerQuery.js';
  
 // Construct a schema, using GraphQL schema language
 const schema = buildSchema(
@@ -151,8 +152,8 @@ const schema = buildSchema(
     deleteUser(id: String): String
     createDraft(input: DraftInfo): Draft
     deleteDraft(id: String): String
-    createFollower(input: FollowerInfo): Follower
-    deleteFollower(id: String): String
+    createFollower(userId: String, followingUserId: String): Follower
+    deleteFollower(userId: String, followingUserId: String): String
   }
 `
 );
@@ -377,7 +378,7 @@ const root = {
   },
 
   async loginUser({ username, password }) {
-    let targetUser = await await db.select()
+    let targetUser = await db.select()
       .from(User)
       .where(
         or(
@@ -483,9 +484,23 @@ const root = {
     return target[0];
   },
 
-  async deleteFollower({ id }) {
-    await db.delete(Follower).where(eq(Follower.id, id));
-    return 'Follower ' + id + ' deleted.';
+  async deleteFollower({ userId, followingUserId }) {
+
+    let targetFollower = await db.select()
+      .from(Follower)
+      .where(
+        eq(Follower.userId, userId),
+        eq(Follower.followingUserId, followingUserId),
+      )
+      .limit(1);
+
+    if (targetFollower.length > 0) {
+      let deletedFollower = await db.delete(Follower).where(eq(Follower.id, targetFollower[0].id));
+      return 'Follower ' + followingUserId + ' deleted from account.';
+    } else {
+      return 'Follower not found.';
+    } 
+
   }
 
 };

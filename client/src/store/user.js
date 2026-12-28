@@ -2,7 +2,8 @@ import { ref, reactive, computed, toRaw } from 'vue';
 import { defineStore, storeToRefs } from 'pinia';
 import axios from 'axios';
 import { useSessionStore } from './session.js';
-import { fetchUsers, findUser, loginUser, searchUsers, queryUsers, createUser, updateUser, updatePassword, deleteUser } from './../gql/userQuery.js'
+import { fetchUsers, findUser, loginUser, searchUsers, queryUsers, createUser, updateUser, updatePassword, deleteUser } from './../gql/userQuery.js';
+import { createFollower, deleteFollower } from './../gql/followerQuery.js';
 
 const { VITE_POST_URL } = import.meta.env;
 
@@ -124,6 +125,18 @@ export const useUserStore = defineStore('user', () => {
         }
     }
 
+    async function follow(followingUserId) {
+        const data = await callServer(createFollower, { userId: loggedInUser.value.id, followingUserId });
+        await refreshLoggedInUser();
+        return data.createFollower;
+    }
+
+    async function unfollow(followingUserId) {
+        const data = await callServer(deleteFollower, { userId: loggedInUser.value.id, followingUserId });
+        await refreshLoggedInUser();
+        return data.deleteFollower;
+    }
+
     async function saveSettings(updatedInfo) {
         const rawUser = loggedInUser.value ? toRaw(loggedInUser.value) : null;
         let authorId = rawUser && (rawUser.id || rawUser._id) || (loggedInUser.value && loggedInUser.value.id);
@@ -177,5 +190,5 @@ export const useUserStore = defineStore('user', () => {
         users.value = [];
     }
 
-    return { users, loggedInUser, allUsers, fetchAllUsers, fetchUser, refreshLoggedInUser, queryUser, addUser, modifyUser, removeUser, handleLogin, handleRegister, saveSettings, changePassword, handleLogout, resetAll };
+    return { users, loggedInUser, allUsers, fetchAllUsers, fetchUser, refreshLoggedInUser, queryUser, addUser, modifyUser, removeUser, handleLogin, handleRegister, follow, unfollow, saveSettings, changePassword, handleLogout, resetAll };
 }, { persist: true });
