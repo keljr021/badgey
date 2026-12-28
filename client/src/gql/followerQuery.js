@@ -42,6 +42,17 @@ query Follower($followingUserId: String) {
 }
 `;
 
+export const checkIfFollowing = `
+query checkIfFollowing($userId: String, $followingUserId: String) {
+  checkIfFollowing(userId: $userId, followingUserId: $followingUserId) {
+    id
+    userId
+    followingUserId
+    createdAt
+  }
+}
+`;
+
 export const createFollower = `
 mutation createFollower($userId: String, $followingUserId: String) {
     createFollower(userId: $userId, followingUserId: $followingUserId) {

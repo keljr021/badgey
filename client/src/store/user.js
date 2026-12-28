@@ -3,7 +3,7 @@ import { defineStore, storeToRefs } from 'pinia';
 import axios from 'axios';
 import { useSessionStore } from './session.js';
 import { fetchUsers, findUser, loginUser, searchUsers, queryUsers, createUser, updateUser, updatePassword, deleteUser } from './../gql/userQuery.js';
-import { createFollower, deleteFollower } from './../gql/followerQuery.js';
+import { createFollower, deleteFollower, checkIfFollowing } from './../gql/followerQuery.js';
 
 const { VITE_POST_URL } = import.meta.env;
 
@@ -125,21 +125,52 @@ export const useUserStore = defineStore('user', () => {
         }
     }
 
-    async function follow(followingUserId) {
+    async function follow(followingUserId, followingUserName) {
         if (loggedInUser.value.id === followingUserId) {
             alert('Account ID matches, cannot follow your own account.');
             return null;
         } else {
             const data = await callServer(createFollower, { userId: loggedInUser.value.id, followingUserId });
             await refreshLoggedInUser();
+
+            if (data.createFollower) {
+                const toast = useToast();
+                toast.add({
+                    description: 'You\'re now following ' + followingUserName,
+                    icon: 'i-lucide-user-plus',
+                    duration: 10000,
+                });
+            }
             return data.createFollower;
         }
     }
 
-    async function unfollow(followingUserId) {
+    async function unfollow(followingUserId, followingUserName) {
         const data = await callServer(deleteFollower, { userId: loggedInUser.value.id, followingUserId });
         await refreshLoggedInUser();
+
+        if (data.deleteFollower) {
+            const toast = useToast();
+                toast.add({
+                description: 'Unfollowed ' + followingUserName,
+                icon: 'i-lucide-user-minus',
+                duration: 10000,
+            });
+        }
+
+
         return data.deleteFollower;
+    }
+
+    async function checkFollowers(followingUserId) {
+        const data = await callServer(checkIfFollowing, { userId: loggedInUser.value.id, followingUserId });
+
+        if (data.checkIfFollowing && data.checkIfFollowing.length > 0) {
+            return true;
+        } else {
+            return false;
+        }
+        
     }
 
     async function saveSettings(updatedInfo) {
@@ -195,5 +226,5 @@ export const useUserStore = defineStore('user', () => {
         users.value = [];
     }
 
-    return { users, loggedInUser, allUsers, fetchAllUsers, fetchUser, refreshLoggedInUser, queryUser, addUser, modifyUser, removeUser, handleLogin, handleRegister, follow, unfollow, saveSettings, changePassword, handleLogout, resetAll };
+    return { users, loggedInUser, allUsers, fetchAllUsers, fetchUser, refreshLoggedInUser, queryUser, addUser, modifyUser, removeUser, handleLogin, handleRegister, follow, unfollow, checkFollowers, saveSettings, changePassword, handleLogout, resetAll };
 }, { persist: true });

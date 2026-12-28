@@ -12,7 +12,7 @@ const props = defineProps({
 const { user } = toRefs(props);
 
 const handleUnfollow = () => {
-    emits('unfollow', user.value.id);
+    emits('unfollow', user.value.id, user.value.name);
 }
 </script>
 

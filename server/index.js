@@ -140,6 +140,7 @@ const schema = buildSchema(
     draft(id: String): Draft
     followers: [Follower]
     follower(id: String): Follower 
+    checkIfFollowing(userId: String, followingUserId: String): [Follower] 
   }
 
   type Mutation {
@@ -478,17 +479,23 @@ const root = {
   
       await db.insert(Follower).values(followerInfo);
   
-      const target = await db.select()
-        .from(Follower)
-        .where(eq(Follower.userId), userId)
-        .where(eq(Follower.followingUserId), followingUserId)
-        .limit(1);
-  
-      return target[0];
+      return 'Follower ' + followingUserId + ' added to account.';
+
     } catch (e) {
       console.error('[createFollower] error: ', e.message);
       console.error('[createFollower] error: ', e.cause);
     }
+  },
+
+  async checkIfFollowing({ userId, followingUserId }) {
+    let targetFollowers = await db.select()
+      .from(Follower)
+      .where(
+        eq(Follower.userId, userId),
+        eq(Follower.followingUserId, followingUserId),
+      );
+
+    return targetFollowers;
   },
 
   async deleteFollower({ userId, followingUserId }) {

@@ -19,9 +19,9 @@ const pageTabs = ref([
   },
 ]);
 
-const handleUnfollow = (id) => {
-    console.log('unfollow user: ', id);
-    userStore.unfollow(id);
+const handleUnfollow = (id, name) => {
+    console.log('unfollow user: ', id, ' - ', name);
+    userStore.unfollow(id, name);
 }
 </script>
 
