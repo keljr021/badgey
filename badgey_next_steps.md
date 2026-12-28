@@ -17,6 +17,7 @@ Badgey Next Steps
 
 - Assets: Upload assets file system and store
   - Add assets to Create Badge flow?
+  - Create Global Avatar components
   - Add image workflow
   - Add way to change image in dashboard and settings
 
@@ -26,7 +27,6 @@ Badgey Next Steps
 - Search workflow
 
 - Profile workflow
-  - Add followers and following
   - Add top badges
   - Add obtained badges
   - Revise profile image for small descriptions
