@@ -11,10 +11,6 @@ Badgey Next Steps
   - Image: Publish badge image didn't generate after publish
   - Align mobile styling
 
-- Profile
-  - Add Followers modal, same as page layout when followers clicked
-  - Add Follow button to profile
-
 - Assets: Upload assets file system and store
   - Add assets to Create Badge flow?
   - Create Global Avatar components
