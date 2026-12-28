@@ -126,9 +126,14 @@ export const useUserStore = defineStore('user', () => {
     }
 
     async function follow(followingUserId) {
-        const data = await callServer(createFollower, { userId: loggedInUser.value.id, followingUserId });
-        await refreshLoggedInUser();
-        return data.createFollower;
+        if (loggedInUser.value.id === followingUserId) {
+            alert('Account ID matches, cannot follow your own account.');
+            return null;
+        } else {
+            const data = await callServer(createFollower, { userId: loggedInUser.value.id, followingUserId });
+            await refreshLoggedInUser();
+            return data.createFollower;
+        }
     }
 
     async function unfollow(followingUserId) {

@@ -17,6 +17,7 @@ const userStore = useUserStore();
 const { loggedInUser } = storeToRefs(userStore);
 
 let member = ref(null);
+let userIsAlreadyFollowing = ref(true);
 let followers = ref([]);
 let following = ref([]);
 
@@ -87,6 +88,10 @@ const setFollowersList = () => {
   }
 }
 
+const isUserAlreadyFollowed = () => {
+
+};
+
 const handleFollowersModal = (input) => {
   if (followers.value.length > 0)
     toggleFollowersModal.value = input;
@@ -97,15 +102,17 @@ const handleFollowingModal = (input) => {
       toggleFollowingModal.value = input;
 }
 
-const followUser = () => {
-  userStore.follow(member.value.id);
+const followUser = async () => {
+  let followData = await userStore.follow(member.value.id);
   
-  const toast = useToast();
-  toast.add({
-    description: 'You\'re now following ' + member.value.name,
-    icon: 'i-lucide-user-plus',
-    duration: 10000,
-  });
+  if (followData) {
+    const toast = useToast();
+    toast.add({
+      description: 'You\'re now following ' + member.value.name,
+      icon: 'i-lucide-user-plus',
+      duration: 10000,
+    });
+  }
 }
 
 onMounted(async () => {
@@ -126,11 +133,14 @@ onMounted(async () => {
           <div @click="handleFollowersModal(true)" class="profile-header-text-followers">{{ followers.length }} Followers</div>
           <div @click="handleFollowingModal(true)" class="profile-header-text-following">{{ following.length }} Following</div>
         </div>
-        <div class="profile-about desktop py-5">
-          {{  member.description }}
+        <div class="profile-about desktop py-2">
+          {{ member.description }}
         </div>
         <div v-if="route.params.id !== 'me'" class="profile-follow">
-          <UButton @click="followUser" color="neutral" variant="outline" size="lg" class="text-[var(--badgey-black)] hover:text-white float-left cursor-pointer" icon="i-lucide-user-plus">Follow</UButton>
+          <div v-if="userIsAlreadyFollowing" class="py-2">
+            <UBadge leading-icon="i-lucide-users-round" size="lg" variant="soft">Following this user</UBadge>
+          </div>
+          <UButton v-else @click="followUser" color="neutral" variant="outline" size="lg" class="text-[var(--badgey-black)] hover:text-white float-left cursor-pointer" icon="i-lucide-user-plus">Follow</UButton>
         </div>
       </div>
     </div>
