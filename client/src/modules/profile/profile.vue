@@ -218,11 +218,12 @@ onMounted(async () => {
   display: flex;
   justify-content: flex-start;
   align-items: start;
+  width: 100%;
 }
 
 .profile-header-image {
   flex: 1;
-  width: 200px;
+  flex-basis: 25%;
   height: 200px;
   margin-right: 20px; 
 }
@@ -237,6 +238,7 @@ onMounted(async () => {
 
 .profile-header-text {
   flex: 1;
+  flex-basis: 75%
 }
 
 .profile-header-text-name {
@@ -269,7 +271,7 @@ onMounted(async () => {
 .profile-top {
   flex: 1;
   width: 100%;
-  padding: 20px 0;
+  padding: 40px 0 20px 0;
 }
 
 .profile-top-header {
@@ -319,10 +321,6 @@ onMounted(async () => {
   .profile-header-image {
     width: 85px;
     height: 85px;
-  }
-
-  .profile-top-header {
-    text-align: center;
   }
 
   .profile-top-badges {

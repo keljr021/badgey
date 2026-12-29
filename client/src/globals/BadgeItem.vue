@@ -24,9 +24,9 @@ function clickBadge() {
     <UModal 
         v-model:open="open"
         :ui="{ 
-            content: 'w-full h-full px-2 py-2 sm:max-w-4xl sm:px-8 sm:py-4', 
+            content: 'w-full px-2 sm:max-w-4xl sm:px-8', 
             header: 'border-0 sm:px-0',
-            body: 'border-0 px-8 py-4', 
+            body: 'border-0 px-8', 
             footer: 'justify-center' 
         }">
         <div class="badge" @click="clickBadge()">
@@ -40,12 +40,15 @@ function clickBadge() {
                     <img :src="getImageSrc(image)" />
                 </div>
                 <div class="badge-modal-text">
-                    <div class="badge-modal-text-section py-4">
+                    <div class="badge-modal-text-section pb-4">
                         <div class="badge-modal-text-section-title">
                             {{ name }}
                         </div>
-                        <div class="badge-modal-text-section-date py-2">
+                        <div class="badge-modal-text-section-date pt-2">
                             Obtained December 5, 2025
+                        </div>
+                        <div class="badge-modal-text-section-author pb-2">
+                            Created by: John Doe
                         </div>
                     </div>
                     <div class="badge-modal-text-section-info">
@@ -101,13 +104,12 @@ function clickBadge() {
 
 .badge-modal {
     display: flex;
-    justify-content: center;
-    flex-direction: column;
+    flex-direction: row;
 }
 
 .badge-modal-image {
     flex: 1;
-    margin: 0 auto;
+    flex-basis: 40%;
 }
 
 .badge-modal-image img {
@@ -116,13 +118,11 @@ function clickBadge() {
 
 .badge-modal-text {
     flex: 1;
-    width: 50%;
-    margin: 0 auto;
+    flex-basis: 60%;
 }
 
 .badge-modal-text-section {
     padding-bottom: 20px;
-    text-align: center;
 }
 
 .badge-modal-text-section-title {
