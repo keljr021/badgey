@@ -1,14 +1,16 @@
 <script setup>
 import { getImageSrc } from '@/utils/imgHelpers.js'
 import { ref, onMounted } from 'vue';
-import { useRoute } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import { storeToRefs } from 'pinia';
 import { useBadgeStore } from '@/store/badge';
 import { useUserStore } from '@/store/user';
 
 const route = useRoute();
+const router = useRouter();
 const badgeId = ref(route.params.badgeId);
 const badge = ref({});
+const badgeAlreadyAdded = ref(false);
 
 const badgeStore = useBadgeStore();
 const userStore = useUserStore();
@@ -20,7 +22,26 @@ const loadBadge = async () => {
 }
 
 const submitCode = async () => {
-  await userStore.addObtainedBadge(badgeId.value);
+  let badgeWasAdded = await userStore.addObtainedBadge(badgeId.value);
+  if (badgeWasAdded) {
+    badgeAlreadyAdded.value = true;
+    const toast = useToast();
+    toast.add({
+        title: 'Obtained ' + badge.value.name,
+        description: 'This badge will be added to your account. Manage your account from the Manage Badges page.',
+        icon: 'i-lucide-badge-check',
+        duration: 10000,
+        actions: [{
+          icon: 'i-lucide-folders',
+          label: 'Manage Badges',
+          color: 'neutral',
+          variant: 'outline',
+          onClick: () => {
+            router.push({ name: 'manage' });
+          },
+        }]
+    });
+  }
 }
 
 onMounted(() => {
@@ -40,7 +61,7 @@ onMounted(() => {
       <div class="claim-info-id">ID#: {{ badgeId }}</div>
     </div>
     <div class="claim-button">
-      <UButton v-if="loggedInUser" @click="submitCode" size="xl" color="neutral" variant="outline" icon="i-lucide-badge-plus" class="text-[var(--badgey-black)] hover:text-white cursor-pointer">Add badge to profile</UButton>
+      <UButton v-if="loggedInUser" @click="submitCode" :disabled="badgeAlreadyAdded" size="xl" color="neutral" variant="outline" icon="i-lucide-badge-plus" class="text-[var(--badgey-black)] hover:text-white cursor-pointer">Add badge to profile</UButton>
     </div>
   </div>
 </template>
