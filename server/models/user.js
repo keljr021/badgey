@@ -26,4 +26,6 @@ export const User = mysqlTable('users', {
       .default(sql`CURRENT_TIMESTAMP(3)`).notNull(),
   isEmailVerified: tinyint('isEmailVerified'),
   isLocked: tinyint('isLocked'),
+  obtainedBadgeIds: json('obtainedBadgeIds'),
+  topBadgeIds: json('topBadgeIds'),
 });

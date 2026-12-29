@@ -101,12 +101,13 @@ const validateRegisterForm = () => {
     doesPasswordsMatch.value = !!(password.value === confirm.value);
 }
 
-const handleLogin = () => {
-    loginStore.handleLogin(user.value, password.value);
+const handleLogin = async () => {
+    await loginStore.handleLogin(user.value, password.value);
     setAlertDescription();
 
-    if (route.path === '/login/claimBadge' && route.params.badgeId) {
+    if (route.name === 'loginClaim' && route.params.badgeId) {
         router.push({ name: 'claim', params: { badgeId: route.params.badgeId } });
+        toggleLoginModal.value = false;
     }
 }
 

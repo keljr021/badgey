@@ -10,7 +10,7 @@ const followingRelations = `
     image
     username
     lastLogin
-    ownedBadges
+    obtainedBadgeIds
     topBadgeIds
     followingYou {
       id
@@ -23,7 +23,7 @@ const followingRelations = `
       image
       username
       lastLogin
-      ownedBadges
+      obtainedBadgeIds
       topBadgeIds
     }
     youreFollowing {
@@ -37,7 +37,7 @@ const followingRelations = `
       image
       username
       lastLogin
-      ownedBadges
+      obtainedBadgeIds
       topBadgeIds
     }
   }
@@ -52,7 +52,7 @@ const followingRelations = `
     image
     username
     lastLogin
-    ownedBadges
+    obtainedBadgeIds
     followingYou {
       id
       name
@@ -64,7 +64,7 @@ const followingRelations = `
       image
       username
       lastLogin
-      ownedBadges
+      obtainedBadgeIds
       topBadgeIds
     }
     youreFollowing {
@@ -78,7 +78,7 @@ const followingRelations = `
       image
       username
       lastLogin
-      ownedBadges
+      obtainedBadgeIds
       topBadgeIds
     }
   }
@@ -100,7 +100,7 @@ query Users {
     username
     lastLogin
     isLocked
-    ownedBadges
+    obtainedBadgeIds
     topBadgeIds
     badgesCreated {
       id
@@ -146,7 +146,7 @@ query User($id: String) {
     lastLogin
     isEmailVerified
     isLocked
-    ownedBadges
+    obtainedBadgeIds
     topBadgeIds
     badgesCreated {
       id
@@ -190,7 +190,7 @@ query loginUser($username: String, $password: String) {
     password
     lastLogin
     isLocked
-    ownedBadges
+    obtainedBadgeIds
     topBadgeIds
     badgesCreated {
       id
@@ -294,7 +294,7 @@ mutation UpdateUser ($id: String, $input: UserInfo) {
     lastLogin
     isEmailVerified
     isLocked
-    ownedBadges
+    obtainedBadgeIds
     topBadgeIds
     badgesCreated {
       id
@@ -337,7 +337,7 @@ mutation UpdatePassword ($id: String, $password: String) {
     lastLogin
     isEmailVerified
     isLocked
-    ownedBadges
+    obtainedBadgeIds
     topBadgeIds
     badgesCreated {
       id

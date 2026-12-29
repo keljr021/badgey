@@ -1,25 +1,29 @@
 <script setup>
 import { getImageSrc } from '@/utils/imgHelpers.js'
-import { ref, onMounted } from 'vue'
-import { useRoute } from 'vue-router'
+import { ref, onMounted } from 'vue';
+import { useRoute } from 'vue-router';
+import { storeToRefs } from 'pinia';
 import { useBadgeStore } from '@/store/badge';
+import { useUserStore } from '@/store/user';
 
 const route = useRoute();
 const badgeId = ref(route.params.badgeId);
-const badgeStore = useBadgeStore();
 const badge = ref({});
 
+const badgeStore = useBadgeStore();
+const userStore = useUserStore();
+
+const { loggedInUser } = storeToRefs(userStore);
+
 const loadBadge = async () => {
-  badge.value = await badgeStore.fetchBadge(badgeId);
-  console.log('[claim] badge loaded: ', badge.value);
+  badge.value = await badgeStore.fetchBadge(badgeId.value);
 }
 
 const submitCode = async () => {
-  console.log('code ', badgeId, ' submitted.');
+  await userStore.addObtainedBadge(badgeId.value);
 }
 
 onMounted(() => {
-  console.log('loading with badge ID: ' + badgeId);
   loadBadge();
 });
 </script>
@@ -28,18 +32,15 @@ onMounted(() => {
   <div class="claim">
     <div class="claim-title">New badge!</div>
     <div class="claim-image">
-      <img :src="getImageSrc('custom_badge3.png')" />
+      <img :src="getImageSrc(badge.image)" />
     </div>
     <div class="claim-info">
-      <div class="claim-info-id">{{ badgeId }}</div>
-      <div class="claim-info-name">Badge Name</div>
-      <div>
-        <div class="claim-info-company">Event Company</div>
-        <div class="claim-info-date">Created 11/24/2025</div>
-      </div>
+      <div class="claim-info-name">{{ badge.name }}</div>
+      <div class="claim-info-date">Created {{ new Date(badge.createdAt).toLocaleDateString() }}</div>
+      <div class="claim-info-id">ID#: {{ badgeId }}</div>
     </div>
     <div class="claim-button">
-      <UButton @click="submitCode()" size="xl" color="neutral" variant="outline" icon="i-lucide-badge-plus" class="text-[var(--badgey-black)] hover:text-white">Claim this badge</UButton>
+      <UButton v-if="loggedInUser" @click="submitCode" size="xl" color="neutral" variant="outline" icon="i-lucide-badge-plus" class="text-[var(--badgey-black)] hover:text-white cursor-pointer">Add badge to profile</UButton>
     </div>
   </div>
 </template>
@@ -85,7 +86,7 @@ onMounted(() => {
 .claim-info-id {
   padding-top: 10px;
   padding-bottom: 20px;
-  font-size: 20px;
+  font-size: 0.9em;
 }
 
 .claim-info-name {

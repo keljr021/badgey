@@ -15,11 +15,7 @@ onMounted(() => {
   toggleRegisterModal.value = false;
   toggleSessionExpiredMessage.value = false;
 
-  if (route.path === '/login') {
-    toggleLoginModal.value = true;
-  }
-
-  if (route.path === '/login/claimBadge') {
+  if (route.path === '/login' || route.name === 'loginClaim') {
     toggleLoginModal.value = true;
   }
 

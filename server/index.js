@@ -70,7 +70,7 @@ const schema = buildSchema(
     lastLogin: String
     isEmailVerified: Boolean
     isLocked: Boolean
-    ownedBadges: String
+    obtainedBadgeIds: String
     badgesCreated: [Badge]
     draftsCreated: [Draft]
     followingYou: [User]
@@ -94,6 +94,7 @@ const schema = buildSchema(
     isEmailVerified: Boolean
     isLocked: Boolean
     topBadgeIds: String
+    obtainedBadgeIds: String
   }
 
   type Draft {
@@ -155,6 +156,7 @@ const schema = buildSchema(
     updatePassword(id: String, password: String): User
     deleteUser(id: String): String
     createDraft(input: DraftInfo): Draft
+    updateDraft(id: String, input: DraftInfo): Draft
     deleteDraft(id: String): String
     createFollower(userId: String, followingUserId: String): Follower
     deleteFollower(userId: String, followingUserId: String): String
@@ -219,7 +221,7 @@ const badgeQueryOptions = {
         lastLogin: true,
         isEmailVerified: true,
         isLocked: true,
-        ownedBadges: true,
+        obtainedBadgeIds: true,
       },
     },
   },
@@ -462,7 +464,7 @@ const root = {
     return 'Draft ' + id + ' deleted.';
   },
 
-  async updateUser({ id, input }) {   
+  async updateDraft({ id, input }) {   
     await db.update(Draft)
       .set(input)
       .where(eq(Draft.id, id));

@@ -78,7 +78,7 @@ export const useUserStore = defineStore('user', () => {
 
     async function modifyUser(id, input) {
         const data = await callServer(updateUser, { id, input });
-        return data.updateUser;
+        return data && data.updateUser;
     }
 
     async function removeUser(id) {
@@ -215,25 +215,131 @@ export const useUserStore = defineStore('user', () => {
         return data.updatePassword;
     }
 
-    async function addObtainedBadge() {
-        
+    async function addObtainedBadge(badgeId) {
+        const user = loggedInUser.value;
+        if (!user || !user.id) {
+            console.error('[addObtainedBadge] Unable to add badge: no logged-in user');
+            return false;
+        }
 
+        const inputArray = Array.isArray(user.obtainedBadgeIds)
+            ? user.obtainedBadgeIds
+            : user.obtainedBadgeIds
+                ? JSON.parse(user.obtainedBadgeIds)
+                : [];
+        if (!Array.isArray(inputArray)) {
+            throw new TypeError('[addObtainedBadge] Expected obtainedBadgeIds to contain a JSON array');
+        }
+        if (inputArray.includes(badgeId)) {
+            return true;
+        }
+
+        const modifiedUser = await modifyUser(user.id, {
+            obtainedBadgeIds: JSON.stringify([...inputArray, badgeId])
+        });
+        if (!modifiedUser) {
+            console.error(`[addObtainedBadge] Unable to add badge ${badgeId} to user ${user.id}`);
+            return false;
+        }
+
+        user.obtainedBadgeIds = modifiedUser.obtainedBadgeIds;
+        return true;
     }
 
-    async function removeObtainedBadge() {
+    async function removeObtainedBadge(badgeId) {
+        const user = loggedInUser.value;
+        if (!user || !user.id) {
+            console.error('[removeObtainedBadge] Unable to remove badge: no logged-in user');
+            return false;
+        }
 
+        const inputArray = Array.isArray(user.obtainedBadgeIds)
+            ? user.obtainedBadgeIds
+            : user.obtainedBadgeIds
+                ? JSON.parse(user.obtainedBadgeIds)
+                : [];
+        if (!Array.isArray(inputArray)) {
+            throw new TypeError('[removeObtainedBadge] Expected obtainedBadgeIds to contain a JSON array');
+        }
+        const updatedIds = inputArray.filter(id => id !== badgeId);
+        if (updatedIds.length === inputArray.length) {
+            return true;
+        }
+
+        const modifiedUser = await modifyUser(user.id, {
+            obtainedBadgeIds: updatedIds.length ? JSON.stringify(updatedIds) : null
+        });
+        if (!modifiedUser) {
+            console.error(`[removeObtainedBadge] Unable to remove badge ${badgeId} from user ${user.id}`);
+            return false;
+        }
+
+        user.obtainedBadgeIds = modifiedUser.obtainedBadgeIds;
+        return true;
     }
 
-    async function addTopBadge() {
-        let topBadgeIds = JSON.parse(loggedInUser.value.topBadgeIds);
+    async function addTopBadge(badgeId) {
+        const user = loggedInUser.value;
+        if (!user || !user.id) {
+            console.error('[addTopBadge] Unable to add badge: no logged-in user');
+            return false;
+        }
 
+        const inputArray = Array.isArray(user.topBadgeIds)
+            ? user.topBadgeIds
+            : user.topBadgeIds
+                ? JSON.parse(user.topBadgeIds)
+                : [];
+        if (!Array.isArray(inputArray)) {
+            throw new TypeError('[addTopBadge] Expected topBadgeIds to contain a JSON array');
+        }
+        if (inputArray.includes(badgeId)) {
+            return true;
+        }
 
+        const modifiedUser = await modifyUser(user.id, {
+            topBadgeIds: JSON.stringify([...inputArray, badgeId])
+        });
+        if (!modifiedUser) {
+            console.error(`[addTopBadge] Unable to add badge ${badgeId} to user ${user.id}`);
+            return false;
+        }
 
-
+        user.topBadgeIds = modifiedUser.topBadgeIds;
+        return true;
     }
 
-    async function removeTopBadge() {
+    async function removeTopBadge(badgeId) {
+        const user = loggedInUser.value;
 
+        if (!user || !user.id) {
+            console.error('[removeTopBadge] Unable to remove badge: no logged-in user');
+            return false;
+        }
+
+        const inputArray = Array.isArray(user.topBadgeIds)
+            ? user.topBadgeIds
+            : user.topBadgeIds
+                ? JSON.parse(user.topBadgeIds)
+                : [];
+        if (!Array.isArray(inputArray)) {
+            throw new TypeError('[removeTopBadge] Expected topBadgeIds to contain a JSON array');
+        }
+        const updatedIds = inputArray.filter(id => id !== badgeId);
+        if (updatedIds.length === inputArray.length) {
+            return true;
+        }
+
+        const modifiedUser = await modifyUser(user.id, {
+            topBadgeIds: updatedIds.length ? JSON.stringify(updatedIds) : null
+        });
+        if (!modifiedUser) {
+            console.error(`[removeTopBadge] Unable to remove badge ${badgeId} from user ${user.id}`);
+            return false;
+        }
+
+        user.topBadgeIds = modifiedUser.topBadgeIds;
+        return true;
     }
 
     async function handleLogout() {
