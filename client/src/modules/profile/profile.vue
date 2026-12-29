@@ -162,9 +162,6 @@ onMounted(async () => {
     </div>
 
     <div class="profile-list">
-      <div class="profile-list-sort">
-        <USelect class="w-48" :items="items" placeholder="Sort by..." />
-      </div>
       <div class="profile-list-badges">
         <template v-for="i in 3" :key="i">
           <BadgeItem :image="'custom_badge1.png'" name="Custom Badge 1"/>
@@ -212,7 +209,7 @@ onMounted(async () => {
   padding: 50px 300px;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: start;
   justify-content: center;
 }
 
@@ -227,7 +224,7 @@ onMounted(async () => {
   flex: 1;
   width: 200px;
   height: 200px;
-  margin: 20px;
+  margin-right: 20px; 
 }
 
 .profile-header-image img {
@@ -236,12 +233,10 @@ onMounted(async () => {
   display: block;
   object-fit: cover;
   object-position: top center;
-  border-radius: 50%;
 }
 
 .profile-header-text {
   flex: 1;
-  flex-basis: 50%;
 }
 
 .profile-header-text-name {
