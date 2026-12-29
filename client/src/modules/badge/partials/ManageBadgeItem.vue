@@ -83,6 +83,9 @@ function updateBadge() {
                             December 5, 2025
                         </div>
                     </div>
+                    <div v-if="topBadge" class="badge-modal-text-section">
+                        <UBadge icon="i-lucide-circle-star" variant="soft" color="info">Top badge on profile</UBadge>
+                    </div>
                 </div>
             </div>
         </template>
