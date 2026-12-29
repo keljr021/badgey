@@ -75,6 +75,7 @@ const schema = buildSchema(
     draftsCreated: [Draft]
     followingYou: [User]
     youreFollowing: [User]
+    topBadgeIds: String
   }
 
   input UserInfo {
@@ -92,6 +93,7 @@ const schema = buildSchema(
     lastLogin: String
     isEmailVerified: Boolean
     isLocked: Boolean
+    topBadgeIds: String
   }
 
   type Draft {
@@ -131,6 +133,7 @@ const schema = buildSchema(
   type Query {
     badges: [Badge]
     badge(id: String): Badge
+    getBadges: [Badge]
     users: [User] 
     user(id: String): User
     queryUsers(key: String, value: String): [User]
@@ -233,6 +236,18 @@ const root = {
       ...badgeQueryOptions,
       where: eq(Badge.id, id),
     });
+  },
+
+  async getBadges({ input }) {
+
+    const badgeIdArray = input.badgeIds;
+    let outputBadges = [];
+    
+    for (let i = 0; i < badgeIdArray.length; i++) {
+      const badge = await this.badge({ id: badgeIdArray[i] });
+      outputBadges.push(badge);
+    }
+    return outputBadges;
   },
 
   async createBadge({ input }) {

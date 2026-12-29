@@ -6,13 +6,15 @@ import { useRoute, useRouter } from 'vue-router';
 
 import BadgeItem from '@/globals/BadgeItem.vue';
 
-import { useUserStore } from '@/store/user.js'
+import { useUserStore } from '@/store/user.js';
+import { useBadgeStore } from '@/store/badge.js';
 
 const items = ['Backlog', 'Todo', 'In Progress', 'Done'];
 
 const route = useRoute();
 const router = useRouter();
 const userStore = useUserStore();
+const badgeStore = useBadgeStore();
 
 const { loggedInUser } = storeToRefs(userStore);
 
@@ -20,6 +22,8 @@ let member = ref(null);
 let alreadyFollowing = ref(true);
 let followers = ref([]);
 let following = ref([]);
+let topBadges = ref([]);
+let obtainedBadges = ref([]);
 
 const toggleFollowersModal = ref(false);
 const toggleFollowingModal = ref(false);
@@ -50,8 +54,13 @@ const fetchUserProfile = async () => {
   }
 
   if (member.value) {
+    console.log('member data: ', member.value);
     followers.value = member.value.followingYou;
     following.value = member.value.youreFollowing;
+
+    if (member.value.topBadgeIds)
+      topBadges.value = await badgeStore.fetchMultipleBadges(member.value.topBadgeIds);
+    
     setFollowersList();
 
     if (route.params.id !== 'me') {
@@ -155,18 +164,18 @@ onMounted(async () => {
     <div class="profile-top">
       <div class="profile-top-header">Top badges</div>
       <div class="profile-top-badges">
-        <BadgeItem :image="'custom_badge1.png'" name="Custom Badge 1"/>
-        <BadgeItem :image="'custom_badge2.png'" name="Custom Badge 2"/>
-        <BadgeItem :image="'custom_badge3.png'" name="Custom Badge 3"/>
+          <BadgeItem :badge="{ name: 'Custom 1', image: 'custom_badge1.png'}" />
+          <BadgeItem :badge="{ name: 'Custom 2', image: 'custom_badge1.png'}" />
+          <BadgeItem :badge="{ name: 'Custom 3', image: 'custom_badge1.png'}" />
       </div>
     </div>
 
     <div class="profile-list">
       <div class="profile-list-badges">
         <template v-for="i in 3" :key="i">
-          <BadgeItem :image="'custom_badge1.png'" name="Custom Badge 1"/>
-          <BadgeItem :image="'custom_badge2.png'" name="Custom Badge 2"/>
-          <BadgeItem :image="'custom_badge3.png'" name="Custom Badge 3"/>
+          <BadgeItem :badge="{ name: 'Custom 1', image: 'custom_badge1.png'}" />
+          <BadgeItem :badge="{ name: 'Custom 2', image: 'custom_badge2.png'}" />
+          <BadgeItem :badge="{ name: 'Custom 3', image: 'custom_badge3.png'}" />
         </template>
       </div>
     </div>

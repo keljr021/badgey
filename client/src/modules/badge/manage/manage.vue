@@ -37,9 +37,9 @@ function handleClick() {
         <template #obtained>
             <div class="manage-body-badges">
                <template v-for="i in 5" :key="i">
-                <ManageBadgeItem :image="'custom_badge1.png'" name="Custom Badge 1" @handleClick="handleClick"/>
-                <ManageBadgeItem :image="'custom_badge2.png'" name="Custom Badge 2" @handleClick="handleClick"/>
-                <ManageBadgeItem :image="'custom_badge3.png'" name="Custom Badge 3" @handleClick="handleClick"/>
+                <ManageBadgeItem :topBadge="false" :badge="{ name: 'Custom 1', image: 'custom_badge1.png'}" @handleClick="handleClick"/>
+                <ManageBadgeItem :topBadge="true" :badge="{ name: 'Custom 2', image: 'custom_badge2.png'}" @handleClick="handleClick"/>
+                <ManageBadgeItem :topBadge="false" :badge="{ name: 'Custom 3', image: 'custom_badge3.png'}" @handleClick="handleClick"/>
               </template>
             </div>
           </template>
@@ -47,9 +47,9 @@ function handleClick() {
           <template #created>
             <div class="manage-body-badges">
                <template v-for="i in 3" :key="i">
-                <ManageBadgeItem :image="'custom_badge1.png'" name="Custom Badge 1" @handleClick="handleClick"/>
-                <ManageBadgeItem :image="'custom_badge2.png'" name="Custom Badge 2" @handleClick="handleClick"/>
-                <ManageBadgeItem :image="'custom_badge3.png'" name="Custom Badge 3" @handleClick="handleClick"/>
+                <ManageBadgeItem :topBadge="false" :badge="{ name: 'Custom 1', image: 'custom_badge1.png'}" @handleClick="handleClick"/>
+                <ManageBadgeItem :topBadge="true" :badge="{ name: 'Custom 2', image: 'custom_badge2.png'}" @handleClick="handleClick"/>
+                <ManageBadgeItem :topBadge="false" :badge="{ name: 'Custom 3', image: 'custom_badge3.png'}" @handleClick="handleClick"/>
               </template>
             </div>
           </template>

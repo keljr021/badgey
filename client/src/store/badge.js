@@ -1,7 +1,7 @@
 import { ref, toRaw } from 'vue';
 import { defineStore } from 'pinia';
 import axios from 'axios';
-import { fetchBadges, findBadge, createBadge, updateBadge, deleteBadge } from './../gql/badgeQuery.js'
+import { fetchBadges, findBadge, createBadge, updateBadge, deleteBadge, fetchMultipleBadges } from './../gql/badgeQuery.js'
 import { useUserStore } from './user.js';
 
 const { VITE_POST_URL } = import.meta.env;
@@ -97,7 +97,11 @@ export const useBadgeStore = defineStore('badge', () =>{
         return data.deleteBadge;
     }
 
-    return { badges, pendingBadges, fetchAllBadges, fetchBadge, addBadge, modifyBadge, removeBadge };
+    async function getMultipleBadges(input) {
+        const data = await callServer(fetchMultipleBadges, { input });
+    }
+
+    return { badges, pendingBadges, fetchAllBadges, getMultipleBadges, fetchBadge, addBadge, modifyBadge, removeBadge };
   },
   { persist: true }
 );

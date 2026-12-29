@@ -21,6 +21,29 @@ query Badges {
 }
 `;
 
+export const fetchMultipleBadges = `
+query getBadges($input: String) {
+    badges(input: $input) {
+        id
+        authorId
+        name
+        description
+        createdAt
+        updatedAt
+        isDraft
+        status
+        rejectReason
+        canvas
+        nodes
+        author {
+            id
+            name
+            username
+        }
+    }
+}
+`;
+
 export const findBadge = `
 query badge($id: String) {
     badge(id: $id) {

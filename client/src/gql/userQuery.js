@@ -11,6 +11,7 @@ const followingRelations = `
     username
     lastLogin
     ownedBadges
+    topBadgeIds
     followingYou {
       id
       name
@@ -23,6 +24,7 @@ const followingRelations = `
       username
       lastLogin
       ownedBadges
+      topBadgeIds
     }
     youreFollowing {
       id
@@ -36,6 +38,7 @@ const followingRelations = `
       username
       lastLogin
       ownedBadges
+      topBadgeIds
     }
   }
   youreFollowing {
@@ -62,6 +65,7 @@ const followingRelations = `
       username
       lastLogin
       ownedBadges
+      topBadgeIds
     }
     youreFollowing {
       id
@@ -75,6 +79,7 @@ const followingRelations = `
       username
       lastLogin
       ownedBadges
+      topBadgeIds
     }
   }
 `;
@@ -96,6 +101,7 @@ query Users {
     lastLogin
     isLocked
     ownedBadges
+    topBadgeIds
     badgesCreated {
       id
       authorId
@@ -141,6 +147,7 @@ query User($id: String) {
     isEmailVerified
     isLocked
     ownedBadges
+    topBadgeIds
     badgesCreated {
       id
       authorId
@@ -184,6 +191,7 @@ query loginUser($username: String, $password: String) {
     lastLogin
     isLocked
     ownedBadges
+    topBadgeIds
     badgesCreated {
       id
       name
@@ -287,6 +295,7 @@ mutation UpdateUser ($id: String, $input: UserInfo) {
     isEmailVerified
     isLocked
     ownedBadges
+    topBadgeIds
     badgesCreated {
       id
       authorId
@@ -315,7 +324,7 @@ mutation UpdateUser ($id: String, $input: UserInfo) {
 export const updatePassword = `
 mutation UpdatePassword ($id: String, $password: String) {
   updatePassword(id: $id, password: $password) {
-id
+    id
     userType
     image
     name
@@ -329,6 +338,7 @@ id
     isEmailVerified
     isLocked
     ownedBadges
+    topBadgeIds
     badgesCreated {
       id
       authorId

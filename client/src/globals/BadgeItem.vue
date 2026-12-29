@@ -3,8 +3,7 @@ import { getImageSrc } from '@/utils/imgHelpers.js'
 import { defineProps, ref } from 'vue'
 
 const props = defineProps({
-    image: String,
-    name: String,
+    badge: Object,
 });
 
 const open = ref(false);
@@ -30,19 +29,19 @@ function clickBadge() {
             footer: 'justify-center' 
         }">
         <div class="badge" @click="clickBadge()">
-            <div class="badge-image"><img :src="getImageSrc(image)" /></div>
-            <div class="badge-name">{{ name }}</div>
+            <div class="badge-image"><img :src="getImageSrc(badge.image)" /></div>
+            <div class="badge-name">{{ badge.name }}</div>
         </div>
 
         <template #body>
             <div class="badge-modal">
                 <div class="badge-modal-image pb-4">
-                    <img :src="getImageSrc(image)" />
+                    <img :src="getImageSrc(badge.image)" />
                 </div>
                 <div class="badge-modal-text">
                     <div class="badge-modal-text-section pb-4">
                         <div class="badge-modal-text-section-title">
-                            {{ name }}
+                            {{ badge.name }}
                         </div>
                         <div class="badge-modal-text-section-date pt-2">
                             Obtained December 5, 2025

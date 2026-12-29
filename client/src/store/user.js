@@ -215,6 +215,27 @@ export const useUserStore = defineStore('user', () => {
         return data.updatePassword;
     }
 
+    async function addObtainedBadge() {
+        
+
+    }
+
+    async function removeObtainedBadge() {
+
+    }
+
+    async function addTopBadge() {
+        let topBadgeIds = JSON.parse(loggedInUser.value.topBadgeIds);
+
+
+
+
+    }
+
+    async function removeTopBadge() {
+
+    }
+
     async function handleLogout() {
         const sessionData = await sessionStore.logout();
         console.log('- [handleLogout] session data: ', sessionData);
@@ -226,5 +247,5 @@ export const useUserStore = defineStore('user', () => {
         users.value = [];
     }
 
-    return { users, loggedInUser, allUsers, fetchAllUsers, fetchUser, refreshLoggedInUser, queryUser, addUser, modifyUser, removeUser, handleLogin, handleRegister, follow, unfollow, checkFollowers, saveSettings, changePassword, handleLogout, resetAll };
+    return { users, loggedInUser, allUsers, fetchAllUsers, fetchUser, refreshLoggedInUser, queryUser, addUser, modifyUser, removeUser, handleLogin, handleRegister, follow, unfollow, checkFollowers, saveSettings, changePassword, addObtainedBadge, removeObtainedBadge, addTopBadge, removeTopBadge, handleLogout, resetAll };
 }, { persist: true });

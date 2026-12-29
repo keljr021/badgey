@@ -1,16 +1,27 @@
 <script setup>
-import { getImageSrc } from '@/utils/imgHelpers.js'
-import { defineProps, defineEmits, ref } from 'vue'
+import { getImageSrc } from '@/utils/imgHelpers.js';
+import { defineProps, defineEmits, ref } from 'vue';
+import { useUserStore } from '@/store/user.js';
+
+const userStore = useUserStore();
 
 const props = defineProps({
-    image: String,
-    name: String,
+    topBadge: Boolean,
+    badge: Object,
 });
 
 const open = ref(false);
 
 function toggleModal(input) {
     open.value = input;
+}
+
+function addToTopBadges() {
+
+}
+
+function removeFromTopBadges() {
+
 }
 
 function clickBadge() {
@@ -27,7 +38,7 @@ function updateBadge() {
 <template>
     <UModal 
         v-model:open="open"
-        :title="name" 
+        :title="badge.name" 
         :ui="{ 
             content: 'w-full h-full px-2 py-2 sm:max-w-4xl sm:px-8 sm:py-4', 
             header: 'border-0 sm:px-0',
@@ -35,13 +46,13 @@ function updateBadge() {
             footer: 'justify-center' 
         }">
         <div class="badge" @click="clickBadge()">
-            <div class="badge-image"><img :src="getImageSrc(image)" /></div>
-            <div class="badge-name">{{ name }}</div>
+            <div class="badge-image"><img :src="getImageSrc(badge.image)" /></div>
+            <div class="badge-name">{{ badge.name }}</div>
         </div>
 
         <template #header>
             <div class="badge-modal-header">
-                <div class="badge-modal-header-title">{{ name }}</div>
+                <div class="badge-modal-header-title">{{ badge.name }}</div>
                 <div class="badge-modal-header-close">
                     <UButton class="mx-4" color="white" size="lg" icon="i-lucide-x" @click="toggleModal()" />
                 </div>
@@ -51,7 +62,7 @@ function updateBadge() {
         <template #body>
             <div class="badge-modal">
                 <div class="badge-modal-image">
-                    <img :src="getImageSrc(image)" />
+                    <img :src="getImageSrc(badge.image)" />
                 </div>
                 <div class="badge-modal-text">
                     <div class="badge-modal-text-section">
@@ -77,6 +88,12 @@ function updateBadge() {
         </template>
 
          <template #footer>
+
+             <UButton v-if="topBadge" class="mx-4" size="lg" icon="i-lucide-square-minus" label="Remove from top badges" color="neutral" variant="outline" @click="removeFromTopBadges()" />
+             <UButton v-else class="mx-4" size="lg" icon="i-lucide-square-plus" label="Add to top badges" color="neutral" variant="outline" @click="addToTopBadges()" />
+
+
+
             <UButton class="mx-4" size="lg" icon="i-lucide-square-pen" label="Update Badge" color="neutral" variant="outline" @click="updateBadge()" />
             <UButton class="mx-4" size="lg" icon="i-lucide-badge-minus" label="Delete Badge" color="neutral" variant="outline" @click="toggleModal(false)" />
         </template>
