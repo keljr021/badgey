@@ -19,13 +19,13 @@ Badgey Next Steps
 
 - Badges
   - Integrate badges into badge pages
+  - Test top badge workflow
 
 - Search workflow
 
-- Profile workflow
+- Profile
   - Add top badges
   - Add obtained badges
-  - Revise profile image for small descriptions
 
 - Admin
   - Add auto-signout when a user is locked or deleted

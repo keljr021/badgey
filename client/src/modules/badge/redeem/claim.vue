@@ -22,7 +22,7 @@ const loadBadge = async () => {
 }
 
 const submitCode = async () => {
-  let badgeWasAdded = await userStore.addObtainedBadge(badgeId.value);
+  let badgeWasAdded = await badgeStore.addObtainedBadge(badgeId.value);
   if (badgeWasAdded) {
     badgeAlreadyAdded.value = true;
     const toast = useToast();

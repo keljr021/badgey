@@ -5,6 +5,10 @@ import DraftItem from '../partials/DraftItem.vue'
 
 const pageTabs = ref([
   {
+    label: 'Top badges',
+    slot: 'top',
+  },
+  {
     label: 'Obtained badges',
     slot: 'obtained'
   },
@@ -34,12 +38,22 @@ function handleClick() {
     </div>
     <div class="manage-body">
       <UTabs :items="pageTabs" variant="link" size="xl" color="success">
+          <template #top>
+            <div class="manage-body-badges">
+               <template v-for="i in 5" :key="i">
+                <ManageBadgeItem :topBadge="true" :badge="{ id: 1, name: 'Custom 1', image: 'custom_badge1.png'}" @handleClick="handleClick"/>
+                <ManageBadgeItem :topBadge="true" :badge="{  id: 1, name: 'Custom 2', image: 'custom_badge2.png'}" @handleClick="handleClick"/>
+                <ManageBadgeItem :topBadge="true" :badge="{  id: 1, name: 'Custom 3', image: 'custom_badge3.png'}" @handleClick="handleClick"/>
+              </template>
+            </div>
+          </template>
+
         <template #obtained>
             <div class="manage-body-badges">
                <template v-for="i in 5" :key="i">
-                <ManageBadgeItem :topBadge="false" :badge="{ name: 'Custom 1', image: 'custom_badge1.png'}" @handleClick="handleClick"/>
-                <ManageBadgeItem :topBadge="true" :badge="{ name: 'Custom 2', image: 'custom_badge2.png'}" @handleClick="handleClick"/>
-                <ManageBadgeItem :topBadge="false" :badge="{ name: 'Custom 3', image: 'custom_badge3.png'}" @handleClick="handleClick"/>
+                <ManageBadgeItem :topBadge="false" :badge="{  id: 1, name: 'Custom 1', image: 'custom_badge1.png'}" @handleClick="handleClick"/>
+                <ManageBadgeItem :topBadge="true" :badge="{  id: 1, name: 'Custom 2', image: 'custom_badge2.png'}" @handleClick="handleClick"/>
+                <ManageBadgeItem :topBadge="false" :badge="{ id: 1,  name: 'Custom 3', image: 'custom_badge3.png'}" @handleClick="handleClick"/>
               </template>
             </div>
           </template>
