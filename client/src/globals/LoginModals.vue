@@ -1,10 +1,13 @@
 <script setup>
 import { ref, watch, onMounted } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
 import { storeToRefs } from 'pinia';
 import { useLoginStore } from '@/store/login.js';
 import { useUserStore } from '@/store/user.js';
 import { useSessionStore } from '@/store/session.js';
 
+const route = useRoute();
+const router = useRouter();
 const loginStore = useLoginStore();
 const userStore = useUserStore();
 const sessionStore = useSessionStore();
@@ -101,6 +104,10 @@ const validateRegisterForm = () => {
 const handleLogin = () => {
     loginStore.handleLogin(user.value, password.value);
     setAlertDescription();
+
+    if (route.path === '/login/claimBadge' && route.params.badgeId) {
+        router.push({ name: 'claim', params: { badgeId: route.params.badgeId } });
+    }
 }
 
 const handleRegister = async () => {

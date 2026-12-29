@@ -19,6 +19,10 @@ onMounted(() => {
     toggleLoginModal.value = true;
   }
 
+  if (route.path === '/login/claimBadge') {
+    toggleLoginModal.value = true;
+  }
+
   if (route.path === '/register') {
     toggleRegisterModal.value = true;
   }

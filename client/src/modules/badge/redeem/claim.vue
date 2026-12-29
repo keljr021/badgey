@@ -1,18 +1,26 @@
 <script setup>
 import { getImageSrc } from '@/utils/imgHelpers.js'
-import { useRoute } from 'vue-router'
 import { ref, onMounted } from 'vue'
+import { useRoute } from 'vue-router'
+import { useBadgeStore } from '@/store/badge';
 
 const route = useRoute();
-
 const badgeId = ref(route.params.badgeId);
+const badgeStore = useBadgeStore();
+const badge = ref({});
 
-function submitCode() {
+const loadBadge = async () => {
+  badge.value = await badgeStore.fetchBadge(badgeId);
+  console.log('[claim] badge loaded: ', badge.value);
+}
+
+const submitCode = async () => {
   console.log('code ', badgeId, ' submitted.');
 }
 
 onMounted(() => {
   console.log('loading with badge ID: ' + badgeId);
+  loadBadge();
 });
 </script>
 

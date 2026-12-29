@@ -31,6 +31,11 @@ const routes = [
         component: Home,
       },
       {
+        path: 'login/claimBadge/:badgeId',
+        name: 'loginClaim',
+        component: Home,
+      },
+      {
         path: 'expired',
         name: 'expired',
         component: Home,
